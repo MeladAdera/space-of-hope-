@@ -1,26 +1,93 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Dark mode only when a .dark class is set (not in v1), never from the OS setting. */
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-naskh);
+  --font-heading: var(--font-naskh);
+  --color-wish: var(--wish);
+  --color-need: var(--need);
+  --color-better: var(--better);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Brand: cream paper and deep green ink. No flag colours, on purpose. */
+  --background: #fbf5eb;
+  --foreground: #124b31;
+  --card: #fffdf8;
+  --card-foreground: #1e3a2c;
+  --popover: #fffdf8;
+  --popover-foreground: #124b31;
+  --primary: #124b31;
+  --primary-foreground: #fbf5eb;
+  --secondary: #e7f5ce;
+  --secondary-foreground: #124b31;
+  --muted: #f3ecdf;
+  --muted-foreground: #4a6a58;
+  --accent: #e7f5ce;
+  --accent-foreground: #124b31;
+  --destructive: #a3361d;
+  --border: #e2d9cb;
+  --input: #c9d3bc;
+  --ring: #9dc27a;
+  --radius: 0.75rem;
+
+  /* One colour per leaf kind. */
+  --wish: #124b31;
+  --need: #8a5a12;
+  --better: #2f6b3f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Respect "reduce motion" everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
