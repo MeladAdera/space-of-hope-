@@ -41,19 +41,14 @@ lib/use-scrolled.ts   true once the page is scrolled a little
 
 Built: [desktop](design/footer-desktop.png), [mobile](design/footer-mobile.png).
 
-| Part | What it shows |
-|---|---|
-| The brand | Logo + «مساحة أمل», «دع مدينتك تزهر» (serif), one line about the site, and an outline «ازرع ورقتك» button |
-| «المنصّة» | الرئيسية · عن المنصّة · الخصوصية (lands on `/about#privacy`) · خدمات مجانية «قريباً» |
-| «المدن» | The first 6 cities, in the site's order (the 4 pinned ones first). Hidden if the API can't load |
-| Bottom line | «منصّة سورية مستقلة» and the signature: 🌱 «انزرعت بمحبّة من اللاذقية · Melad Adera» (the name links to the website in `features/about/author.ts`) |
+Kept simple on purpose: one dark green band.
+- **Top row:** «مساحة أمل» and 3 links: خدمات مجانية · عن المنصّة · الخصوصية (`/about#privacy`).
+- **Bottom row:** «منصّة سورية مستقلة» and **«© 2026 melad.dev»**, which opens the Instagram in `features/about/author.ts` in a new tab.
+- On the home page it's the last snap point, so it can always be reached.
 
-- **Desktop and tablet:** 3 columns (brand, platform, cities).
-- **Phone:** the brand on top, then the platform and cities columns side by side.
-- **Type:** the headings use the serif font, links are 15px at 80% cream, and the tagline is 2xl serif. These are readable on the dark green.
-- **On the home page** the footer is still the last snap point, so it can always be reached.
+(A bigger 3-column footer was tried on 2026-12-09 and dropped: too busy for this site.)
 
-**File:** `components/layout/site-footer.tsx` (server). **Texts:** `Common.footer.*`.
+**File:** `components/layout/site-footer.tsx`. **Texts:** `Common.services`, `Common.about`, `Common.privacy`, `Common.independent`, `Common.footerNav`.
 
 ---
 
