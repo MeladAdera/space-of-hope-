@@ -2,20 +2,21 @@
   "name": "masahat-amal",
   "private": true,
   "workspaces": [
-    "apps/*"
+    "frontend",
+    "backend"
   ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev:api": "npm run start:dev -w @masahat-amal/api",
-    "dev:web": "npm run dev -w @masahat-amal/web",
-    "build": "npm run build -w @masahat-amal/api && npm run build -w @masahat-amal/web",
-    "lint": "npm run lint -w @masahat-amal/api && npm run lint -w @masahat-amal/web",
-    "test": "npm test -w @masahat-amal/api",
+    "dev:backend": "npm run start:dev -w @masahat-amal/backend",
+    "dev:frontend": "npm run dev -w @masahat-amal/frontend",
+    "build": "npm run build -w @masahat-amal/backend && npm run build -w @masahat-amal/frontend",
+    "lint": "npm run lint -w @masahat-amal/backend && npm run lint -w @masahat-amal/frontend",
+    "test": "npm test -w @masahat-amal/backend",
     "db:up": "docker compose up -d db",
     "db:down": "docker compose down",
-    "db:migrate": "npm run db:migrate -w @masahat-amal/api",
-    "db:seed": "npm run db:seed -w @masahat-amal/api"
+    "db:migrate": "npm run db:migrate -w @masahat-amal/backend",
+    "db:seed": "npm run db:seed -w @masahat-amal/backend"
   }
 }

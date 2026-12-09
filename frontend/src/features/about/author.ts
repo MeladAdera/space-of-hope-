@@ -1,7 +1,7 @@
 /**
  * The maker card at the end of the About page. Edit these values here.
  * A link left empty ("") is not shown. The name links to `website`.
- * `photo`: a file in apps/web/public (e.g. "/melad-laptop.jpg"). Empty = the logo is shown instead.
+ * `photo`: a file in frontend/public (e.g. "/melad-laptop.jpg"). Empty = the logo is shown instead.
  */
 export const AUTHOR = {
   name: "Melad Adera",

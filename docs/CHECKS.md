@@ -19,7 +19,7 @@ tablet (820×1180) and mobile (390×844).
 ## 1. Code
 
 ```bash
-cd apps/web
+cd frontend
 npx tsc --noEmit -p .      # types
 npx eslint src             # lint
 npx next build             # production build

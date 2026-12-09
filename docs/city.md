@@ -19,7 +19,7 @@ Screenshots of what is built: [desktop](design/city-built-desktop.png), [mobile]
 ## Files
 
 ```
-apps/web/src/
+frontend/src/
 ├── app/[city]/page.tsx              Server: loads the city and the city list, names in the page language
 ├── components/ui/sheet.tsx          Shared sheet (Base UI Dialog): bottom sheet on phones, centered card from md
 └── features/city/

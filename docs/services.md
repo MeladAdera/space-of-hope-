@@ -61,7 +61,7 @@ It is **CSS 3D only**. There is no library and no JavaScript (it is a server com
 ## Files
 
 ```
-apps/web/src/
+frontend/src/
 ├─ app/services/page.tsx                      the route + page title «خدمات مجانية · مساحة أمل»
 └─ features/services/
    ├─ data.ts                                 the 8 services (key + icon), which 4 go on the planter, which 4 on the ring, the 3 steps
@@ -71,7 +71,7 @@ apps/web/src/
       └─ services-coming-soon.tsx             the whole page
 ```
 
-**Texts:** `Services.*` in `apps/web/messages/ar.json`, plus `Common.services`, `Common.soon` and `Common.mainNav`.
+**Texts:** `Services.*` in `frontend/messages/ar.json`, plus `Common.services`, `Common.soon` and `Common.mainNav`.
 
 **To add or change a service:**
 1. Add the key and icon in `data.ts`.

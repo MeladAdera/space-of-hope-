@@ -20,9 +20,9 @@ You need **Node.js 22+** and **Docker**.
 npm install
 
 # 2. Create the env files
-cp apps/api/.env.example apps/api/.env
-cp apps/web/.env.example apps/web/.env.local
-#    In apps/api/.env, set ADMIN_TOKEN and VOTER_SALT to long random values:
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env.local
+#    In backend/.env, set ADMIN_TOKEN and VOTER_SALT to long random values:
 #    openssl rand -hex 32
 
 # 3. Start the database, create the tables, add the cities
@@ -31,8 +31,8 @@ npm run db:migrate
 npm run db:seed
 
 # 4. Start the API and the website (one terminal each)
-npm run dev:api     # http://localhost:4000/api
-npm run dev:web     # http://localhost:3000
+npm run dev:backend    # http://localhost:4000/api
+npm run dev:frontend   # http://localhost:3000
 ```
 
 **Admin page:** open http://localhost:3000/admin and enter your `ADMIN_TOKEN`.
@@ -55,25 +55,24 @@ New leaves wait there as "pending" and are not public until you publish them.
 ```
 masahat-amal/
 ├─ db/
-│  ├─ migrations/          001_init.sql … one file per schema change, never edited after it runs
-│  └─ seeds/               cities + example leaves (idempotent)
-├─ apps/
-│  ├─ api/                 NestJS
-│  │  ├─ scripts/db.ts     runs migrations and seeds
-│  │  └─ src/
-│  │     ├─ config/        env validation (the app will not start with a bad .env)
-│  │     ├─ database/      pg pool
-│  │     ├─ common/        admin guard, anonymous voter id
-│  │     └─ modules/       cities · leaves · admin
-│  │                       controller → service → repository (SQL lives only in repositories)
-│  └─ web/                 Next.js
-│     ├─ messages/ar.json  every piece of UI text
-│     └─ src/
-│        ├─ app/           pages: /  ·  /[city]  ·  /admin
-│        ├─ features/      cities · leaves · admin (components, API calls, hooks)
-│        ├─ components/    ui/ (shadcn) and layout/
-│        ├─ i18n/          language config
-│        └─ lib/           API client and shared types
+│  ├─ migrations/         001_init.sql … one file per schema change, never edited after it runs
+│  └─ seeds/              cities + example leaves (idempotent)
+├─ backend/               NestJS (the API)
+│  ├─ scripts/db.ts       runs migrations and seeds
+│  └─ src/
+│     ├─ config/          env validation (the app will not start with a bad .env)
+│     ├─ database/        pg pool
+│     ├─ common/          admin guard, anonymous voter id
+│     └─ modules/         cities · leaves · admin
+│                         controller → service → repository (SQL lives only in repositories)
+├─ frontend/              Next.js (the website)
+│  ├─ messages/ar.json    every piece of UI text
+│  └─ src/
+│     ├─ app/             pages: /  ·  /[city]  ·  /about  ·  /services  ·  /admin
+│     ├─ features/        home · cities · leaves · about · services · admin · not-found
+│     ├─ components/      ui/ (shadcn) and layout/ (header, footer)
+│     ├─ i18n/            language config
+│     └─ lib/             API client, shared types, small hooks
 └─ docker-compose.yml
 ```
 
@@ -102,8 +101,8 @@ masahat-amal/
 
 ## Add a language later
 
-1. Add the code to `locales` in `apps/web/src/i18n/config.ts`.
-2. Add `apps/web/messages/<code>.json` (copy `ar.json` and translate it).
+1. Add the code to `locales` in `frontend/src/i18n/config.ts`.
+2. Add `frontend/messages/<code>.json` (copy `ar.json` and translate it).
 3. Add city names: `UPDATE cities SET name = name || '{"en": "Aleppo"}' WHERE slug = 'aleppo';` (in a new migration or seed).
 4. Switch next-intl to its "routing" setup so the locale comes from the URL (`/en/...`).
 

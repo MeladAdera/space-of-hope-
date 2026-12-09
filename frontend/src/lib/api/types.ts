@@ -1,4 +1,4 @@
-/** Mirrors the API's response shapes (apps/api/src/modules/**\/*.types.ts). */
+/** Mirrors the API's response shapes (backend/src/modules/**\/*.types.ts). */
 
 export const LEAF_KINDS = ['wish', 'need', 'better'] as const;
 export type LeafKind = (typeof LEAF_KINDS)[number];

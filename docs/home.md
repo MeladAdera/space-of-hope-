@@ -2,7 +2,7 @@
 
 How the home page works: its parts, its layout on each screen, its CSS, its animations, and the names used in the code.
 
-Code: [`apps/web/src/features/home/`](../apps/web/src/features/home/) · Page: [`apps/web/src/app/page.tsx`](../apps/web/src/app/page.tsx)
+Code: [`frontend/src/features/home/`](../frontend/src/features/home/) · Page: [`frontend/src/app/page.tsx`](../frontend/src/app/page.tsx)
 Design reference: [desktop](design/home-desktop.png) · [tablet](design/home-tablet.png) · [mobile](design/home-mobile-chapters.png)
 
 ---
@@ -333,7 +333,7 @@ On any size change of the story (`ResizeObserver`): fonts load, the cards arrive
 - [ ] Phone (390×844): one swipe moves one chapter. After picking a city, the plant chapter scrolls normally inside.
 - [ ] The vine doesn't cross any text, and it ends under the tree.
 - [ ] Reduce motion: no snapping, everything visible, the vine drawn at once.
-- [ ] `npm run lint`, `npx tsc --noEmit`, and `npx next build` (in `apps/web`) pass. The build needs the API running.
+- [ ] `npm run lint`, `npx tsc --noEmit`, and `npx next build` (in `frontend`) pass. The build needs the API running.
 
 ---
 

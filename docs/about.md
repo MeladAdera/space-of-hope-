@@ -30,12 +30,12 @@ Built: [desktop](design/about-built-desktop.png), [mobile](design/about-built-mo
 
 ## The maker card
 
-All of it lives in **one file**: `apps/web/src/features/about/author.ts`.
+All of it lives in **one file**: `frontend/src/features/about/author.ts`.
 
 ```ts
 export const AUTHOR = {
   name: "Melad Adera",
-  photo: "/melad-laptop.jpg",       // a file in apps/web/public (a 400×400 square crop); empty = the logo is shown
+  photo: "/melad-laptop.jpg",       // a file in frontend/public (a 400×400 square crop); empty = the logo is shown
   role: "مهندس برمجيات من اللاذقية",
   website: "https://melad-adera.vercel.app/",   // the name links here
   instagram: "https://www.instagram.com/melad.dev",
@@ -53,7 +53,7 @@ export const AUTHOR = {
 ## Files
 
 ```
-apps/web/src/
+frontend/src/
 ├─ app/about/page.tsx                    the route + page title «عن المنصّة · مساحة أمل»
 └─ features/about/
    ├─ author.ts                          the maker card values (above)
@@ -61,9 +61,9 @@ apps/web/src/
    └─ components/about-page.tsx          the whole page
 ```
 
-**Photo:** `apps/web/public/melad-laptop.jpg` (400×400). When you change the photo, give the file a **new name**: Next caches images by name, so the same name keeps showing the old one.
+**Photo:** `frontend/public/melad-laptop.jpg` (400×400). When you change the photo, give the file a **new name**: Next caches images by name, so the same name keeps showing the old one.
 
-**Texts:** `About.*` in `apps/web/messages/ar.json`. The bold «مساحة أمل» in the last story paragraph uses `<b>` in the text and `t.rich`.
+**Texts:** `About.*` in `frontend/messages/ar.json`. The bold «مساحة أمل» in the last story paragraph uses `<b>` in the text and `t.rich`.
 
 **Unique ids:** the section headings get their ids from `useId()`, like the City page (see [city.md](city.md)). Only `#privacy` is fixed, because the footer links to it.
 

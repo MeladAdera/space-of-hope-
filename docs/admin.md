@@ -52,14 +52,14 @@ All of them need the token (`Authorization: Bearer …`) and are rate limited.
 ## Files
 
 ```
-apps/api/src/modules/
+backend/src/modules/
 ├─ admin/admin.controller.ts        + GET leaves/counts
 ├─ admin/admin.service.ts           + counts() (fills missing statuses with 0)
 ├─ admin/admin.service.spec.ts      new: 2 tests for counts()
 ├─ admin/dto/admin-leaves.dto.ts    status may be "pending" now
 └─ leaves/leaves.repository.ts      + countByStatus(); setStatus clears reviewed_at for "pending"
 
-apps/web/src/
+frontend/src/
 ├─ app/admin/page.tsx                         the route (noindex)
 ├─ lib/use-media-query.ts                     new: true while a CSS media query matches
 └─ features/admin/
@@ -75,6 +75,6 @@ apps/web/src/
       └─ delete-confirm.tsx                   the «تحذفها نهائياً؟» sheet
 ```
 
-**Texts:** `Admin.*` in `apps/web/messages/ar.json`.
+**Texts:** `Admin.*` in `frontend/messages/ar.json`.
 
 **Why the layout is picked in JavaScript (`useMediaQuery`) and not with CSS only:** the phone cards and the desktop list + pane are different trees. Drawing both and hiding one with CSS would put every button on the page twice.
