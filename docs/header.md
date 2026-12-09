@@ -41,9 +41,10 @@ lib/use-scrolled.ts   true once the page is scrolled a little
 
 Built: [desktop](design/footer-desktop.png), [mobile](design/footer-mobile.png).
 
-Kept simple on purpose: one dark green band.
-- **Top row:** «مساحة أمل» and 3 links: خدمات مجانية · عن المنصّة · الخصوصية (`/about#privacy`).
-- **Bottom row:** «منصّة سورية مستقلة» and **«© 2026 melad.dev»**, which opens the Instagram in `features/about/author.ts` in a new tab.
+Kept simple on purpose: one dark green band, in 3 parts.
+- **Desktop and tablet:** the logo + «مساحة أمل» with «منصّة سورية مستقلة» under it (start) · **«© 2026 melad.dev» in the middle** · the links خدمات مجانية · عن المنصّة · الخصوصية (end).
+- **Phone:** the same three, centered and stacked: name, links, then «© 2026 melad.dev».
+- «melad.dev» opens the Instagram in `features/about/author.ts` in a new tab. The line is marked `dir="ltr"`, so it reads «© 2026 melad.dev» and not backwards.
 - On the home page it's the last snap point, so it can always be reached.
 
 (A bigger 3-column footer was tried on 2026-12-09 and dropped: too busy for this site.)
