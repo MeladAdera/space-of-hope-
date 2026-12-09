@@ -31,7 +31,7 @@ npx next build             # production build
 
 | Check | Expected |
 |---|---|
-| Hero | Desktop: the photo collage (3 photos + 2 paper leaves). Tablet and phone: the photo frame |
+| Hero | The photo collage (3 photos + 2 paper leaves) on every size; on phones it fits between the screen edges |
 | City tree pills in «كل مدينة بتحكي» | 3 pills |
 | A pill | Opens that city's page |
 | Sideways scroll | None |

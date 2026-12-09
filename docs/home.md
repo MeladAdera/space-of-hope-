@@ -17,7 +17,7 @@ The home page tells one story in **5 chapters**. Each chapter fills the screen. 
 
 | # | Name (`data-chapter`) | Component | What it shows |
 |---|---|---|---|
-| 1 | `hero` | `hero.tsx` | The photo frame, title, question, the "اسحب، والحكاية بتكمل" hint |
+| 1 | `hero` | `hero.tsx` | The photo collage, title, question, the "اسحب، والحكاية بتكمل" hint |
 | 2 | `intro` | `intro-chapter.tsx` | "أهل المدينة أدرى بشعابها.", a small light line under it («ورقة صغيرة منك، بتكبّر شجرة مدينتك.», IBM Plex weight 300), 3 short paragraphs, and the 3 leaf kinds with their drawings (leaf, bud, flower). **The vine starts here.** |
 | 3 | `plant` | `plant-chapter.tsx` | **Dot map of Syria** and the **leaf form**, on every size from the start. The map and the form's «مدينتك» field pick the same city |
 | 4 | `featured` | `featured-chapter.tsx` | «من كل مدينة ورقة.» + a lead line, then 3 example leaves (from the API) as **paper leaves** (the plant form's look: leaf corners, veins, the kind's colour). Each shows the kind, the words, the name if any, the «أنا كمان» count, and a pill «شجرة <city>» |
@@ -82,7 +82,7 @@ The breakpoint is Tailwind's `md` (**768px**). The same value is used for the vi
 | Columns | One column | Two columns with a wide middle gap: `md:gap-x-24`, `lg:gap-x-40` |
 | Vine | Down the **side gutter** (the end side: left in Arabic) | Down the **middle**, between the two columns |
 | Room for the vine | `pe-14` (56px end padding) on every chapter | The middle gap |
-| Hero | Photo on top, text under it, hint at the bottom | **Tablet (md):** text on the start side, the photo frame on the end side, in the wider column (`1fr 1.2fr`), up to 760px / 80% of the screen height. **Desktop (lg):** the **photo collage** on the start side (`1.4fr 1fr`), the text beside it. No vine here, so the gap is narrow |
+| Hero | The photo collage on top, text under it, hint at the bottom | **Tablet (md):** text on the start side, the photo collage on the end side, in the wider column (`1fr 1.2fr`), up to 760px / 80% of the screen height. **Desktop (lg):** the **photo collage** on the start side (`1.4fr 1fr`), the text beside it. No vine here, so the gap is narrow |
 | Plant | Title → dot map (tap anywhere: nearest city) → the leaf form | The **form** alone on the start side (the vine's bud reaches it); the **title over the dot map** on the end side. On desktop (`lg`) the map grows out toward the page edge (`-me-24`, `xl:-me-32`), its width capped by the screen height, and the form gets tighter (kind tiles in one row, 3-line text box, «اسمك» and the send button in one row). So the whole chapter **fits one screen** (checked at 1440×720 up to 1920×1080) and the wheel moves a full chapter |
 | Featured | Title → cards | Title, then 3 cards in a row under it |
 | Finale text | Start-aligned | Centered, with the vine wrapping around it |
@@ -91,30 +91,26 @@ Page width: `max-w-6xl` (1152px), with `px-8` on tablet and desktop.
 
 `<ChapterColumns>` in `chapter.tsx` holds these rules in one place. Use it for any new chapter.
 
-### The hero photo frame
+### The hero collage (every size)
 
-- **Paper mat:** an outer card (`bg-card`, `border`, `rounded-[20px]`, 10px padding, a soft green shadow). The photo sits inside with `rounded-[13px]`.
-- **Shade:** a gradient over the photo (dark at the bottom, light at the top), so the labels read well on any photo.
-- **Step badge** (top start): where this photo sits in the story. The 3 photos go from close up to the whole view: "من قريب" → "أقرب للمعلم" → "المشهد كامل".
-- **Caption** (bottom start): the place (small) and the name (Naskh). It is read aloud by screen readers when it changes (`aria-live`).
-- **Pause button** (bottom end): stops the photos. Needed for accessibility: content that moves on its own for more than 5 seconds must be stoppable.
-- **Not shown, on purpose:** no tabs and no progress bar (we tried them and chose a cleaner frame).
-- **Text:** `Home.hero.photos.<detail|mid|wide>.{alt, place, caption, step}` in `messages/ar.json`.
+`hero-collage.tsx`. 5 pinned tiles, like photos and notes on a board. Each tile has **two places**: `small` (phones and
+tablets: a narrow, tall box) and `large` (desktop, `lg`). They go in as CSS variables, and the `PLACE` classes pick
+one set by screen width.
 
-### The hero collage (desktop only, `lg` and up)
+| Tile | Phone / tablet (start / top / width, % of the box) | Desktop | Tilt |
+|---|---|---|---|
+| Wide photo (the big one) | 2 / 5 / 58, 54% high | 0 / 12 / 46, 64% high | 2° |
+| Detail photo | 57 / 0 / 40, 33% high | 45 / 2 / 31, 38% high | −3° |
+| Mid photo | 47 / 36 / 50, 33% high | 41 / 50 / 37, 32% high | −1.5° |
+| Wish note (leaf «بتمنّى») | 4 / 64 / 45 | 78 / 20 / 22 | 4–5° |
+| Flower note («عم يتحسّن») | 51 / 74 / 45 | 6 / 70 / 27 | −4° |
 
-`hero-collage.tsx`. On desktop the slideshow frame is hidden (`lg:hidden`) and 5 pinned tiles show instead, like photos and notes on a board:
-
-| Tile | Where (start / top / width, % of the box) | Tilt |
-|---|---|---|
-| Wide photo (the big one) | 0 / 12 / 46, 64% high | 2° |
-| Detail photo | 45 / 2 / 31, 38% high | −3° |
-| Mid photo | 41 / 50 / 37, 32% high | −1.5° |
-| Wish note (leaf «بتمنّى») | 78 / 20 / 22 | 5° |
-| Flower note («عم يتحسّن») | 6 / 70 / 27 | −4° |
-
-- **Box:** full column width, `min(700px, 78svh)` high. Positions are in `PHOTOS` and `NOTES` at the top of the file; `start` is the reading side (right in Arabic).
-- **Photo tiles:** the same paper mat as the frame (card, border, soft green shadow) with a small name label at the top start.
+- **Box:** phone `min(470px, 58svh)` high with 24px side margins (`w-auto`, so the margins do not push it off screen);
+  tablet `min(760px, 80svh)`; desktop `min(700px, 78svh)`. `start` is the reading side (right in Arabic).
+- **Photo tiles:** a paper mat (card, border, soft green shadow) with a small name label at the top start. Smaller
+  padding, corners and labels on phones.
+- **Before (until 2026-12-09):** phones and tablets had a single photo frame with a slideshow. It was replaced by the
+  collage, so every size tells the same story.
 - **Notes:** small paper leaves with the kind drawing (`KindIcon`), the kind name in its colour, a short line in Naskh, and the city. They show what people plant on a city tree. They are **examples**, written in `Home.hero.notes.<wish|better>.{text, city}`, not real leaves.
 - **Motion:** each tile drops in once on load (fade + small zoom + move up, 1s), one after another (`ORDER`, 180ms apart, from 300ms). Under the mouse a tile straightens, grows 3% and comes to the front. Reduced motion: no drop-in.
 
@@ -184,7 +180,6 @@ All timings in one table:
 | **Vine reveal** | The vine grows down to the active chapter | `story.css`, `.story-vine-reveal` | 1.4s | – | `cubic-bezier(.3,.6,.2,1)` |
 | **Hero entrance** | Hero text fades and slides up once, on load | `hero.tsx` (tw-animate-css) | 1.4s | 1s | ease |
 | **Hero collage** (desktop) | The 5 tiles drop in one after another; a tile straightens under the mouse | `hero-collage.tsx` | 1s; hover 0.5s | 300ms + 180ms per tile | ease-out |
-| **Hero photos** (phone, tablet) | Crossfade between 3 photos, each one slowly moving back (zoom out 114% → 100%) | `hero.tsx` | fade 1.2s, zoom 6.5s | a new photo every 5.5s (`INTERVAL_MS`) | ease / `cubic-bezier(.2,.6,.3,1)` |
 | **Scroll hint** | The small arrow bounces | `hero.tsx` (`animate-bounce`) | 1s, forever | – | Tailwind bounce |
 | **Tree: trunk** | Draws itself upward | `bloom-tree.tsx` | 1s | 1.2s | ease-out |
 | **Tree: branches** | Draw themselves | `bloom-tree.tsx` | 0.8s | 2s | ease-out |
