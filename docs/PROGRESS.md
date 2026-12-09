@@ -63,7 +63,7 @@ The design reference is the old version. Screenshots are in [`docs/design/`](des
 | Admin | [admin-login-mobile.png](design/admin-login-mobile.png) | ⏳ |
 | Not found | [not-found-mobile.png](design/not-found-mobile.png) | ⏳ |
 
-The design is for **mobile only**. For tablet and desktop, we keep the same style and give it more space.
+The design is for **mobile only**. For tablet and desktop, we keep the same style 
 
 ### Home page: what it needs
 - Header: logo, name, and a ☰ menu.
