@@ -11,7 +11,7 @@ export function ChapterColumns({ className, ...props }: React.ComponentProps<"di
   return (
     <div
       className={cn(
-        "mx-auto grid w-full max-w-6xl items-center gap-y-8 ps-6 pe-14 sm:ps-8 md:grid-cols-2 md:gap-x-24 md:px-8 lg:gap-x-40",
+        "mx-auto grid w-full max-w-6xl items-center xl:max-w-7xl gap-y-8 ps-6 pe-14 sm:ps-8 md:grid-cols-2 md:gap-x-24 md:px-8 lg:gap-x-40",
         className,
       )}
       {...props}
