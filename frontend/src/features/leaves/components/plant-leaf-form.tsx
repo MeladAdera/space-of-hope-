@@ -19,7 +19,9 @@ import {
 } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 import { plantLeaf } from "../api";
+import { LEAF_SHAPE, LEAF_SURFACE } from "../leaf-look";
 import { KindIcon } from "./kind-icon";
+import { LeafVeins } from "./leaf-veins";
 import { KIND_TEXT_COLOR } from "./leaf-kind-label";
 
 type ServerError = "dailyLimit" | "tooFast" | "generic";
@@ -47,52 +49,6 @@ interface Props {
   variant?: "leaf" | "plain";
 }
 
-/** The card takes the colour of the chosen kind, so the visitor sees the leaf they are about to plant. */
-const LEAF_SURFACE: Record<LeafKind, string> = {
-  wish: "bg-[color-mix(in_oklab,var(--leaf-soft)_30%,var(--card))] text-wish",
-  need: "bg-[color-mix(in_oklab,#e6d9a8_38%,var(--card))] text-need",
-  better:
-    "bg-[color-mix(in_oklab,var(--leaf-soft)_10%,var(--card))] text-better",
-};
-
-/** Leaf shape: two round corners and two tight ones, on a diagonal. */
-const LEAF_SHAPE = "rounded-[3.5rem_1rem] border shadow-sm";
-
-/** Faint veins behind the fields: a midrib on the diagonal and side veins. Takes the kind's colour. */
-function LeafVeins() {
-  return (
-    <svg
-      viewBox="0 0 400 600"
-      preserveAspectRatio="none"
-      aria-hidden
-      className="pointer-events-none absolute inset-0 size-full opacity-[0.07]"
-    >
-      <g
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-      >
-        <path d="M30 580C150 420 260 230 380 20" />
-        {[0.18, 0.34, 0.5, 0.66, 0.82].map((f) => {
-          const x = 30 + 350 * f;
-          const y = 580 - 560 * f;
-          return (
-            <g key={f}>
-              <path
-                d={`M${x} ${y}C${x - 60} ${y - 30} ${x - 120} ${y - 40} ${x - 170} ${y - 20}`}
-              />
-              <path
-                d={`M${x} ${y}C${x + 30} ${y + 50} ${x + 50} ${y + 100} ${x + 50} ${y + 150}`}
-              />
-            </g>
-          );
-        })}
-      </g>
-    </svg>
-  );
-}
-
 /**
  * The form to plant a leaf: city, kind, text, and an optional name.
  * The send button is always on. Sending checks the fields first and points at the one that is missing.
@@ -107,6 +63,8 @@ export function PlantLeafForm({
   variant = "leaf",
 }: Props) {
   const leaf = variant === "leaf";
+  // The leaf card sits beside the map on desktop. There it gets tighter, so the whole chapter fits one screen.
+  const desk = (classes: string) => (leaf ? classes : "");
   const t = useTranslations("PlantForm");
   const tKind = useTranslations("LeafKind");
   const ids = {
@@ -213,7 +171,12 @@ export function PlantLeafForm({
     >
       {leaf && <LeafVeins />}
       {/* The surface colour sets the veins' colour; the content goes back to the normal text colour. */}
-      <div className="relative space-y-6 text-foreground">
+      <div
+        className={cn(
+          "relative space-y-6 text-foreground",
+          desk("lg:space-y-4"),
+        )}
+      >
         <div className="flex items-start gap-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-card shadow-sm">
             <KindIcon kind={kind} className="size-7" />
@@ -272,7 +235,14 @@ export function PlantLeafForm({
             </p>
           ) : (
             cityHint && (
-              <p className="text-xs text-muted-foreground">{cityHint}</p>
+              <p
+                className={cn(
+                  "text-xs text-muted-foreground",
+                  desk("lg:hidden"),
+                )}
+              >
+                {cityHint}
+              </p>
             )
           )}
         </div>
@@ -286,6 +256,7 @@ export function PlantLeafForm({
                 key={k}
                 className={cn(
                   "flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border border-input bg-card/80 px-2 py-3 text-center transition-colors",
+                  desk("lg:flex-row lg:justify-center lg:gap-2 lg:py-2.5"),
                   "hover:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
                   "has-[:checked]:border-ring has-[:checked]:bg-card has-[:checked]:shadow-sm has-[:checked]:ring-2 has-[:checked]:ring-ring/40",
                 )}
@@ -298,7 +269,10 @@ export function PlantLeafForm({
                   onChange={() => setKind(k)}
                   className="sr-only"
                 />
-                <KindIcon kind={k} className="size-8" />
+                <KindIcon
+                  kind={k}
+                  className={cn("size-8", desk("lg:size-6"))}
+                />
                 <span
                   className={cn("text-sm font-semibold", KIND_TEXT_COLOR[k])}
                 >
@@ -333,11 +307,14 @@ export function PlantLeafForm({
             }}
             placeholder={t(`bodyPlaceholder.${kind}`)}
             maxLength={LEAF_BODY_MAX}
-            rows={4}
+            rows={leaf ? 3 : 4}
             required
             aria-invalid={fieldErrors.body}
             aria-describedby={fieldErrors.body ? ids.bodyError : undefined}
-            className="min-h-28 rounded-xl bg-card/90 px-3.5 py-3 font-serif text-base leading-relaxed"
+            className={cn(
+              "min-h-28 rounded-xl bg-card/90 px-3.5 py-3 font-serif text-base leading-relaxed",
+              desk("lg:min-h-24"),
+            )}
           />
           <div className="flex items-start justify-between gap-3 text-xs">
             <p id={ids.bodyError} className="text-sm text-destructive">
@@ -347,25 +324,6 @@ export function PlantLeafForm({
               {t("bodyCounter", { used: body.length, max: LEAF_BODY_MAX })}
             </p>
           </div>
-        </div>
-
-        {/* Name */}
-        <div className="space-y-2">
-          <Label htmlFor={ids.name}>
-            {t("nameLabel")}
-            <span className="font-normal text-muted-foreground">
-              {t("optional")}
-            </span>
-          </Label>
-          <Input
-            id={ids.name}
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            maxLength={DISPLAY_NAME_MAX}
-            autoComplete="nickname"
-            placeholder={t("namePlaceholder")}
-            className="h-12 rounded-xl bg-card/90 px-3.5 md:text-base"
-          />
         </div>
 
         {/* Honeypot: hidden from people and screen readers. Bots fill it, then we ignore the post. */}
@@ -389,15 +347,41 @@ export function PlantLeafForm({
           </p>
         )}
 
-        <Button
-          type="submit"
-          size="lg"
-          disabled={submitting}
-          className="h-12 w-full rounded-full text-base"
+        {/* Name, then send. On desktop they share one row. */}
+        <div
+          className={cn(
+            "space-y-6",
+            desk("lg:grid lg:grid-cols-2 lg:items-end lg:gap-3 lg:space-y-0"),
+          )}
         >
-          <Sprout aria-hidden />
-          {submitting ? t("submitting") : t("submit")}
-        </Button>
+          <div className="space-y-2">
+            <Label htmlFor={ids.name}>
+              {t("nameLabel")}
+              <span className="font-normal text-muted-foreground">
+                {t("optional")}
+              </span>
+            </Label>
+            <Input
+              id={ids.name}
+              value={displayName}
+              onChange={(e) => setDisplayName(e.target.value)}
+              maxLength={DISPLAY_NAME_MAX}
+              autoComplete="nickname"
+              placeholder={t("namePlaceholder")}
+              className="h-12 rounded-xl bg-card/90 px-3.5 md:text-base"
+            />
+          </div>
+
+          <Button
+            type="submit"
+            size="lg"
+            disabled={submitting}
+            className="h-12 w-full rounded-full text-base"
+          >
+            <Sprout aria-hidden />
+            {submitting ? t("submitting") : t("submit")}
+          </Button>
+        </div>
       </div>
     </form>
   );

@@ -21,23 +21,29 @@ export function PlantChapter({ cities }: { cities: CityOption[] }) {
   const [selected, setSelected] = useState<CityOption | null>(null);
 
   return (
-    <Chapter name="plant" id={PLANT_CHAPTER_ID} aria-labelledby="plant-heading">
+    <Chapter name="plant" id={PLANT_CHAPTER_ID} aria-labelledby="plant-heading" className="lg:py-12">
       {/*
         Phone: title → map → form.
-        Tablet and desktop: title and form on the start side, the map on the end side.
+        Tablet and desktop: the form on the start side (next to the vine's bud); the title and the map on the
+        end side. On desktop the map also grows out toward the page edge, so the chapter fits one screen and
+        the map is not dwarfed by the form.
       */}
-      <ChapterColumns className="items-start gap-y-6 md:grid-rows-[auto_1fr] md:items-center md:gap-y-7">
-        <div className="md:col-start-1 md:row-start-1 md:self-end" {...rise(0)}>
+      <ChapterColumns className="items-start gap-y-6 md:grid-rows-[auto_auto] md:content-center md:gap-y-6">
+        <div className="md:col-start-2 md:row-start-1 md:self-end" {...rise(0)}>
           <ChapterHeading id="plant-heading" eyebrow={t("eyebrow")} title={t("title")} />
           <p className="mt-2 text-[15px] text-muted-foreground">{t("mapHint")}</p>
         </div>
 
-        <div className="md:col-start-2 md:row-span-2 md:row-start-1" {...rise(1)}>
+        {/* Width capped by the screen height too (the map is ~0.9 as tall as wide), so a short laptop still fits. */}
+        <div
+          className="md:col-start-2 md:row-start-2 lg:-me-24 lg:max-w-[calc((100svh-15rem)*1.1)] xl:-me-32"
+          {...rise(1)}
+        >
           <CityMap cities={cities} selected={selected} onSelect={setSelected} />
         </div>
 
         {/* The vine sends a bud to this card. No key on the form: changing the city keeps what was written. */}
-        <div data-vine="form" className="md:col-start-1 md:row-start-2 md:self-start" {...rise(2)}>
+        <div data-vine="form" className="md:col-start-1 md:row-span-2 md:row-start-1 md:self-center" {...rise(2)}>
           <PlantLeafForm
             cities={cities}
             citySlug={selected?.slug ?? null}

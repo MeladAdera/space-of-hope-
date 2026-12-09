@@ -20,7 +20,7 @@ The home page tells one story in **5 chapters**. Each chapter fills the screen. 
 | 1 | `hero` | `hero.tsx` | The photo frame, title, question, the "اسحب، والحكاية بتكمل" hint |
 | 2 | `intro` | `intro-chapter.tsx` | "أهل المدينة أدرى بشعابها.", 3 short paragraphs, and the 3 leaf kinds with their drawings (leaf, bud, flower). **The vine starts here.** |
 | 3 | `plant` | `plant-chapter.tsx` | **Dot map of Syria** and the **leaf form**, on every size from the start. The map and the form's «مدينتك» field pick the same city |
-| 4 | `featured` | `featured-chapter.tsx` | 3 example leaves (from the API). Each card has a pill link «شجرة <city>» to that city's tree |
+| 4 | `featured` | `featured-chapter.tsx` | «من كل مدينة ورقة.» + a lead line, then 3 example leaves (from the API) as **paper leaves** (the plant form's look: leaf corners, veins, the kind's colour). Each shows the kind, the words, the name if any, the «أنا كمان» count, and a pill «شجرة <city>» |
 | 5 | `finale` | `finale-chapter.tsx` | Dark ending: title, text, button, the tree, the roots |
 
 While the cities load, a skeleton chapter (`data-chapter="loading"`) takes the place of chapters 3 and 4, so nothing jumps.
@@ -83,7 +83,7 @@ The breakpoint is Tailwind's `md` (**768px**). The same value is used for the vi
 | Vine | Down the **side gutter** (the end side: left in Arabic) | Down the **middle**, between the two columns |
 | Room for the vine | `pe-14` (56px end padding) on every chapter | The middle gap |
 | Hero | Photo on top, text under it, hint at the bottom | **Tablet (md):** text on the start side, the photo frame on the end side, in the wider column (`1fr 1.2fr`), up to 760px / 80% of the screen height. **Desktop (lg):** the **photo collage** on the start side (`1.4fr 1fr`), the text beside it. No vine here, so the gap is narrow |
-| Plant | Title → dot map (tap anywhere: nearest city) → the leaf form | Title + form on the start side (form shown from the start), the **dot map** on the end side |
+| Plant | Title → dot map (tap anywhere: nearest city) → the leaf form | The **form** alone on the start side (the vine's bud reaches it); the **title over the dot map** on the end side. On desktop (`lg`) the map grows out toward the page edge (`-me-24`, `xl:-me-32`), its width capped by the screen height, and the form gets tighter (kind tiles in one row, 3-line text box, «اسمك» and the send button in one row). So the whole chapter **fits one screen** (checked at 1440×720 up to 1920×1080) and the wheel moves a full chapter |
 | Featured | Title → cards | Title, then 3 cards in a row under it |
 | Finale text | Start-aligned | Centered, with the vine wrapping around it |
 
