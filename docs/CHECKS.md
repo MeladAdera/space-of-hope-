@@ -141,7 +141,8 @@ and deletes it at the end. The real waiting leaves are never touched.
 
 | Check | Expected |
 |---|---|
-| Home `#plant`, on every size | The leaf form shows from the start (phones too) |
+| Home `#plant`, tablet and desktop | The leaf form shows beside the map from the start |
+| Home `#plant`, phone | Title, map and a small paper leaf with «اكتب ورقتك». Tapping حمص on the map opens the form in a sheet, set to حمص; the leaf then says «ازرع ورقة بـحمص», and its button opens the form too |
 | Send with no city | The «مدينتك» field turns red and gets the focus. Nothing sent |
 | «مدينتك» → حلب | The map marks حلب too |
 | Map → حمص | The «مدينتك» field shows حمص too |
