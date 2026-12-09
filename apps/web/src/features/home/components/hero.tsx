@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
+import { Chapter } from "./chapter";
 import detail from "../images/detail.jpg";
 import mid from "../images/mid.jpg";
 import wide from "../images/wide.jpg";
@@ -40,65 +41,87 @@ export function Hero() {
   const current = PHOTOS[index];
 
   return (
-    <section className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-3xl flex-col">
-      <div className="relative mx-4 mt-1 h-[min(500px,60svh)] overflow-hidden rounded-md bg-sage sm:mx-6 lg:h-[min(560px,62svh)]">
-        {PHOTOS.map((photo, i) => {
-          const active = i === index;
-          return (
-            <Image
-              key={photo.key}
-              src={photo.src}
-              alt={active ? t(`photos.${photo.key}.alt`) : ""}
-              aria-hidden={!active}
-              fill
-              priority={i === 0}
-              sizes="(min-width: 768px) 720px, 100vw"
-              placeholder="blur"
-              className={cn(
-                "object-cover",
-                // Fade in, then zoom slowly. When it fades out, wait before resetting the zoom.
-                active
-                  ? "opacity-100 transition-[opacity,scale] duration-[1.6s,7s] ease-[ease,linear]"
-                  : "opacity-0 transition-[opacity,scale] delay-[0s,1.7s] duration-[1.6s,0s]",
-                active && started && !reduceMotion ? "scale-109" : "scale-100",
-              )}
-              style={{ objectPosition: photo.position }}
+    <Chapter
+      name="hero"
+      aria-labelledby="hero-heading"
+      className="min-h-[calc(100svh-4rem)] justify-start py-0 md:justify-center md:py-8"
+    >
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col md:grid md:flex-none md:grid-cols-[1fr_1.2fr] md:items-center md:gap-x-12 md:px-8 lg:grid-cols-[1fr_1.4fr] lg:gap-x-20">
+        {/* The photo frame: a paper mat around the photo. On top on phones; on tablet and desktop it takes the wider
+            column (no vine in the hero, so the middle gap can be narrow). */}
+        <div className="relative mx-4 mt-1 h-[min(500px,60svh)] rounded-[20px] border bg-card p-2.5 shadow-[0_40px_70px_-40px_rgb(18_75_49/0.45)] sm:mx-6 md:order-last md:mx-0 md:h-[min(760px,80svh)]">
+          <div className="relative size-full overflow-hidden rounded-[13px] bg-sage">
+            {PHOTOS.map((photo, i) => {
+              const active = i === index;
+              return (
+                <Image
+                  key={photo.key}
+                  src={photo.src}
+                  alt={active ? t(`photos.${photo.key}.alt`) : ""}
+                  aria-hidden={!active}
+                  fill
+                  priority={i === 0}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  placeholder="blur"
+                  className={cn(
+                    "object-cover",
+                    // Fade in while slowly moving back (zoom out). Once faded out, reset the zoom for next time.
+                    active
+                      ? "opacity-100 transition-[opacity,scale] duration-[1.2s,6.5s] ease-[ease,cubic-bezier(.2,.6,.3,1)]"
+                      : "opacity-0 transition-[opacity,scale] delay-[0s,1.2s] duration-[1.2s,0s]",
+                    active && started && !reduceMotion ? "scale-100" : "scale-114",
+                  )}
+                  style={{ objectPosition: photo.position }}
+                />
+              );
+            })}
+
+            {/* Shade at the top and bottom, so the labels read well on any photo. */}
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-linear-to-t from-soil/60 via-transparent via-40% to-soil/30"
             />
-          );
-        })}
 
-        <p
-          aria-live="polite"
-          className="absolute start-3 bottom-3 rounded-full bg-primary/85 px-3 py-1.5 text-xs text-primary-foreground"
-        >
-          {t(`photos.${current.key}.caption`)}
-        </p>
-        {!reduceMotion && (
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? t("play") : t("pause")}
-            className="absolute end-3 bottom-3 flex size-11 items-center justify-center rounded-full bg-primary/85 text-primary-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            {paused ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
-          </button>
-        )}
+            {/* Which part of the story this photo is: from close up → the whole view. */}
+            <p className="absolute start-3.5 top-3.5 flex items-center gap-2 rounded-full bg-soil/55 px-3 py-1.5 text-xs text-primary-foreground backdrop-blur-sm">
+              <span className="size-1.5 rounded-full bg-leaf" aria-hidden />
+              {t(`photos.${current.key}.step`)}
+            </p>
+
+            <p aria-live="polite" className="absolute start-4 end-18 bottom-4 text-primary-foreground">
+              <span className="block text-[11px] opacity-80">{t(`photos.${current.key}.place`)}</span>
+              <span className="font-serif text-lg font-medium md:text-xl">{t(`photos.${current.key}.caption`)}</span>
+            </p>
+
+            {!reduceMotion && (
+              <button
+                type="button"
+                onClick={() => setPaused((p) => !p)}
+                aria-label={paused ? t("play") : t("pause")}
+                className="absolute end-3 bottom-3 flex size-11 items-center justify-center rounded-full bg-soil/55 text-primary-foreground backdrop-blur-sm transition-colors hover:bg-soil/75 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+              >
+                {paused ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* The hero is on screen at load, so it uses a CSS entrance (not the chapter rise-in). */}
+        <div className="flex flex-1 animate-in flex-col px-6 pt-6 duration-1400 fill-mode-both delay-1000 fade-in slide-in-from-bottom-2 sm:px-8 md:flex-none md:p-0">
+          <p className="mb-2 text-sm text-muted-foreground">{t("eyebrow")}</p>
+          <h1 id="hero-heading" className="font-heading text-[30px] leading-normal font-medium sm:text-4xl lg:text-6xl lg:leading-snug">
+            {t.rich("title", {
+              mark: (chunks) => <mark className="rounded bg-secondary px-1.5 text-inherit">{chunks}</mark>,
+            })}
+          </h1>
+          <p className="mt-2.5 font-serif text-[19px] leading-relaxed text-card-foreground lg:text-2xl">{t("question")}</p>
+
+          <p className="mt-auto flex items-center gap-2 py-6 text-[13px] text-muted-foreground md:mt-10 md:py-0 md:text-sm">
+            <ChevronDown className="size-4 animate-bounce motion-reduce:animate-none" aria-hidden />
+            {t("scrollHint")}
+          </p>
+        </div>
       </div>
-
-      <div className="mx-auto w-full max-w-xl animate-in px-6 pt-6 duration-1400 fill-mode-both delay-1000 fade-in slide-in-from-bottom-2 sm:px-8">
-        <p className="mb-2 text-sm text-muted-foreground">{t("eyebrow")}</p>
-        <h1 className="font-heading text-[30px] leading-normal font-medium sm:text-4xl">
-          {t.rich("title", {
-            mark: (chunks) => <mark className="rounded bg-secondary px-1.5 text-inherit">{chunks}</mark>,
-          })}
-        </h1>
-        <p className="mt-2.5 font-serif text-[19px] leading-relaxed text-card-foreground">{t("question")}</p>
-      </div>
-
-      <p className="mx-auto mt-auto flex w-full max-w-xl items-center gap-2 px-6 py-6 text-[13px] text-muted-foreground sm:px-8">
-        <ChevronDown className="size-4" aria-hidden />
-        {t("scrollHint")}
-      </p>
-    </section>
+    </Chapter>
   );
 }

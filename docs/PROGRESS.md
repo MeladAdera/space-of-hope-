@@ -57,22 +57,31 @@ The design reference is the old version. Screenshots are in [`docs/design/`](des
 
 | Page | Reference | Status |
 |---|---|---|
-| Home | [home-mobile.png](design/home-mobile.png) | ✅ Done |
+| Home | [desktop](design/home-desktop.png), [tablet](design/home-tablet.png), [mobile](design/home-mobile-chapters.png) (old mobile: [home-mobile.png](design/home-mobile.png)) | ✅ Done |
 | City | [city-mobile.png](design/city-mobile.png), [city-leaf-open-mobile.png](design/city-leaf-open-mobile.png) | 🟡 Next |
 | About | [about-mobile.png](design/about-mobile.png) | ⏳ (page not built yet) |
 | Admin | [admin-login-mobile.png](design/admin-login-mobile.png) | ⏳ |
 | Not found | [not-found-mobile.png](design/not-found-mobile.png) | ⏳ |
 
-The design is for **mobile only**. For tablet and desktop, we keep the same style 
+The old design was for **mobile only**. For tablet and desktop we design each page with options first, then pick one.
 
 ### Home page: done
-- New header (logo, name, "عن المنصّة") and a dark green footer, used on every page.
-- Hero: 3 photos that fade and slowly zoom, caption, pause button. Photos live in `apps/web/src/features/home/images/`.
-- The thread grows as you scroll, with small leaves on it. After you plant a leaf, a light green leaf appears on it.
-- Plant form: pick a city (chips), then the existing form. Examples come from `GET /api/leaves/featured`, with links to every city.
-- Ending: the thread curves down, a tree grows and blooms, and roots grow above the footer.
-- Respects "reduce motion". Tested on mobile, tablet, and desktop.
-- Code: `apps/web/src/features/home/`. Shared helpers: `components/motion/reveal.tsx`, `lib/use-reading-line.ts`, `lib/use-reduced-motion.ts`.
+
+Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
+
+- The page is **5 full-screen chapters**: hero → intro → plant → examples → ending.
+- **Every scroll moves one chapter** (desktop, tablet and mobile). No buttons: CSS scroll snap + a small wheel script.
+- When a chapter arrives, its parts **rise in** one after another.
+- A **vine** grows down into each chapter: down the middle on tablet/desktop (with branches to the title, the form and the 3 cards), down the side on mobile.
+- At the end the vine wraps around the text, reaches the ground, the **tree blooms**, and **roots** spread above the footer.
+- Tablet/desktop use two columns with the vine in the gap. We chose this from 3 desktop options (the mockups were deleted after the choice).
+- The hero shows the photos in a paper-style frame, with a slow zoom and crossfade.
+- The intro explains the 3 leaf kinds, each with its own icon (leaf, bud, flower).
+- The plant chapter has a **dot map of Syria**, the only city picker on the page. Tap a city (on phones, the nearest city to the tap) and the dots around it turn green. The plant form is shown from the start on desktop and tablet, and opens after the tap on phones.
+- Each example card has a small «شجرة <city>» pill that opens that city's tree.
+- Respects "reduce motion" (normal scroll, everything shown at once). Works without JavaScript.
+- Last check: types, lint and production build pass. Scroll steps, the map, and the form work on desktop, tablet and mobile. No hydration errors over 9 loads. With reduced motion, nothing is hidden.
+- Header and dark green footer are shared by every page.
 - Note: the "عن المنصّة" and "الخصوصية" links go to `/about`, which shows "not found" until the About page is built.
 
 ### City page: what it needs

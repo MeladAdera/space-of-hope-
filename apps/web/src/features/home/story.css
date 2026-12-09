@@ -1,0 +1,78 @@
+/*
+ * Home story styles: chapters, snapping, rise-in and the vine reveal.
+ * Full explanation: docs/home.md
+ */
+
+/* ---- 1. Snapping: every scroll moves one whole chapter ----
+   Only on the home page (the only page with [data-story]) and only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-story]) {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+  }
+}
+
+[data-chapter] {
+  scroll-snap-align: start;
+  /* A fast swipe still stops at the next chapter, never skips one. */
+  scroll-snap-stop: always;
+}
+
+/* The hero snaps with the site header above it. 4rem = the header height (h-16). */
+[data-chapter="hero"] {
+  scroll-margin-top: 4rem;
+}
+
+/* The last snap point is the very bottom of the page, so the footer can be reached. */
+html:has([data-story]) [data-site-footer] {
+  scroll-snap-align: end;
+}
+
+/* ---- 2. Rise-in: when a chapter arrives, its parts rise in one after another ----
+   [data-rise] marks a part; --rise is its order (0, 1, 2…), 120ms apart.
+   Parts are hidden only after the script is ready ([data-ready]), so the page works without JS. */
+[data-story] [data-rise] {
+  transition:
+    opacity 0.7s ease,
+    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--rise, 0) * 120ms + 150ms);
+}
+
+[data-story][data-ready] [data-chapter]:not([data-in]) [data-rise] {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+/* ---- City map (dot map of Syria) ----
+   On arrival the dots appear from east to west (--sweep, set per dot).
+   When a city is picked, the dots near it turn green, nearest first (--wave, set per dot). */
+.map-dot {
+  /* Clearly visible on the cream page, but still quieter than the city dots. */
+  fill: color-mix(in oklab, var(--primary) 32%, var(--background));
+  opacity: 0;
+  transition:
+    fill 0.4s ease var(--wave, 0ms),
+    opacity 0.6s ease calc(var(--sweep, 0ms) + 200ms);
+}
+
+.map-dot[data-lit] {
+  fill: color-mix(in oklab, var(--leaf) 75%, var(--primary));
+}
+
+[data-chapter][data-in] .map-dot,
+[data-story]:not([data-ready]) .map-dot {
+  opacity: 1;
+}
+
+/* ---- 3. The vine grows down into the chapter that just arrived ---- */
+.story-vine-reveal {
+  transition: height 1.4s cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-story] [data-rise],
+  .story-vine-reveal,
+  .map-dot {
+    transition: none;
+  }
+}

@@ -1,0 +1,317 @@
+# Home page
+
+How the home page works: its parts, its layout on each screen, its CSS, its animations, and the names used in the code.
+
+Code: [`apps/web/src/features/home/`](../apps/web/src/features/home/) · Page: [`apps/web/src/app/page.tsx`](../apps/web/src/app/page.tsx)
+Design reference: [desktop](design/home-desktop.png) · [tablet](design/home-tablet.png) · [mobile](design/home-mobile-chapters.png)
+
+---
+
+## 1. The idea in one paragraph
+
+The home page tells one story in **5 chapters**. Each chapter fills the screen. **Every scroll moves one whole chapter**, on desktop, tablet, and mobile. There are no "next" buttons. When a chapter arrives, its parts **rise in** one after another, and a **vine** grows down into it. At the end the vine reaches the ground, a **tree blooms**, and **roots** spread above the footer.
+
+---
+
+## 2. The chapters
+
+| # | Name (`data-chapter`) | Component | What it shows |
+|---|---|---|---|
+| 1 | `hero` | `hero.tsx` | The photo frame, title, question, the "اسحب، والحكاية بتكمل" hint |
+| 2 | `intro` | `intro-chapter.tsx` | "أهل المدينة أدرى بشعابها.", 3 short paragraphs, and the 3 leaf kinds with their drawings (leaf, bud, flower). **The vine starts here.** |
+| 3 | `plant` | `plant-chapter.tsx` | **Dot map of Syria**: the only city picker on the page. Then the plant form (desktop/tablet: shown from the start; phone: a dashed hint card until a city is picked) |
+| 4 | `featured` | `featured-chapter.tsx` | 3 example leaves (from the API). Each card has a pill link «شجرة <city>» to that city's tree |
+| 5 | `finale` | `finale-chapter.tsx` | Dark ending: title, text, button, the tree, the roots |
+
+While the cities load, a skeleton chapter (`data-chapter="loading"`) takes the place of chapters 3 and 4, so nothing jumps.
+
+---
+
+## 3. Files
+
+```
+features/home/
+├── components/
+│   ├── home-story.tsx       The wrapper: runs the chapters, draws the vine, shares the story state
+│   ├── chapter.tsx          <ChapterColumns>, <ChapterHeading>, rise() (+ re-exports <Chapter>)
+│   ├── chapter-section.tsx  <Chapter> (client: reads the story state to set data-in)
+│   ├── hero.tsx             Chapter 1
+│   ├── intro-chapter.tsx    Chapter 2
+│   ├── plant-chapter.tsx    Chapter 3
+│   ├── city-map.tsx         The dot map inside chapter 3 (every size)
+│   ├── featured-chapter.tsx Chapter 4 (server component: fetches the examples)
+│   ├── finale-chapter.tsx   Chapter 5
+│   ├── bloom-tree.tsx       The tree drawing and its bloom timeline
+│   └── story-vine.tsx       Measures the page and draws the vine (SVG)
+├── vine.ts                  The vine's shape: pure functions, positions in → paths out
+├── syria-map.ts             The dot map's geometry: projection, the dots, city points (pure)
+├── use-chapters.ts          Which chapter is on screen + one wheel gesture = one chapter
+├── story-context.tsx        Shared state: planted city, finale reached
+├── story.css                Snapping, rise-in, vine reveal
+├── data.ts                  getFeaturedLeaves() (cached)
+└── images/                  Hero photos (temporary)
+
+Used from other features:
+features/cities/places.ts             Where each city is (lon/lat), and which names sit on the right
+features/cities/syria-outline.ts      The outline of Syria + the Golan (Natural Earth, public domain)
+features/leaves/components/kind-icon.tsx  The leaf / bud / flower drawings (also for the city tree later)
+```
+
+How they fit together:
+
+```
+page.tsx
+└── <HomeStory>                         data-story, holds the state
+    ├── <Hero/>                         data-chapter="hero"
+    ├── <IntroChapter/>                 data-chapter="intro"
+    ├── <Suspense> <PlantChapter/>      data-chapter="plant"
+    │              <FeaturedChapter/>   data-chapter="featured"
+    ├── <FinaleChapter/>                data-chapter="finale"
+    └── <StoryVine/>                    one SVG over everything (decorative)
+```
+
+---
+
+## 4. Layout on each screen
+
+The breakpoint is Tailwind's `md` (**768px**). The same value is used for the vine (`WIDE_QUERY` in `story-vine.tsx`).
+
+| | Phone (< 768px) | Tablet and desktop (≥ 768px) |
+|---|---|---|
+| Columns | One column | Two columns with a wide middle gap: `md:gap-x-24`, `lg:gap-x-40` |
+| Vine | Down the **side gutter** (the end side: left in Arabic) | Down the **middle**, between the two columns |
+| Room for the vine | `pe-14` (56px end padding) on every chapter | The middle gap |
+| Hero | Photo on top, text under it, hint at the bottom | Text on the start side, photo on the end side. The photo gets the wider column (`1fr 1.2fr`, `1fr 1.4fr` on desktop) and up to 760px / 80% of the screen height. No vine here, so the gap is narrow |
+| Plant | Title → dot map (tap anywhere: nearest city) → hint card, then the form once a city is picked | Title + form on the start side (form shown from the start), the **dot map** on the end side |
+| Featured | Title → cards | Title, then 3 cards in a row under it |
+| Finale text | Start-aligned | Centered, with the vine wrapping around it |
+
+Page width: `max-w-6xl` (1152px), with `px-8` on tablet and desktop.
+
+`<ChapterColumns>` in `chapter.tsx` holds these rules in one place. Use it for any new chapter.
+
+### The hero photo frame
+
+- **Paper mat:** an outer card (`bg-card`, `border`, `rounded-[20px]`, 10px padding, a soft green shadow). The photo sits inside with `rounded-[13px]`.
+- **Shade:** a gradient over the photo (dark at the bottom, light at the top), so the labels read well on any photo.
+- **Step badge** (top start): where this photo sits in the story. The 3 photos go from close up to the whole view: "من قريب" → "أقرب للمعلم" → "المشهد كامل".
+- **Caption** (bottom start): the place (small) and the name (Naskh). It is read aloud by screen readers when it changes (`aria-live`).
+- **Pause button** (bottom end): stops the photos. Needed for accessibility: content that moves on its own for more than 5 seconds must be stoppable.
+- **Not shown, on purpose:** no tabs and no progress bar (we tried them and chose a cleaner frame).
+- **Text:** `Home.hero.photos.<detail|mid|wide>.{alt, place, caption, step}` in `messages/ar.json`.
+
+### The city map (chapter 3, tablet and desktop)
+
+A **dot map of Syria**: the country drawn with ~2,300 small dots, and the cities as darker dots with their names.
+
+- **Shape:** `features/cities/syria-outline.ts`, from Natural Earth 1:50m (public domain).
+  - Natural Earth leaves the **Golan** out of Syria by default. We add it back and draw it as part of Syria (the UN position).
+  - Hatay/Iskenderun is not included, as on most maps.
+  - **Ask the project owner before changing either.**
+- **Geometry:** `syria-map.ts` (pure, computed once):
+  - `project(lon, lat)`: longitude/latitude → map position. Longitude is scaled by cos(34.8°), so the shape isn't stretched.
+  - `DOTS`: a honeycomb grid (`DOT_STEP = 8.5`, `DOT_R = 2.4`), keeping only the dots inside the outline.
+  - `CITY_POINTS`: each city from `features/cities/places.ts`.
+- **Colors:**
+  - Country dots: `color-mix(primary 32%, background)`. They're dark enough to see, but quieter than the cities.
+  - The wave: `color-mix(leaf 75%, primary)`.
+  - Cities: `primary`.
+- **Picking a city:**
+  - Each city is a real `<button>` (32px hit area, `aria-pressed`).
+  - Clicking one turns the dots within `WAVE_RADIUS = 90` green, nearest first (the **wave**).
+  - The city's dot gets bigger with a soft ring, and its name turns bold. The form gets the city's name.
+- **Tap anywhere (phones):** on a phone, cities like Hama, Homs and Idlib are ~16px apart, too close for a button each. So on phones the buttons let taps through (`max-md:pointer-events-none`), and a tap anywhere on the map picks the **nearest city** within `TAP_RADIUS = 70` map units (~40px). See `nearestCity()` in `syria-map.ts`. On desktop a click that misses every button does the same. Keyboard users still have the buttons.
+- **Labels:** every city's name shows on every size (11px on phones, 13px from `sm`, 15px from `md`). To the left of the dot, or to the right for the cities in `LABEL_ON_RIGHT`. `pl-10` (phone) and `pl-16` (tablet) leave room for the coastal names.
+- **New city:** add it to `CITY_PLACES`. A city missing from there still shows, as a chip under the map.
+- **The form before a city:** `PlantLeafForm` takes `citySlug: null`. Then its title is «ازرع ورقة بمدينتك» and the send button is off and says «اختار مدينتك عالخريطة أوّل». The form has no `key`, so picking another city keeps what was already written.
+- **Reading a city's leaves:** through the city tree pills in the featured chapter, and the city page (`/<slug>`).
+
+---
+
+## 5. Scrolling: one chapter per scroll
+
+Two pieces work together.
+
+**1. CSS scroll snap** (`story.css`). Handles the keyboard, touch swipes, and the scrollbar.
+
+| Rule | Why |
+|---|---|
+| `html:has([data-story]) { scroll-snap-type: y mandatory }` | Snap only on the home page (the only page with `data-story`) |
+| `[data-chapter] { scroll-snap-align: start; scroll-snap-stop: always }` | Each chapter is a stop. A fast swipe can't skip one |
+| `[data-chapter="hero"] { scroll-margin-top: 4rem }` | The hero snaps with the site header above it (4rem = `h-16`) |
+| `[data-site-footer] { scroll-snap-align: end }` (home only) | The bottom of the page is the last stop, so the footer can be reached |
+
+**2. The wheel script** (`use-chapters.ts`). The browser alone snaps a small wheel notch back to the same chapter, and a trackpad swipe can skip several chapters. So the script turns **one wheel gesture into one step**:
+
+- It calls `preventDefault()` on the wheel event and scrolls to the next or previous chapter (`scrollIntoView`, smooth).
+- It locks for `STEP_LOCK_MS = 900` ms. While trackpad events keep coming, the lock is extended by `GESTURE_GAP_MS = 180` ms each time. This stops trackpad momentum from moving two chapters.
+- **Tall chapters** (taller than the screen, like the plant chapter on a phone once the form is open) **scroll normally** until their edge shows. Then the next wheel step moves on.
+- The script does **not** handle: Ctrl+wheel (zoom), sideways scrolling, scrolling inside a `textarea`, scrolling up from the first chapter, or scrolling down from the last chapter (toward the footer).
+
+**Which chapter is "active"?** The last chapter whose top has passed **50% of the screen height** (`ACTIVE_LINE = 0.5`).
+
+---
+
+## 6. Animations
+
+All timings in one table:
+
+| Name | What moves | Where | Duration | Delay | Easing |
+|---|---|---|---|---|---|
+| **Snap scroll** | The page moves one chapter | browser + `use-chapters.ts` | browser smooth scroll (~0.5–0.8s) | – | browser |
+| **Rise-in** | Parts of a chapter: fade in + move up 28px | `story.css`, `[data-rise]` | opacity 0.7s, move 0.9s | `--rise × 120ms + 150ms` | `ease` / `cubic-bezier(.2,.7,.2,1)` |
+| **Vine reveal** | The vine grows down to the active chapter | `story.css`, `.story-vine-reveal` | 1.4s | – | `cubic-bezier(.3,.6,.2,1)` |
+| **Hero entrance** | Hero text fades and slides up once, on load | `hero.tsx` (tw-animate-css) | 1.4s | 1s | ease |
+| **Hero photos** | Crossfade between 3 photos, each one slowly moving back (zoom out 114% → 100%) | `hero.tsx` | fade 1.2s, zoom 6.5s | a new photo every 5.5s (`INTERVAL_MS`) | ease / `cubic-bezier(.2,.6,.3,1)` |
+| **Scroll hint** | The small arrow bounces | `hero.tsx` (`animate-bounce`) | 1s, forever | – | Tailwind bounce |
+| **Tree: trunk** | Draws itself upward | `bloom-tree.tsx` | 1s | 1.2s | ease-out |
+| **Tree: branches** | Draw themselves | `bloom-tree.tsx` | 0.8s | 2s | ease-out |
+| **Tree: crown** | 13 leaves pop in, one by one | `bloom-tree.tsx` | 0.7s each | 2.3s + 0.09s × leaf | springy `cubic-bezier(.2,.9,.3,1.35)` |
+| **Tree: flower** | Opens with a small turn | `bloom-tree.tsx` | 1.3s | 3.1s | springy `cubic-bezier(.2,.9,.3,1.2)` |
+| **"Your leaf" note** | Fades in under the tree (only after planting) | `finale-chapter.tsx` | 1s | 4.1s | ease |
+| **Map sweep** | The map's dots appear from east to west when the chapter arrives | `story.css`, `.map-dot` | 0.6s each | 0.2s + up to 0.6s (`--sweep`) | ease |
+| **Map wave** | Picking a city turns the dots around it green, nearest first | `story.css`, `.map-dot[data-lit]` | 0.4s each | 6ms per unit of distance (`--wave`) | ease |
+| **Form opens** | The form fades and slides in after a city is picked (on phones it appears then; on desktop it is already there) | `plant-chapter.tsx` | 0.5s | – | ease |
+
+The tree delays all live in `BLOOM_TIMING` (`bloom-tree.tsx`). They start when the finale arrives (`finaleReached`). The vine needs ~1.4s to reach the ground first, so the trunk waits 1.2s.
+
+### How rise-in works
+
+- Mark a part with `{...rise(n)}` (from `chapter.tsx`). It adds `data-rise` and `--rise: n`.
+- `n` is the order: 0 comes first, then 1, 2… (120ms apart).
+- CSS hides a part only when **both** are true: the story is ready (`[data-story][data-ready]`) and its chapter has not arrived (`[data-chapter]:not([data-in])`).
+- `use-chapters.ts` works out which chapters have arrived (the active one and every one before it). `<Chapter>` reads that from the story state and **React** sets `data-in`. Once in, a chapter stays in.
+- `data-ready` is set by React once the script runs, so **without JavaScript nothing is hidden**.
+- `<Chapter>` adds `data-in` only after it has hydrated (`useHydrated()` in `lib/use-hydrated.ts`), because a chapter that streams in late may already count as arrived.
+- The script never changes the DOM itself. That keeps React's hydration clean: the plant and featured chapters stream in later, and React would complain about attributes it did not set.
+- The hero does not use rise-in. It is on screen at load, so it has its own CSS entrance.
+
+Orders used now:
+
+| Chapter | Order |
+|---|---|
+| intro | title `0`, paragraphs `2`, the 3 kinds `3`, `4`, `5` |
+| plant | title `0`, map `1`, form card `2` |
+| featured | title `0`, cards `1`, `2`, `3` |
+| finale | text block `0` (then the tree blooms on its own timeline) |
+
+---
+
+## 7. The vine
+
+One SVG (`story-vine.tsx`) covers the whole story. It is decorative (`aria-hidden`), sits on top (`z-10`), and never blocks clicks (`pointer-events-none`).
+
+### Anchors: where the vine goes
+
+The vine reads the real position of these elements. **To move the vine, move the element.** The vine follows on the next resize.
+
+| `data-vine` | Element | The vine… |
+|---|---|---|
+| `intro` | Intro title | starts 40px above it (24px on phones) with two small leaves, and sends a leaf to it |
+| `form` | Plant form card | sends a branch with a bud to it |
+| `card` (×3) | Featured leaf cards | forks above them: one branch to the top of each card (phone: a small leaf next to each) |
+| `ending` | Dark part of the finale | changes from dark green to light green just before it |
+| `ending-text` | Finale text block | wraps around it with two arches (tablet and desktop) |
+| `ground` | Space under the text | ends at its bottom middle. The tree stands there |
+| `roots` | Dark soil strip | spreads 8 roots across the full width |
+
+### Shape
+
+`vine.ts` holds the shape as **pure functions**: positions in, paths out. No DOM and no React, so it's easy to read and change.
+
+- `buildVine(input)` → `wideVine()` (tablet and desktop) or `narrowVine()` (phone).
+- Phone gutter: `GUTTER = 27` px from the end edge. It matches `pe-14`.
+- Tones:
+
+| Tone | Color | Used for |
+|---|---|---|
+| `ink` | `var(--primary)` #124b31 | the stem on the cream page |
+| `light` | `var(--leaf)` #9dc27a | the stem on the dark ending, light leaves |
+| `root` | #3e7a57 | roots |
+
+- Leaf shape: `LEAF` path, 21px. Bud: `BUD` path, cream (#e6d9a8) with a green outline.
+
+### Growing
+
+- A `<clipPath>` rectangle (`.story-vine-reveal`) hides the vine below a "tip".
+- Tip = bottom of the active chapter − 40px (`TIP_GAP`). In the last chapter, or with reduced motion: the whole vine.
+- When the tip changes, CSS animates the rectangle's height over **1.4s**. That is the "growing" you see.
+
+### When it redraws
+
+On any size change of the story (`ResizeObserver`): fonts load, the cards arrive, the form opens, the window resizes.
+
+---
+
+## 8. Shared state (`story-context.tsx`)
+
+| Field | Set by | Used by |
+|---|---|---|
+| `plantedCity` | `PlantChapter` after a leaf is saved | `FinaleChapter`: one crown leaf turns cream, and a note "الورقة الفاتحة إلك، من …" appears |
+| `finaleReached` | `HomeStory` (active chapter = last) | `BloomTree`: starts the bloom |
+
+---
+
+## 9. Accessibility and "reduce motion"
+
+- With **reduce motion** turned on in the OS:
+  - no snapping (normal scroll)
+  - no wheel script
+  - no rise-in (everything shows at once)
+  - the whole vine is drawn at once
+  - the tree is already bloomed
+  - the hero photos stop changing
+- Keyboard: arrows, Page Up/Down, and Space move chapter by chapter (CSS snap). Tab moves focus normally, and the page follows it.
+- Without JavaScript, all content is visible (see rise-in).
+- Every chapter is a `<section>` with `aria-labelledby` pointing to its title.
+- The vine, the dome, and the tree are `aria-hidden`.
+
+---
+
+## 10. Names: quick reference
+
+| Name | Kind | Meaning |
+|---|---|---|
+| `data-story` | attribute | The story wrapper. Turns on snapping for the page |
+| `data-ready` | attribute (set by React) | The script runs, so rise-in may hide parts |
+| `data-chapter="…"` | attribute | A chapter and its name |
+| `data-in` | attribute (set by React, from `reached`) | This chapter has arrived |
+| `data-rise` + `--rise` | attribute + CSS variable | A part that rises in, and its order |
+| `data-vine="…"` | attribute | An anchor the vine follows |
+| `data-site-footer` | attribute | The footer (the last snap stop on the home page) |
+| `.story-vine-reveal` | class | The clip rectangle that grows the vine |
+| `.map-dot`, `data-lit`, `--wave`, `--sweep` | class, attribute, CSS variables | A dot of the map, lit by the wave, and its two delays |
+| `PLANT_CHAPTER_ID` | constant (`"plant"`) | The plant chapter's id. The finale button links to `#plant` |
+| `ACTIVE_LINE`, `STEP_LOCK_MS`, `GESTURE_GAP_MS` | constants | `use-chapters.ts` |
+| `WIDE_QUERY`, `TIP_GAP` | constants | `story-vine.tsx` |
+| `GUTTER` | constant | `vine.ts` |
+| `BLOOM_TIMING`, `PLANTED_LEAF` | constants | `bloom-tree.tsx` |
+
+---
+
+## 11. How to…
+
+**Add a chapter**
+1. Make a component that returns `<Chapter name="my-name" aria-labelledby="…">`, with `<ChapterColumns>` inside.
+2. Add `{...rise(n)}` to the parts that should rise in.
+3. Put it in `page.tsx` in the right order. Nothing else is needed: snapping, rise-in, and the active chapter all find it by `data-chapter`.
+
+**Make the animations faster or slower**
+- Rise-in: `story.css` (0.7s / 0.9s, 120ms step).
+- Vine: `.story-vine-reveal` in `story.css` (1.4s). If you change it, move `BLOOM_TIMING.trunk` too, so the tree starts after the vine arrives.
+- Tree: `BLOOM_TIMING` in `bloom-tree.tsx`.
+
+**Change how the wheel feels:** `STEP_LOCK_MS` and `GESTURE_GAP_MS` in `use-chapters.ts`.
+
+**Make the vine visit a new element:** add `data-vine="name"` to it, read it in `measure()` (`story-vine.tsx`), add it to `VineInput`, and draw it in `vine.ts`.
+
+---
+
+## 12. Checks before a change is done
+
+- [ ] Desktop (1440×900): each wheel scroll moves one chapter, up and down. The last one reaches the footer.
+- [ ] Tablet (820×1180): the same, with the vine in the middle.
+- [ ] Phone (390×844): one swipe moves one chapter. After picking a city, the plant chapter scrolls normally inside.
+- [ ] The vine doesn't cross any text, and it ends under the tree.
+- [ ] Reduce motion: no snapping, everything visible, the vine drawn at once.
+- [ ] `npm run lint`, `npx tsc --noEmit`, and `npx next build` (in `apps/web`) pass. The build needs the API running.

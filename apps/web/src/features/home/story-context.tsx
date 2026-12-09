@@ -1,23 +1,27 @@
 "use client";
 
-import { createContext, use, useState } from "react";
+import { createContext, use } from "react";
 
-interface Story {
-  /** The city the visitor just planted a leaf in, or null. Their leaf then shows on the thread and the tree. */
+export interface Story {
+  /** The city the visitor just planted a leaf in, or null. Their leaf then shows on the tree. */
   plantedCity: string | null;
   setPlantedCity: (city: string) => void;
+  /** True once the last chapter (the finale) is on screen: the tree blooms. */
+  finaleReached: boolean;
+  /** Names of the chapters that have arrived. <Chapter> reads it to set [data-in]. */
+  reached: ReadonlySet<string>;
 }
 
-const StoryContext = createContext<Story | null>(null);
+export const StoryContext = createContext<Story | null>(null);
 
-/** Shared state for the home page story (thread, plant form, ending tree). */
-export function StoryProvider({ children }: { children: React.ReactNode }) {
-  const [plantedCity, setPlantedCity] = useState<string | null>(null);
-  return <StoryContext value={{ plantedCity, setPlantedCity }}>{children}</StoryContext>;
+/** The story state, or null outside the home story (a <Chapter> can render anywhere). */
+export function useOptionalStory() {
+  return use(StoryContext);
 }
 
+/** Shared state of the home story. Provided by <HomeStory>. */
 export function useStory() {
   const story = use(StoryContext);
-  if (!story) throw new Error("useStory must be used inside <StoryProvider>");
+  if (!story) throw new Error("useStory must be used inside <HomeStory>");
   return story;
 }

@@ -30,8 +30,9 @@ function toErrorKey(error: unknown): ErrorKey {
 }
 
 interface Props {
-  citySlug: string;
-  cityName: string;
+  /** null: no city yet (the home page shows the form before a city is picked). Sending waits for one. */
+  citySlug: string | null;
+  cityName: string | null;
   /** Called once the leaf is saved. */
   onPlanted?: () => void;
 }
@@ -51,6 +52,7 @@ export function PlantLeafForm({ citySlug, cityName, onPlanted }: Props) {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!citySlug) return;
     if (body.trim().length < LEAF_BODY_MIN) {
       setError("bodyTooShort");
       return;
@@ -90,8 +92,10 @@ export function PlantLeafForm({ citySlug, cityName, onPlanted }: Props) {
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5 rounded-xl border bg-card p-5">
       <div className="space-y-1">
-        <h2 className="font-heading text-xl font-medium">{t("title", { city: cityName })}</h2>
-        <p className="text-sm text-muted-foreground">{t("description")}</p>
+        <h2 className="font-heading text-xl font-medium">
+          {cityName ? t("title", { city: cityName }) : t("titleNoCity")}
+        </h2>
+        <p className="text-sm text-muted-foreground">{cityName ? t("description") : t("pickCityFirst")}</p>
       </div>
 
       <fieldset className="space-y-2">
@@ -162,9 +166,9 @@ export function PlantLeafForm({ citySlug, cityName, onPlanted }: Props) {
         </p>
       )}
 
-      <Button type="submit" size="lg" disabled={submitting} className="h-11 w-full rounded-full">
+      <Button type="submit" size="lg" disabled={submitting || !citySlug} className="h-11 w-full rounded-full">
         <Sprout aria-hidden />
-        {submitting ? t("submitting") : t("submit")}
+        {!citySlug ? t("pickCityFirst") : submitting ? t("submitting") : t("submit")}
       </Button>
     </form>
   );
