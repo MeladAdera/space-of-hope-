@@ -9,7 +9,7 @@ export class CitiesRepository {
   /** Alphabetical order only. We never rank cities against each other. */
   findAll(): Promise<City[]> {
     return this.db.query<City>(
-      'SELECT id, slug, name FROM cities ORDER BY sort_key',
+      'SELECT id, slug, name FROM cities ORDER BY position NULLS LAST, sort_key',
     );
   }
 

@@ -34,6 +34,7 @@ We build in this order and finish each part before the next:
 - 3 tables: `cities`, `leaves`, `me_too`.
 - SQL files: `db/migrations/` (tables) and `db/seeds/` (14 cities + 9 example leaves).
 - City names are stored as JSON (`{"ar": "حلب"}`), so we can add more languages later.
+- City order: دمشق, اللاذقية, إدلب, حلب are pinned first (`position` 1–4, migration `002_city_position.sql`); the rest follow alphabetically. To change it, edit `position` in `db/seeds/001_cities.sql` and run `npm run db:seed`.
 
 ### 3. Backend (API)
 - 3 modules: `cities`, `leaves`, `admin`.
