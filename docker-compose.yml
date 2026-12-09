@@ -1,3 +1,6 @@
+# Fixed project name, so the same database (and its data volume) is used whatever the folder is called.
+name: masahat-amal
+
 services:
   db:
     image: postgres:16-alpine
