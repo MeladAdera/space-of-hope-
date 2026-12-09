@@ -97,10 +97,19 @@ export function HeaderBar({ cities }: { cities: NavCity[] }) {
 
         <Link
           href={PLANT_HREF}
-          className={cn(buttonVariants(), "ms-auto h-10 gap-1.5 rounded-full px-4 text-sm md:h-11 md:px-5")}
+          className={cn(buttonVariants(), "ms-auto hidden h-11 gap-1.5 rounded-full px-5 text-sm md:inline-flex")}
         >
-          <Sprout className="max-md:hidden" aria-hidden />
+          <Sprout aria-hidden />
           {t("nav.plant")}
+        </Link>
+
+        {/* ---- Phone: «عن المنصّة» sits where the plant button is on desktop ---- */}
+        <Link
+          href="/about"
+          aria-current={current("/about")}
+          className="ms-auto flex h-10 items-center rounded-full border border-border px-4 text-sm font-medium hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none aria-[current=page]:bg-secondary md:hidden"
+        >
+          {t("nav.meetUs")}
         </Link>
 
         {/* ---- Phone ---- */}

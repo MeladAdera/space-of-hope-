@@ -11,7 +11,7 @@ Calm on purpose: a few quiet text links and one green button.
 | Size | What it shows |
 |---|---|
 | Tablet and desktop (from 768px) | Logo + «مساحة أمل» · «المدن ˅» (a menu with every city tree) · «خدمات مجانية •» (the dot = coming soon) · «عن المنصّة» · and at the end one green «ازرع ورقتك» button |
-| Phone | Logo + name · a small «ازرع ورقتك» · ☰. The ☰ opens a bottom sheet: الرئيسية, خدمات مجانية (with «قريباً»), عن المنصّة, the city pills, and a big «ازرع ورقتك» |
+| Phone | Logo + name · a small outlined «تعرّف علينا» link (to `/about`; the plant chapter is already on the home page, and the menu keeps its big «ازرع ورقتك») · ☰. The ☰ opens a bottom sheet: الرئيسية, خدمات مجانية (with «قريباً»), عن المنصّة, the city pills, and a big «ازرع ورقتك» |
 
 **Rules:**
 - **Current page:** its link gets a thin green line under it (`aria-current="page"`). On a city page, «المدن» is underlined and the city is checked in the menu.
@@ -31,7 +31,7 @@ components/layout/
 lib/use-scrolled.ts   true once the page is scrolled a little
 ```
 
-**Why the placeholder:** the header reads the page address (`usePathname`) to underline the current link. With Cache Components, Next allows that only inside a `<Suspense>` boundary. The placeholder (logo + «ازرع ورقتك») must not read the address, or the build fails on the city route.
+**Why the placeholder:** the header reads the page address (`usePathname`) to underline the current link. With Cache Components, Next allows that only inside a `<Suspense>` boundary. The placeholder (logo + «ازرع ورقتك» on desktop, «تعرّف علينا» on phones) must not read the address, or the build fails on the city route.
 
 **Texts:** `Common.nav.*`, plus `Common.services`, `Common.about`, `Common.soon` and `Common.mainNav`.
 

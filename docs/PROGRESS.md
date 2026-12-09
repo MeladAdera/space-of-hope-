@@ -121,7 +121,7 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 - Last check (2026-12-09): 20 browser checks pass with a test leaf (planted, published, undone, resolved, rejected, deleted; the database is left as it was). Types, lint, web and API builds pass, and the API tests pass (9).
 
 ### Header, footer and Not found page: done ✅ (details in [header.md](header.md))
-- Header: logo, «المدن» menu, «خدمات مجانية», «عن المنصّة», and one green «ازرع ورقتك». On phones: a small plant button and ☰, which opens a bottom sheet. It sticks to the top with a frosted look, except on the home page.
+- Header: logo, «المدن» menu, «خدمات مجانية», «عن المنصّة», and one green «ازرع ورقتك». On phones: a small «تعرّف علينا» link and ☰, which opens a bottom sheet. It sticks to the top with a frosted look, except on the home page.
 - Footer: kept simple (name, 3 links, «منصّة سورية مستقلة») plus «© 2026 melad.dev», which links to the Instagram.
 - Not found: a drawing of a seed that isn't planted yet, «هالصفحة لسّا ما زرعناها.», «رجوع للرئيسية», and a pill for every city.
 - Last check (2026-12-09): build, types and lint pass. The menu, the phone sheet, the current link, the frosted look, the home exception, and no sideways scroll at 360/375/768/1440px. No console errors.

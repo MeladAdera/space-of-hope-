@@ -37,8 +37,11 @@ async function HeaderPlaceholder() {
           <LogoMark />
           {t("appName")}
         </Link>
-        <Link href="/#plant" className={cn(buttonVariants(), "ms-auto h-10 rounded-full px-4 text-sm md:h-11 md:px-5")}>
+        <Link href="/#plant" className={cn(buttonVariants(), "ms-auto hidden h-11 rounded-full px-5 text-sm md:inline-flex")}>
           {t("nav.plant")}
+        </Link>
+        <Link href="/about" className="ms-auto flex h-10 items-center rounded-full border border-border px-4 text-sm font-medium md:hidden">
+          {t("nav.meetUs")}
         </Link>
       </Container>
     </header>
