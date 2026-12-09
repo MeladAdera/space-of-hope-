@@ -35,7 +35,7 @@ All of it lives in **one file**: `apps/web/src/features/about/author.ts`.
 ```ts
 export const AUTHOR = {
   name: "Melad Adera",
-  photo: "/melad.jpg",       // a file in apps/web/public (a 400×400 square crop); empty = the logo is shown
+  photo: "/melad-portrait.jpg",       // a file in apps/web/public (a 400×400 square crop); empty = the logo is shown
   role: "مهندس برمجيات من اللاذقية",
   website: "https://melad-adera.vercel.app/",   // the name links here
   instagram: "https://www.instagram.com/melad.dev",
@@ -44,6 +44,7 @@ export const AUTHOR = {
 ```
 
 - A link left empty (`""`) is not shown.
+- The Instagram and LinkedIn buttons show each logo in its own colours (`components/brand-icons.tsx`).
 - Every outside link opens in a new tab. Screen readers hear «(بيفتح بصفحة جديدة)».
 - The name is in Latin letters, so it is marked `dir="ltr"`.
 
@@ -56,6 +57,7 @@ apps/web/src/
 ├─ app/about/page.tsx                    the route + page title «عن المنصّة · مساحة أمل»
 └─ features/about/
    ├─ author.ts                          the maker card values (above)
+   ├─ components/brand-icons.tsx         the Instagram and LinkedIn logos
    └─ components/about-page.tsx          the whole page
 ```
 

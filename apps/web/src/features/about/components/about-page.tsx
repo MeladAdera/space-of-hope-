@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId } from "react";
 import { useTranslations } from "next-intl";
-import { ExternalLink, PencilLine, Search, ShieldCheck, Sprout } from "lucide-react";
+import { PencilLine, Search, ShieldCheck, Sprout } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { LogoMark } from "@/components/layout/logo-mark";
 import { buttonVariants } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import wide from "@/features/home/images/wide.jpg";
 import { KindIcon } from "@/features/leaves/components/kind-icon";
 import { cn } from "@/lib/utils";
 import { AUTHOR } from "../author";
+import { InstagramIcon, LinkedInIcon } from "./brand-icons";
 
 const STEPS = [
   { key: "write", icon: <PencilLine className="size-5" strokeWidth={1.8} /> },
@@ -139,8 +140,8 @@ export function AboutPage() {
 function MakerCard() {
   const t = useTranslations("About");
   const links = [
-    { label: "Instagram", href: AUTHOR.instagram },
-    { label: "LinkedIn", href: AUTHOR.linkedin },
+    { label: "Instagram", href: AUTHOR.instagram, Icon: InstagramIcon },
+    { label: "LinkedIn", href: AUTHOR.linkedin, Icon: LinkedInIcon },
   ].filter((link) => link.href);
 
   return (
@@ -188,10 +189,10 @@ function MakerCard() {
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              className={cn(buttonVariants({ variant: "outline" }), "h-11 flex-1 gap-1.5 rounded-full px-6 md:flex-none")}
+              className={cn(buttonVariants({ variant: "outline" }), "h-11 flex-1 gap-2 rounded-full px-6 md:flex-none")}
             >
+              <link.Icon className="size-5" />
               {link.label}
-              <ExternalLink className="size-3.5" aria-hidden />
               <span className="sr-only">{t("newTab")}</span>
             </a>
           ))}
