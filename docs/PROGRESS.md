@@ -59,6 +59,7 @@ The design reference is the old version. Screenshots are in [`docs/design/`](des
 |---|---|---|
 | Home | [desktop](design/home-desktop.png), [tablet](design/home-tablet.png), [mobile](design/home-mobile-chapters.png) (old mobile: [home-mobile.png](design/home-mobile.png)) | ✅ Done |
 | City | [city-mobile.png](design/city-mobile.png), [city-leaf-open-mobile.png](design/city-leaf-open-mobile.png) · built: [desktop](design/city-built-desktop.png), [mobile](design/city-built-mobile.png) | ✅ Done |
+| Free services («خدمات مجانية») | new page, no old design · built: [desktop](design/services-built-desktop.png), [mobile](design/services-built-mobile.png) | ✅ Coming soon page |
 | About | [about-mobile.png](design/about-mobile.png) | 🟡 Next (page not built yet) |
 | Admin | [admin-login-mobile.png](design/admin-login-mobile.png) | ⏳ |
 | Not found | [not-found-mobile.png](design/not-found-mobile.png) | ⏳ |
@@ -94,15 +95,22 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 - «أنا كمان» is one state for the page: the sheet, the card and the leaf size all update together.
 - Last check (2026-12-09): 54 of 54 browser checks pass for home and city on desktop, tablet and mobile, production build, no console errors. See [CHECKS.md](CHECKS.md).
 
+### Free services page (`/services`): "coming soon" ✅ (details in [services.md](services.md))
+- A new page, «خدمات مجانية», linked from the header (with a small green "soon" dot) and the footer.
+- It is not open yet, so it shows an eye-catching "coming soon": a 3D paper planter (CSS only) that turns, with a sprout growing out of it, service icons on its sides and more circling around it.
+- Below it: the 8 planned services, 3 steps of how it will work, and a «ازرع ورقتك» button for now.
+- Last check (2026-12-09): types, lint and build pass. No sideways scroll and no console errors on desktop, tablet and mobile. With reduced motion it stands still.
+
 ---
 
 ## ⏳ Left to do
 
 1. Apply the design: ~~Home~~ → ~~City~~ → About → Admin → Not found (each on mobile, tablet, desktop).
 2. Build the About page (`/about`) with the rules and privacy text.
-3. Real photos for the hero (the current ones are temporary).
-4. The real logo (the current one is temporary).
-5. Later (version 2): English, real admin accounts, deploy online.
+3. Open the real Free services page (it is "coming soon" now).
+4. Real photos for the hero (the current ones are temporary).
+5. The real logo (the current one is temporary).
+6. Later (version 2): English, real admin accounts, deploy online.
 
 ---
 

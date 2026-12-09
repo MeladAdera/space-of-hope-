@@ -11,6 +11,9 @@ export function SiteFooter() {
         <div className="flex items-center justify-between gap-4">
           <p className="font-medium text-primary-foreground">{t("appName")}</p>
           <nav className="flex gap-4 text-[13px]" aria-label={t("footerNav")}>
+            <Link href="/services" className="underline underline-offset-4 hover:text-primary-foreground">
+              {t("services")}
+            </Link>
             <Link href="/about" className="underline underline-offset-4 hover:text-primary-foreground">
               {t("about")}
             </Link>

@@ -61,6 +61,23 @@ Test cities: `/latakia` has 7 example leaves (2 wishes, 3 needs, 2 better), and 
 
 We do **not** send a real leaf during checks, because it would add a pending leaf to the database.
 
+## 4. Free services page `/services` (each size)
+
+Added 2026-12-09, checked on the dev server.
+
+| Check | Expected |
+|---|---|
+| Header link «خدمات مجانية» (from home) | Goes to `/services`. The page title is «خدمات مجانية · مساحة أمل» |
+| The 3D object | The planter turns, the sprout grows, 4 chips circle. A chip behind the planter is hidden by it |
+| Chips | Always face you (icons never squashed or upside down) |
+| Lists | 8 service cards, 3 steps, the «ازرع ورقتك» button goes to `/#plant` |
+| Sideways scroll | None (checked 8 times over 16s on a phone, as the chips swing round) |
+| Header | Logo, «خدمات مجانية» and «عن المنصّة» fit on one line at 375px |
+| Reduced motion | The object stands still (no flicker) |
+| Console errors | None |
+
+---
+
 ## Notes from this check
 
 - **Fixed:** after moving between cities with the menu, Next keeps the previous city page hidden in the document

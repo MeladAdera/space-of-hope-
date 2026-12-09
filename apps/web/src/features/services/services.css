@@ -1,0 +1,185 @@
+/*
+ * The "coming soon" object on the Free services page, in CSS 3D only (no library).
+ * A paper planter turns slowly. A sprout grows out of it. Four service icons circle around it.
+ * Full explanation: docs/services.md
+ */
+
+.svc-scene {
+  --size: min(80vw, 300px);
+  --s: calc(var(--size) * 0.34); /* planter side */
+  --r: calc(var(--size) * 0.43); /* orbit radius (chips stay inside the box, even up close) */
+  --c: calc(var(--size) * 0.15); /* orbit chip size */
+  --tilt: 72deg; /* how flat the orbit lies */
+  --look: -14deg; /* we look down at the scene a little */
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  perspective: 900px;
+}
+
+@media (min-width: 768px) {
+  .svc-scene { --size: 360px; }
+}
+@media (min-width: 1024px) {
+  .svc-scene { --size: 420px; }
+}
+
+.svc-stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--look));
+}
+
+/* Soft shadow on the ground. Outside the 3D stage, so it stays flat. */
+.svc-shadow {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  width: calc(var(--s) * 1.9);
+  height: calc(var(--s) * 0.32);
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--soil) 22%, transparent), transparent);
+  animation: svc-breathe 6s ease-in-out infinite alternate;
+}
+
+/* ---- The planter (a cube) ---- */
+.svc-cube {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  transform-style: preserve-3d;
+  transform: rotateY(-32deg);
+  animation: svc-turn 20s linear infinite;
+}
+
+.svc-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  padding: 8%;
+  border: 1.5px solid color-mix(in oklab, var(--foreground) 22%, transparent);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--foreground);
+  text-align: center;
+  backface-visibility: hidden;
+}
+
+/* Each side a slightly different paper, so the turn reads as 3D. */
+.svc-face:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+.svc-face:nth-child(2) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); background: var(--muted); }
+.svc-face:nth-child(3) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); background: #f6f1e6; }
+.svc-face:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); background: var(--secondary); }
+
+.svc-soil {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 45%, #3b5a3f, var(--soil));
+  transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+}
+
+/* The sprout: two crossed flat drawings, the classic trick to look round from every side. */
+.svc-sprout {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: var(--s);
+  height: calc(var(--s) * 0.95);
+}
+.svc-sprout + .svc-sprout { transform: rotateY(90deg); }
+
+.svc-sprout svg {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  animation: svc-grow 1.4s cubic-bezier(0.2, 0.8, 0.2, 1.2) 0.5s both;
+}
+
+/* ---- The orbit ---- */
+.svc-orbit {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt));
+}
+
+.svc-ring {
+  position: absolute;
+  left: calc(var(--r) * -1);
+  top: calc(var(--r) * -1);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 1.5px dashed color-mix(in oklab, var(--foreground) 28%, transparent);
+  border-radius: 50%;
+}
+
+.svc-spin {
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: svc-spin 28s linear infinite;
+}
+
+/* --a = the chip's place on the ring. */
+.svc-sat {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--a)) translateX(var(--r));
+}
+
+/* The chip turns back against the ring and the tilt, so it always faces us. */
+.svc-chip {
+  position: absolute;
+  left: calc(var(--c) / -2);
+  top: calc(var(--c) / -2);
+  width: var(--c);
+  height: var(--c);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 6px 14px -6px color-mix(in oklab, var(--soil) 45%, transparent);
+  transform: rotateZ(calc(var(--a) * -1)) rotateX(calc(var(--look) * -1 - var(--tilt)));
+  animation: svc-face 28s linear infinite;
+}
+
+@keyframes svc-turn {
+  from { transform: rotateY(-32deg); }
+  to { transform: rotateY(-392deg); }
+}
+@keyframes svc-spin {
+  to { transform: rotateZ(360deg); }
+}
+@keyframes svc-face {
+  from { transform: rotateZ(calc(var(--a) * -1)) rotateX(calc(var(--look) * -1 - var(--tilt))); }
+  to { transform: rotateZ(calc(var(--a) * -1 - 360deg)) rotateX(calc(var(--look) * -1 - var(--tilt))); }
+}
+@keyframes svc-grow {
+  from { scale: 1 0; }
+  to { scale: 1 1; }
+}
+@keyframes svc-breathe {
+  from { scale: 1; opacity: 0.8; }
+  to { scale: 1.12; opacity: 1; }
+}
+
+/* Reduce motion: everything stands still at a nice angle. (The global rule would make endless
+   animations flicker, so they are switched off here, not just shortened.) */
+@media (prefers-reduced-motion: reduce) {
+  .svc-cube,
+  .svc-spin,
+  .svc-chip,
+  .svc-shadow { animation: none !important; }
+}
