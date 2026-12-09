@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Delete,
+  Get,
   Param,
   ParseUUIDPipe,
   Post,
@@ -9,6 +10,7 @@ import {
 import { Throttle } from '@nestjs/throttler';
 import { VoterId } from '../../common/voter/voter-id.decorator.js';
 import { CreateLeafDto } from './dto/create-leaf.dto.js';
+import type { FeaturedLeafDto } from './leaf.types.js';
 import {
   type CreatedLeaf,
   LeavesService,
@@ -20,6 +22,11 @@ const MINUTE = 60_000;
 @Controller('leaves')
 export class LeavesController {
   constructor(private readonly leaves: LeavesService) {}
+
+  @Get('featured')
+  listFeatured(): Promise<FeaturedLeafDto[]> {
+    return this.leaves.listFeatured();
+  }
 
   @Post()
   @Throttle({ default: { limit: 5, ttl: MINUTE } })

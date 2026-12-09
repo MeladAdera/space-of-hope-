@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { DatabaseService } from '../../database/database.service.js';
 import type {
   AdminLeafDto,
+  FeaturedLeafDto,
   LeafKind,
   LeafStatus,
   NewLeaf,
@@ -42,6 +43,20 @@ export class LeavesRepository {
         ORDER BY l.created_at DESC
         LIMIT ${PUBLIC_LIST_LIMIT}`,
       [cityId, kind, voterHash],
+    );
+  }
+
+  /** The most agreed-with published leaves, each with its city. */
+  listTopPublished(limit: number) {
+    return this.db.query<FeaturedLeafDto>(
+      `SELECT ${LEAF_COLUMNS},
+              json_build_object('slug', c.slug, 'name', c.name) AS city
+         FROM leaves l
+         JOIN cities c ON c.id = l.city_id
+        WHERE l.status = 'published'
+        ORDER BY l.me_too_count DESC, l.created_at DESC
+        LIMIT $1`,
+      [limit],
     );
   }
 

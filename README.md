@@ -9,6 +9,8 @@ Each post is a "leaf" on the city's tree.
 | Backend  | NestJS 12, plain SQL with `pg` (no ORM)                           |
 | Database | PostgreSQL 16 in Docker                                           |
 
+**Progress and next steps:** [docs/PROGRESS.md](docs/PROGRESS.md). **Design reference:** [docs/design/](docs/design/).
+
 ## Run it locally
 
 You need **Node.js 22+** and **Docker**.
@@ -82,6 +84,7 @@ masahat-amal/
 | GET    | `/api/cities`                     | Alphabetical, never ranked              |
 | GET    | `/api/cities/:slug`               |                                         |
 | GET    | `/api/cities/:slug/leaves`        | Published only. `?kind=wish\|need\|better` |
+| GET    | `/api/leaves/featured`            | 3 examples for the home page            |
 | POST   | `/api/leaves`                     | Needs `X-Voter-Id`. Starts as `pending` |
 | POST   | `/api/leaves/:id/me-too`          | Once per device                         |
 | DELETE | `/api/leaves/:id/me-too`          |                                         |

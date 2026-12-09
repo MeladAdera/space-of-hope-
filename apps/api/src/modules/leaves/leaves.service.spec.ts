@@ -2,7 +2,12 @@ import { HttpException, NotFoundException } from '@nestjs/common';
 import type { VoterService } from '../../common/voter/voter.service.js';
 import type { CreateLeafDto } from './dto/create-leaf.dto.js';
 import type { LeavesRepository } from './leaves.repository.js';
-import { DAILY_LEAF_LIMIT, LeavesService } from './leaves.service.js';
+import type { FeaturedLeafDto } from './leaf.types.js';
+import {
+  DAILY_LEAF_LIMIT,
+  LeavesService,
+  pickFeatured,
+} from './leaves.service.js';
 
 const VOTER = '11111111-1111-4111-8111-111111111111';
 const leafInput = (extra: Partial<CreateLeafDto> = {}): CreateLeafDto => ({
@@ -65,5 +70,36 @@ describe('LeavesService.create', () => {
     await expect(service.create(dto, VOTER)).rejects.toBeInstanceOf(
       NotFoundException,
     );
+  });
+});
+
+describe('pickFeatured', () => {
+  const leaf = (id: string, kind: FeaturedLeafDto['kind'], city: string) =>
+    ({ id, kind, city: { slug: city, name: { ar: city } } }) as FeaturedLeafDto;
+
+  it('takes one of each kind, in wish, need, better order', () => {
+    const result = pickFeatured([
+      leaf('1', 'need', 'homs'),
+      leaf('2', 'better', 'aleppo'),
+      leaf('3', 'wish', 'hama'),
+    ]);
+    expect(result.map((l) => l.kind)).toEqual(['wish', 'need', 'better']);
+  });
+
+  it('prefers a city that is not used yet, even if it has fewer votes', () => {
+    const result = pickFeatured([
+      leaf('w1', 'wish', 'latakia'),
+      leaf('n1', 'need', 'latakia'),
+      leaf('n2', 'need', 'homs'),
+    ]);
+    expect(result.map((l) => l.id)).toEqual(['w1', 'n2']);
+  });
+
+  it('falls back to the best leaf when every city is used', () => {
+    const result = pickFeatured([
+      leaf('w1', 'wish', 'latakia'),
+      leaf('n1', 'need', 'latakia'),
+    ]);
+    expect(result.map((l) => l.id)).toEqual(['w1', 'n1']);
   });
 });

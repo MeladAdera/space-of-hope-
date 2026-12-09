@@ -20,6 +20,11 @@ export interface PublicLeafDto {
   meToo: boolean;
 }
 
+/** A leaf shown on the home page, with its city. */
+export interface FeaturedLeafDto extends Omit<PublicLeafDto, 'meToo'> {
+  city: { slug: string; name: LocalizedText };
+}
+
 /** A leaf with the extra fields the admin page needs. */
 export interface AdminLeafDto extends Omit<PublicLeafDto, 'meToo'> {
   status: LeafStatus;

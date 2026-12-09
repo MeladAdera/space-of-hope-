@@ -1,0 +1,98 @@
+# Progress
+
+Where the project is, what we did, and what is left.
+
+Last update: 9 Dec 2026
+
+---
+
+## The plan
+
+We build in this order and finish each part before the next:
+
+1. Database
+2. Backend (API)
+3. Frontend: first make it work, then apply the design **page by page**, for **mobile, tablet, and desktop**.
+
+---
+
+## ✅ Done
+
+### 1. Setup
+- Moved the old code to `masahat-amal-old/` (kept as a backup, nothing deleted).
+- Created a new project with two apps: `apps/api` (NestJS 12) and `apps/web` (Next.js 16).
+- Started git. Each finished step is a commit.
+
+**Why we rewrote the code:**
+- We moved from Prisma to plain SQL. Prisma is used in every database call, so the backend had to be rewritten anyway.
+- The old code was never installed or run.
+- Next.js 16 and NestJS 12 changed a lot, so a fresh start was cleaner.
+- We kept the idea, the tables, the Arabic text, the colors, and the fonts.
+
+### 2. Database
+- PostgreSQL 16 runs in Docker.
+- 3 tables: `cities`, `leaves`, `me_too`.
+- SQL files: `db/migrations/` (tables) and `db/seeds/` (14 cities + 9 example leaves).
+- City names are stored as JSON (`{"ar": "حلب"}`), so we can add more languages later.
+
+### 3. Backend (API)
+- 3 modules: `cities`, `leaves`, `admin`.
+- Each module has: controller (HTTP) → service (logic) → repository (SQL only).
+- Security: input validation, rate limits, 5 leaves a day per device, a bot trap (honeypot), and a safe admin token check.
+- Privacy: no IP addresses are stored, only a hashed device id.
+- New: `GET /api/leaves/featured` returns 3 example leaves for the home page (one of each kind, from different cities).
+- Tests: 7 unit tests + 24 manual API checks. All pass.
+
+### 4. Frontend (works, but without the design)
+- Pages: home, city, admin, not found.
+- Arabic, right to left, and all text in one file: `apps/web/messages/ar.json`.
+- Uses shadcn/ui components.
+- Tested in a real browser: plant a leaf → admin publishes it → it shows on the site → "me too" works.
+
+---
+
+## 🟡 In progress: apply the design
+
+The design reference is the old version. Screenshots are in [`docs/design/`](design/):
+
+| Page | Reference | Status |
+|---|---|---|
+| Home | [home-mobile.png](design/home-mobile.png) | 🟡 Next |
+| City | [city-mobile.png](design/city-mobile.png), [city-leaf-open-mobile.png](design/city-leaf-open-mobile.png) | ⏳ |
+| About | [about-mobile.png](design/about-mobile.png) | ⏳ (page not built yet) |
+| Admin | [admin-login-mobile.png](design/admin-login-mobile.png) | ⏳ |
+| Not found | [not-found-mobile.png](design/not-found-mobile.png) | ⏳ |
+
+The design is for **mobile only**. For tablet and desktop, we keep the same style and give it more space.
+
+### Home page: what it needs
+- Header: logo, name, and a ☰ menu.
+- Hero: 3 city photos that fade and slowly zoom, with a caption and a pause button.
+- Title: "دع مدينتك تُزهر."
+- The "thread": a line on the side that grows as you scroll, with small leaves on it.
+- Intro text: "أهل المدينة أدرى بشعابها."
+- Plant form: pick a city (chips), then the leaf type, the text, and an optional name.
+- Examples: "كل مدينة بتحكي." with 3 leaf cards, and a "اقرا أوراق كل المدن" link.
+- Ending: a dark green section with a tree that blooms, and roots in the footer.
+
+### City page: what it needs
+- Top bar: back, "غيّر المدينة" menu, share.
+- A swaying tree. Each leaf is a leaf, a bud (need), or a flower (better or resolved).
+- Legend with counts, filter chips, and leaf cards.
+- Tapping a leaf opens a bottom sheet with the "أنا كمان" button.
+
+---
+
+## ⏳ Left to do
+
+1. Apply the design: Home → City → About → Admin → Not found (each on mobile, tablet, desktop).
+2. Build the About page (`/about`) with the rules and privacy text.
+3. Real photos for the hero (the current ones are temporary).
+4. The real logo (the current one is temporary).
+5. Later (version 2): English, real admin accounts, deploy online.
+
+---
+
+## How to run
+
+See the [README](../README.md#run-it-locally).

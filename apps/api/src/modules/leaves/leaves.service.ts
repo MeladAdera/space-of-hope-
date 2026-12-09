@@ -7,11 +7,38 @@ import {
 } from '@nestjs/common';
 import { VoterService } from '../../common/voter/voter.service.js';
 import type { CreateLeafDto } from './dto/create-leaf.dto.js';
-import type { LeafKind, LeafStatus, PublicLeafDto } from './leaf.types.js';
+import {
+  type FeaturedLeafDto,
+  LEAF_KINDS,
+  type LeafKind,
+  type LeafStatus,
+  type PublicLeafDto,
+} from './leaf.types.js';
 import { LeavesRepository } from './leaves.repository.js';
 
 /** Most leaves one device can plant in 24 hours. */
 export const DAILY_LEAF_LIMIT = 5;
+
+/** How many top leaves we choose the home page examples from. */
+const FEATURED_POOL_SIZE = 50;
+
+/**
+ * From leaves sorted best first, takes the best one of each kind,
+ * preferring a city that is not used yet.
+ */
+export function pickFeatured(sorted: FeaturedLeafDto[]): FeaturedLeafDto[] {
+  const usedCities = new Set<string>();
+  const picked: FeaturedLeafDto[] = [];
+  for (const kind of LEAF_KINDS) {
+    const ofKind = sorted.filter((leaf) => leaf.kind === kind);
+    const choice =
+      ofKind.find((leaf) => !usedCities.has(leaf.city.slug)) ?? ofKind[0];
+    if (!choice) continue;
+    usedCities.add(choice.city.slug);
+    picked.push(choice);
+  }
+  return picked;
+}
 
 export interface CreatedLeaf {
   id: string;
@@ -37,6 +64,12 @@ export class LeavesService {
   ): Promise<PublicLeafDto[]> {
     const voterHash = voterId ? this.voters.hash(voterId) : null;
     return this.leaves.listPublished(cityId, kind ?? null, voterHash);
+  }
+
+  /** One leaf per kind (wish, need, better), from different cities when possible. */
+  async listFeatured(): Promise<FeaturedLeafDto[]> {
+    const top = await this.leaves.listTopPublished(FEATURED_POOL_SIZE);
+    return pickFeatured(top);
   }
 
   /** New leaves wait for review; they are not public until an admin publishes them. */
