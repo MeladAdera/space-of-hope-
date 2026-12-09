@@ -78,6 +78,22 @@ Added 2026-12-09, checked on the dev server.
 
 ---
 
+## 5. About page `/about` (each size)
+
+Added 2026-12-09, checked on the dev server.
+
+| Check | Expected |
+|---|---|
+| Header «عن المنصّة» | Goes to `/about`, title «عن المنصّة · مساحة أمل» |
+| Footer «الخصوصية» (from home) | Lands on «خصوصيتك», 24px from the top (on a phone too) |
+| After home → About | The page does **not** snap (`scroll-snap-type: none`). Back on home it snaps again |
+| Maker links | Name → melad-adera.vercel.app, GitHub, LinkedIn. All open in a new tab |
+| Desktop | The photo with the pinned question beside the story |
+| Sideways scroll | None |
+| Console errors | None |
+
+---
+
 ## Notes from this check
 
 - **Fixed:** after moving between cities with the menu, Next keeps the previous city page hidden in the document

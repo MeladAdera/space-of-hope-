@@ -334,3 +334,9 @@ On any size change of the story (`ResizeObserver`): fonts load, the cards arrive
 - [ ] The vine doesn't cross any text, and it ends under the tree.
 - [ ] Reduce motion: no snapping, everything visible, the vine drawn at once.
 - [ ] `npm run lint`, `npx tsc --noEmit`, and `npx next build` (in `apps/web`) pass. The build needs the API running.
+
+---
+
+## Snapping only while home is on screen
+
+Next keeps a page you left in the document (hidden), so "back" is instant. The snapping rule is therefore `html:has([data-story]:not([style*="display: none"]))`: React hides the page with an inline `display: none` on `[data-story]`, and the `:not()` turns the snapping off on every other page. Details: [about.md](about.md#bug-fixed-while-building-it-home-page-snapping-followed-you).

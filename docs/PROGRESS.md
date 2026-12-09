@@ -60,8 +60,8 @@ The design reference is the old version. Screenshots are in [`docs/design/`](des
 | Home | [desktop](design/home-desktop.png), [tablet](design/home-tablet.png), [mobile](design/home-mobile-chapters.png) (old mobile: [home-mobile.png](design/home-mobile.png)) | ✅ Done |
 | City | [city-mobile.png](design/city-mobile.png), [city-leaf-open-mobile.png](design/city-leaf-open-mobile.png) · built: [desktop](design/city-built-desktop.png), [mobile](design/city-built-mobile.png) | ✅ Done |
 | Free services («خدمات مجانية») | new page, no old design · built: [desktop](design/services-built-desktop.png), [mobile](design/services-built-mobile.png) | ✅ Coming soon page |
-| About | [about-mobile.png](design/about-mobile.png) | 🟡 Next (page not built yet) |
-| Admin | [admin-login-mobile.png](design/admin-login-mobile.png) | ⏳ |
+| About | [about-mobile.png](design/about-mobile.png) · built: [desktop](design/about-built-desktop.png), [mobile](design/about-built-mobile.png) | ✅ Done |
+| Admin | [admin-login-mobile.png](design/admin-login-mobile.png) | 🟡 Next |
 | Not found | [not-found-mobile.png](design/not-found-mobile.png) | ⏳ |
 
 The old design was for **mobile only**. For tablet and desktop we design each page with options first, then pick one.
@@ -84,7 +84,6 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 - Respects "reduce motion" (normal scroll, everything shown at once). Works without JavaScript.
 - Last check: types, lint and production build pass. Scroll steps, the map, and the form work on desktop, tablet and mobile. No hydration errors over 9 loads. With reduced motion, nothing is hidden.
 - Header and dark green footer are shared by every page.
-- Note: the "عن المنصّة" and "الخصوصية" links go to `/about`, which shows "not found" until the About page is built.
 
 ### City page (`/<city>`): done ✅ (details in [city.md](city.md))
 - Tree first: the city's tree fills the first screen. Every leaf hangs on it as a leaf, a bud (need) or a flower (better, or a need that got solved), and sways a little.
@@ -101,12 +100,20 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 - Below it: the 8 planned services, 3 steps of how it will work, and a «ازرع ورقتك» button for now.
 - Last check (2026-12-09): types, lint and build pass. No sideways scroll and no console errors on desktop, tablet and mobile. With reduced motion it stands still.
 
+### About page (`/about`): done ✅ (details in [about.md](about.md))
+- Built from the old mobile design: the story, how it works, the 5 rules, privacy, the promise, the maker card, and «ازرع ورقتك».
+- Tablet and desktop: steps in a row, rules and privacy side by side, and on desktop a photo beside the story with the question «شو بتتمنّى لمدينتك؟» pinned on it.
+- The maker card: Melad Adera (links to the website), GitHub and LinkedIn. The values are in `features/about/author.ts`. A photo can be added there.
+- The footer link «الخصوصية» lands on the privacy section.
+- Bug fixed: after visiting home, the home page snapping stayed on for every other page. Now it is on only while home is on screen.
+- Last check (2026-12-09): types, lint and build pass. No sideways scroll and no console errors on desktop, tablet and mobile.
+
 ---
 
 ## ⏳ Left to do
 
-1. Apply the design: ~~Home~~ → ~~City~~ → About → Admin → Not found (each on mobile, tablet, desktop).
-2. Build the About page (`/about`) with the rules and privacy text.
+1. Apply the design: ~~Home~~ → ~~City~~ → ~~About~~ → Admin → Not found (each on mobile, tablet, desktop).
+2. Add the maker photo on the About page (`features/about/author.ts`).
 3. Open the real Free services page (it is "coming soon" now).
 4. Real photos for the hero (the current ones are temporary).
 5. The real logo (the current one is temporary).

@@ -4,9 +4,11 @@
  */
 
 /* ---- 1. Snapping: every scroll moves one whole chapter ----
-   Only on the home page (the only page with [data-story]) and only when motion is welcome. */
+   Only while the home story is on screen, and only when motion is welcome.
+   Next keeps a page you left in the document, hidden with an inline "display: none", so that
+   "back" is instant. Without the :not(), the snapping would follow you to every other page. */
 @media (prefers-reduced-motion: no-preference) {
-  html:has([data-story]) {
+  html:has([data-story]:not([style*="display: none"])) {
     scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
   }
@@ -24,7 +26,7 @@
 }
 
 /* The last snap point is the very bottom of the page, so the footer can be reached. */
-html:has([data-story]) [data-site-footer] {
+html:has([data-story]:not([style*="display: none"])) [data-site-footer] {
   scroll-snap-align: end;
 }
 
