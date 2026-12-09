@@ -19,7 +19,7 @@ We build in this order and finish each part before the next:
 ## ✅ Done
 
 ### 1. Setup
-- Moved the old code to `masahat-amal-old/` (kept as a backup, nothing deleted).
+- The old code was kept in `masahat-amal-old/` while we rebuilt. Once everything was ported (2026-12-09) it was zipped to `../masahat-amal-old.zip` (next to this project folder) and the folder was deleted.
 - Created a new project with two apps: `apps/api` (NestJS 12) and `apps/web` (Next.js 16).
 - Started git. Each finished step is a commit.
 
@@ -128,10 +128,10 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 ## ⏳ Left to do
 
 1. ~~Apply the design to every page~~ ✅
-2. Remove the old version, then rename the folders to `frontend/` and `backend/`.
+2. ~~Remove the old version~~ ✅, then rename the folders to `frontend/` and `backend/`.
 3. Check every interaction again (production build).
 4. Real photos, then the last design and identity touches (logo, favicon, share image).
-5. Deploy: frontend + backend on Vercel, the database on Neon (see the launch list in the plan).
+5. Deploy: frontend + backend on Vercel, the database on Neon (a step-by-step `docs/DEPLOY.md` comes before this step).
 6. Later: open the real Free services page; version 2: English, real admin accounts.
 
 ---
