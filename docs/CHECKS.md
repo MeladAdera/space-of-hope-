@@ -3,17 +3,19 @@
 The list we run before calling a page done, and the last results.
 Run it again after any big change. Every line was checked in a real browser (Chrome, driven by Playwright).
 
-## Last full check: 2026-12-09
+## Last full check: 2026-12-09 (before launch)
 
-**Result: 54 of 54 pass** on the production build (`next build` + `next start`), on desktop (1440×900),
-tablet (820×1180) and mobile (390×844).
+**Result: 69 of 69 pass** on the production build (`next build` + `next start`, API from `backend/dist`),
+on desktop (1440×900), tablet (820×1180), phone (375×812) and a small phone (360×740).
 
 | Area | Status |
 |---|---|
-| Types (`tsc --noEmit`) | ✅ |
-| Lint (`eslint src`) | ✅ |
-| Production build (`next build`) | ✅ |
-| Browser checks (below), production build | ✅ 54 / 54 |
+| Types (`tsc --noEmit`, both parts) | ✅ |
+| Lint (`npm run lint`) | ✅ |
+| API tests (`npm test`) | ✅ 9 / 9 |
+| Production builds (`nest build`, `next build`) | ✅ |
+| Every page × 4 sizes: loads, no sideways scroll (sections 2–7) | ✅ 28 / 28 |
+| Real flows, keyboard, refresh, slow network (section 8) | ✅ |
 | Console errors, production build | ✅ none |
 
 ## 1. Code
@@ -132,6 +134,35 @@ Added 2026-12-09, checked on the dev server.
 
 ---
 
+## 8. Real flows before launch
+
+Added 2026-12-09, checked on the production build. The test plants **one real leaf** (in Homs, signed «فاحص»),
+and deletes it at the end. The real waiting leaves are never touched.
+
+| Check | Expected |
+|---|---|
+| Home `#plant`, before a city is picked | The send button is off |
+| Map → حمص | Homs is picked, the form opens |
+| Text "قصير" → send | Refused, **nothing sent** to the API |
+| A real text + a name → send | The success message. The leaf is saved as **pending**, with the kind and the name |
+| Before review | The leaf is **not** on the public Homs tree |
+| Admin → the leaf → «انشرها» | The leaf is public, on the Homs tree, and has a card |
+| «أنا كمان» on the card | On, count 1. **After a reload** still on, count 1 |
+| «أنا كمان» again | Off, count gone |
+| «أنا كمان» in the tree sheet | The card shows the same state |
+| City page: filter «بتمنّى» | 2 cards |
+| City page: «ازرع ورقتك» sheet, "قصير" | Refused, nothing sent. Escape closes the sheet |
+| «شارك» | Copies the city link |
+| **Keyboard only** (`/latakia`) | Every focused item shows a focus ring; Tab reaches the tree; Enter opens a leaf; Escape returns focus to it |
+| Keyboard: header «المدن» | Enter opens the menu, arrow + Enter go to a city |
+| Phone ☰ → حلب | Goes to `/aleppo`, the sheet closes |
+| **Refresh** with a leaf sheet open | The page comes back clean (7 leaves, no sheet) |
+| **API down** (in the browser) | «ما قدرنا نجيب…» with a retry button. After the API is back, retry loads the 7 leaves |
+| **Slow 3G phone** (400 kb/s, 400 ms) | The city title shows in ~3 s, the leaves in ~13 s. Home loads in ~3.5 s |
+| Reduced motion | No endless animation (`/services` stands still), no errors |
+
+---
+
 ## Notes from this check
 
 - **Fixed:** after moving between cities with the menu, Next keeps the previous city page hidden in the document
@@ -141,6 +172,8 @@ Added 2026-12-09, checked on the dev server.
   `Failed to execute 'measure' on 'Performance': '​CityPageContent [Prerender]' cannot have a negative time stamp.`
   It comes from React's timing tools in dev mode, not from our code. It does not happen in the production build
   (0 errors over the full check). Ignore it.
+- **Slow network:** on slow 3G the leaves come ~10 s after the title, because the browser fetches them after the page
+  arrives. Fine for v1; sending the leaves with the page would make this faster.
 - **Missing city returns status 200, not 404.** The page streams (Suspense), so the status is sent before we know the
   city is missing. The user still sees the "not found" page. Search engines read the `noindex` that Next adds. This
   is how Next 16 works with streaming; fine for a local project.
@@ -148,6 +181,5 @@ Added 2026-12-09, checked on the dev server.
 
 ## How the browser check was run
 
-The production build was started on a free port (`npx next start -p 3100`), so the dev servers on 3000 and 4000
-keep running. The API only allows the origin `http://localhost:3000`, so the test browser added the CORS header for
-:3100 to the API's answers. The API itself was not changed.
+With the dev servers stopped: `npm run build`, then `node dist/main.js` in `backend/` (it reads `backend/.env`) and
+`npx next start -p 3000` in `frontend/`. One Playwright script drives Chrome through every section above.

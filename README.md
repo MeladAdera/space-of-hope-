@@ -53,7 +53,7 @@ New leaves wait there as "pending" and are not public until you publish them.
 ## Folder structure
 
 ```
-masahat-amal/
+A Space of Hope/          (the repo root)
 ├─ db/
 │  ├─ migrations/         001_init.sql … one file per schema change, never edited after it runs
 │  └─ seeds/              cities + example leaves (idempotent)

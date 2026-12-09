@@ -12,3 +12,8 @@ next-env.d.ts
 
 .DS_Store
 npm-debug.log*
+
+# Local files next to the project (not part of the app)
+.claude/
+screenshots/
+*.zip

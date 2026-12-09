@@ -19,7 +19,7 @@ We build in this order and finish each part before the next:
 ## ✅ Done
 
 ### 1. Setup
-- The old code was kept in `masahat-amal-old/` while we rebuilt. Once everything was ported (2026-12-09) it was zipped to `../masahat-amal-old.zip` (next to this project folder) and the folder was deleted.
+- The old code was kept in `masahat-amal-old/` while we rebuilt. Once everything was ported (2026-12-09) it was zipped to `masahat-amal-old.zip` in the project folder (git-ignored) and the folder was deleted.
 - Created a new project with two parts: `backend/` (NestJS 12) and `frontend/` (Next.js 16).
 - Started git. Each finished step is a commit.
 
@@ -132,7 +132,7 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 
 1. ~~Apply the design to every page~~ ✅
 2. ~~Remove the old version~~ ✅, then ~~rename the folders to `frontend/` and `backend/`~~ ✅ (run with `npm run dev:backend` and `npm run dev:frontend`).
-3. Check every interaction again (production build).
+3. ~~Check every interaction again (production build)~~ ✅ 69 / 69, see [CHECKS.md](CHECKS.md). The project now sits directly in `A Space of Hope/` (no `masahat-amal/` folder).
 4. Real photos, then the last design and identity touches (logo, favicon, share image).
 5. Deploy: frontend + backend on Vercel, the database on Neon (a step-by-step `docs/DEPLOY.md` comes before this step).
 6. Later: open the real Free services page; version 2: English, real admin accounts.
