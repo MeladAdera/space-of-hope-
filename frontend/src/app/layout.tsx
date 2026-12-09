@@ -12,7 +12,7 @@ import "./globals.css";
 const sans = IBM_Plex_Sans_Arabic({
   variable: "--font-sans",
   subsets: ["arabic"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
