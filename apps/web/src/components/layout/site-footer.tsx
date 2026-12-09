@@ -1,3 +1,4 @@
+import { Sprout } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { AUTHOR } from "@/features/about/author";
@@ -24,18 +25,21 @@ export function SiteFooter() {
           <p className="text-xs text-leaf-soft/60">{t("independent")}</p>
         </div>
 
-        {/* The maker, in the middle. Latin text, so it reads left to right: "© 2026 melad.dev". */}
-        <p dir="ltr" className="order-last text-center text-sm text-leaf-soft/60 md:order-none">
-          ©&nbsp;2026{" "}
+        {/* The maker, in the middle: a small pill. Latin text, so it reads left to right. */}
+        <div className="order-last flex justify-center md:order-none">
           <a
             href={AUTHOR.instagram}
             target="_blank"
             rel="noreferrer"
-            className="font-medium text-primary-foreground underline decoration-leaf/60 underline-offset-4 transition-colors hover:decoration-leaf"
+            dir="ltr"
+            className="group inline-flex items-center gap-2 rounded-full border border-leaf-soft/20 py-1.5 ps-2.5 pe-3.5 text-sm transition-colors hover:border-leaf-soft/45 hover:bg-leaf-soft/10 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
           >
-            melad.dev
+            <Sprout className="size-4 text-leaf" aria-hidden />
+            <span className="font-medium tracking-wide text-primary-foreground">melad.dev</span>
+            <span className="h-3.5 w-px bg-leaf-soft/25" aria-hidden />
+            <span className="text-leaf-soft/60 tabular-nums">2026</span>
           </a>
-        </p>
+        </div>
 
         <nav
           aria-label={t("footerNav")}
