@@ -1,0 +1,25 @@
+/* The "not planted yet" drawing: the seed breathes, the sprout that isn't there yet glows softly. */
+
+@keyframes nf-seed {
+  from { translate: 0 0; }
+  to { translate: 0 -3px; }
+}
+
+@keyframes nf-ghost {
+  from { opacity: 0.35; }
+  to { opacity: 0.85; }
+}
+
+.nf-seed {
+  animation: nf-seed 2.4s ease-in-out infinite alternate;
+}
+
+.nf-ghost {
+  animation: nf-ghost 2.4s ease-in-out infinite alternate;
+}
+
+/* Endless animations are switched off (the global rule would only make them flicker). */
+@media (prefers-reduced-motion: reduce) {
+  .nf-seed,
+  .nf-ghost { animation: none; }
+}

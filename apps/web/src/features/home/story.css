@@ -25,6 +25,12 @@
   scroll-margin-top: 4rem;
 }
 
+/* The header sticks to the top on other pages. Here every chapter fills the screen,
+   so a sticky header would cover the top of each one: it scrolls away instead. */
+html:has([data-story]:not([style*="display: none"])) [data-site-header] {
+  position: static;
+}
+
 /* The last snap point is the very bottom of the page, so the footer can be reached. */
 html:has([data-story]:not([style*="display: none"])) [data-site-footer] {
   scroll-snap-align: end;

@@ -62,7 +62,8 @@ The design reference is the old version. Screenshots are in [`docs/design/`](des
 | Free services («خدمات مجانية») | new page, no old design · built: [desktop](design/services-built-desktop.png), [mobile](design/services-built-mobile.png) | ✅ Coming soon page |
 | About | [about-mobile.png](design/about-mobile.png) · built: [desktop](design/about-built-desktop.png), [mobile](design/about-built-mobile.png) | ✅ Done |
 | Admin | [admin-login-mobile.png](design/admin-login-mobile.png) · built: [desktop](design/admin-built-desktop.png), [mobile](design/admin-built-mobile.png) | ✅ Done |
-| Not found | [not-found-mobile.png](design/not-found-mobile.png) | 🟡 Next |
+| Not found | [not-found-mobile.png](design/not-found-mobile.png) · built: [desktop](design/not-found-built-desktop.png), [mobile](design/not-found-built-mobile.png) | ✅ Done |
+| Header (navbar) | new · built: [desktop](design/header-desktop.png), [phone menu](design/header-phone-menu.png) | ✅ Done |
 
 The old design was for **mobile only**. For tablet and desktop we design each page with options first, then pick one.
 
@@ -117,15 +118,21 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 - Phone: cards, with tabs that stick to the top. Tablet: 2 columns. Desktop: a list + a reading pane, with ↑ ↓, P and R shortcuts.
 - Last check (2026-12-09): 20 browser checks pass with a test leaf (planted, published, undone, resolved, rejected, deleted; the database is left as it was). Types, lint, web and API builds pass, and the API tests pass (9).
 
+### Header and Not found page: done ✅ (details in [header.md](header.md))
+- Header: logo, «المدن» menu, «خدمات مجانية», «عن المنصّة», and one green «ازرع ورقتك». On phones: a small plant button and ☰, which opens a bottom sheet. It sticks to the top with a frosted look, except on the home page.
+- Not found: a drawing of a seed that isn't planted yet, «هالصفحة لسّا ما زرعناها.», «رجوع للرئيسية», and a pill for every city.
+- Last check (2026-12-09): build, types and lint pass. The menu, the phone sheet, the current link, the frosted look, the home exception, and no sideways scroll at 360/375/768/1440px. No console errors.
+
 ---
 
 ## ⏳ Left to do
 
-1. Apply the design: ~~Home~~ → ~~City~~ → ~~About~~ → ~~Admin~~ → Not found (each on mobile, tablet, desktop).
-2. Open the real Free services page (it is "coming soon" now).
-3. Real photos for the hero (the current ones are temporary).
-4. The real logo (the current one is temporary).
-5. Later (version 2): English, real admin accounts, deploy online.
+1. ~~Apply the design to every page~~ ✅
+2. Remove the old version, then rename the folders to `frontend/` and `backend/`.
+3. Check every interaction again (production build).
+4. Real photos, then the last design and identity touches (logo, favicon, share image).
+5. Deploy: frontend + backend on Vercel, the database on Neon (see the launch list in the plan).
+6. Later: open the real Free services page; version 2: English, real admin accounts.
 
 ---
 

@@ -115,6 +115,23 @@ Added 2026-12-09, checked on the dev server. Uses its **own test leaf** (planted
 
 ---
 
+## 7. Header and Not found (each size)
+
+Added 2026-12-09, checked on the dev server.
+
+| Check | Expected |
+|---|---|
+| Desktop header on `/about` | «عن المنصّة» underlined |
+| «المدن» → حلب | Goes to `/aleppo`; «المدن» underlined, حلب checked in the menu |
+| Scroll down on `/about` or a city | The header stays on top and gets the frosted background |
+| Scroll down on home | The header scrolls away (the chapters stay uncovered) |
+| Phone ☰ | The bottom sheet opens; a link goes there and closes the sheet |
+| «ازرع ورقتك» in the header | Goes to `/#plant` |
+| 360px and 375px phones | Logo, the plant button and ☰ fit, no sideways scroll |
+| `/nowhere-city` | The Not found page with 14 city pills; a pill opens its city |
+
+---
+
 ## Notes from this check
 
 - **Fixed:** after moving between cities with the menu, Next keeps the previous city page hidden in the document

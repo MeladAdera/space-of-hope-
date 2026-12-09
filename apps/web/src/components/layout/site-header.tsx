@@ -1,32 +1,45 @@
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+import { getCities } from "@/features/cities/data";
+import type { City } from "@/lib/api/types";
+import { buttonVariants } from "@/components/ui/button";
+import { localized } from "@/lib/localized";
+import { cn } from "@/lib/utils";
 import { Container } from "./container";
+import { HeaderBar } from "./header-bar";
 import { LogoMark } from "./logo-mark";
 
-const NAV_LINK =
-  "flex min-h-11 items-center text-sm underline decoration-leaf underline-offset-[5px] hover:decoration-2";
-
+/** The header on every page. The cities come from the API (cached); without it the menu just has no cities. */
 export function SiteHeader() {
-  const t = useTranslations("Common");
-
   return (
-    <header>
-      <Container className="flex h-16 items-center justify-between">
+    <Suspense fallback={<HeaderPlaceholder />}>
+      <HeaderWithCities />
+    </Suspense>
+  );
+}
+
+async function HeaderWithCities() {
+  const [cities, locale] = await Promise.all([getCities().catch((): City[] => []), getLocale()]);
+  return <HeaderBar cities={cities.map((city) => ({ slug: city.slug, name: localized(city.name, locale) }))} />;
+}
+
+/**
+ * Shown for a moment while the header loads. It must not read the page address
+ * (usePathname), because Next only allows that inside a Suspense boundary.
+ */
+async function HeaderPlaceholder() {
+  const t = await getTranslations("Common");
+  return (
+    <header data-site-header>
+      <Container className="flex h-16 items-center gap-3">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-[17px] font-medium">
           <LogoMark />
           {t("appName")}
         </Link>
-        <nav className="flex items-center gap-4 sm:gap-6" aria-label={t("mainNav")}>
-          <Link href="/services" className={NAV_LINK}>
-            {t("services")}
-            {/* A small green dot: this page is "coming soon". */}
-            <span className="ms-1.5 size-1.5 rounded-full bg-better" aria-hidden />
-            <span className="sr-only"> ({t("soon")})</span>
-          </Link>
-          <Link href="/about" className={NAV_LINK}>
-            {t("about")}
-          </Link>
-        </nav>
+        <Link href="/#plant" className={cn(buttonVariants(), "ms-auto h-10 rounded-full px-4 text-sm md:h-11 md:px-5")}>
+          {t("nav.plant")}
+        </Link>
       </Container>
     </header>
   );

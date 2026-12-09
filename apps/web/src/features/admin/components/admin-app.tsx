@@ -48,8 +48,8 @@ function AdminPanel({ token, onLogout }: { token: string; onLogout: () => void }
 
       {/* Hidden tabs are unmounted, so each tab loads fresh data when it opens. */}
       <Tabs defaultValue="pending" className="gap-5">
-        {/* Sticky on phones, so the tabs stay in reach while scrolling the cards. */}
-        <div className="sticky top-0 z-20 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:static sm:mx-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+        {/* Sticky on phones, just under the sticky site header (h-16), so the tabs stay in reach. */}
+        <div className="sticky top-16 z-20 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:static sm:mx-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
           <TabsList className="h-auto w-full gap-1 rounded-full bg-muted p-1 sm:w-fit">
             {LEAF_STATUSES.map((status) => (
               <TabsTrigger
