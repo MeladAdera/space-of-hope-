@@ -75,7 +75,8 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 - A **vine** grows down into each chapter: down the middle on tablet/desktop (with branches to the title, the form and the 3 cards), down the side on mobile.
 - At the end the vine wraps around the text, reaches the ground, the **tree blooms**, and **roots** spread above the footer.
 - Tablet/desktop use two columns with the vine in the gap. We chose this from 3 desktop options (the mockups were deleted after the choice).
-- The hero shows the photos in a paper-style frame, with a slow zoom and crossfade.
+- The hero shows the photos in a paper-style frame, with a slow zoom and crossfade (phone and tablet).
+- On desktop the hero is a pinned **collage**: 3 photos and 2 paper leaves (a wish and a flower), each tilted, dropping in one after another.
 - The intro explains the 3 leaf kinds, each with its own icon (leaf, bud, flower).
 - The plant chapter has a **dot map of Syria**, the only city picker on the page. Tap a city (on phones, the nearest city to the tap) and the dots around it turn green. The plant form is shown from the start on desktop and tablet, and opens after the tap on phones.
 - Each example card has a small «شجرة <city>» pill that opens that city's tree.

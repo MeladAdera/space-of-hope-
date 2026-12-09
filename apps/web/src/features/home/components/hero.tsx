@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
 import { Chapter } from "./chapter";
+import { HeroCollage } from "./hero-collage";
 import detail from "../images/detail.jpg";
 import mid from "../images/mid.jpg";
 import wide from "../images/wide.jpg";
@@ -46,10 +47,13 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="min-h-[calc(100svh-4rem)] justify-start py-0 md:justify-center md:py-8"
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col md:grid md:flex-none md:grid-cols-[1fr_1.2fr] md:items-center md:gap-x-12 md:px-8 lg:grid-cols-[1fr_1.4fr] lg:gap-x-20">
-        {/* The photo frame: a paper mat around the photo. On top on phones; on tablet and desktop it takes the wider
-            column (no vine in the hero, so the middle gap can be narrow). */}
-        <div className="relative mx-4 mt-1 h-[min(500px,60svh)] rounded-[20px] border bg-card p-2.5 shadow-[0_40px_70px_-40px_rgb(18_75_49/0.45)] sm:mx-6 md:order-last md:mx-0 md:h-[min(760px,80svh)]">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col md:grid md:flex-none md:grid-cols-[1fr_1.2fr] md:items-center md:gap-x-12 md:px-8 lg:grid-cols-[1.4fr_1fr] lg:gap-x-16">
+        {/* Desktop: the photos as a pinned collage on the reading side, the text beside it. */}
+        <HeroCollage className="hidden lg:block" />
+
+        {/* Phones and tablets: one photo frame (a paper mat around a slideshow). On top on phones; on tablet it
+            takes the wider column (no vine in the hero, so the middle gap can be narrow). */}
+        <div className="relative mx-4 mt-1 h-[min(500px,60svh)] rounded-[20px] border bg-card p-2.5 shadow-[0_40px_70px_-40px_rgb(18_75_49/0.45)] sm:mx-6 md:order-last md:mx-0 md:h-[min(760px,80svh)] lg:hidden">
           <div className="relative size-full overflow-hidden rounded-[13px] bg-sage">
             {PHOTOS.map((photo, i) => {
               const active = i === index;

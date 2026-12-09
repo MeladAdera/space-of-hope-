@@ -36,6 +36,7 @@ features/home/
 │   ├── chapter.tsx          <ChapterColumns>, <ChapterHeading>, rise() (+ re-exports <Chapter>)
 │   ├── chapter-section.tsx  <Chapter> (client: reads the story state to set data-in)
 │   ├── hero.tsx             Chapter 1
+│   ├── hero-collage.tsx     Chapter 1 on desktop: the photo collage
 │   ├── intro-chapter.tsx    Chapter 2
 │   ├── plant-chapter.tsx    Chapter 3
 │   ├── city-map.tsx         The dot map inside chapter 3 (every size)
@@ -81,7 +82,7 @@ The breakpoint is Tailwind's `md` (**768px**). The same value is used for the vi
 | Columns | One column | Two columns with a wide middle gap: `md:gap-x-24`, `lg:gap-x-40` |
 | Vine | Down the **side gutter** (the end side: left in Arabic) | Down the **middle**, between the two columns |
 | Room for the vine | `pe-14` (56px end padding) on every chapter | The middle gap |
-| Hero | Photo on top, text under it, hint at the bottom | Text on the start side, photo on the end side. The photo gets the wider column (`1fr 1.2fr`, `1fr 1.4fr` on desktop) and up to 760px / 80% of the screen height. No vine here, so the gap is narrow |
+| Hero | Photo on top, text under it, hint at the bottom | **Tablet (md):** text on the start side, the photo frame on the end side, in the wider column (`1fr 1.2fr`), up to 760px / 80% of the screen height. **Desktop (lg):** the **photo collage** on the start side (`1.4fr 1fr`), the text beside it. No vine here, so the gap is narrow |
 | Plant | Title → dot map (tap anywhere: nearest city) → hint card, then the form once a city is picked | Title + form on the start side (form shown from the start), the **dot map** on the end side |
 | Featured | Title → cards | Title, then 3 cards in a row under it |
 | Finale text | Start-aligned | Centered, with the vine wrapping around it |
@@ -99,6 +100,23 @@ Page width: `max-w-6xl` (1152px), with `px-8` on tablet and desktop.
 - **Pause button** (bottom end): stops the photos. Needed for accessibility: content that moves on its own for more than 5 seconds must be stoppable.
 - **Not shown, on purpose:** no tabs and no progress bar (we tried them and chose a cleaner frame).
 - **Text:** `Home.hero.photos.<detail|mid|wide>.{alt, place, caption, step}` in `messages/ar.json`.
+
+### The hero collage (desktop only, `lg` and up)
+
+`hero-collage.tsx`. On desktop the slideshow frame is hidden (`lg:hidden`) and 5 pinned tiles show instead, like photos and notes on a board:
+
+| Tile | Where (start / top / width, % of the box) | Tilt |
+|---|---|---|
+| Wide photo (the big one) | 0 / 12 / 46, 64% high | 2° |
+| Detail photo | 45 / 2 / 31, 38% high | −3° |
+| Mid photo | 41 / 50 / 37, 32% high | −1.5° |
+| Wish note (leaf «بتمنّى») | 78 / 20 / 22 | 5° |
+| Flower note («عم يتحسّن») | 6 / 70 / 27 | −4° |
+
+- **Box:** full column width, `min(700px, 78svh)` high. Positions are in `PHOTOS` and `NOTES` at the top of the file; `start` is the reading side (right in Arabic).
+- **Photo tiles:** the same paper mat as the frame (card, border, soft green shadow) with a small name label at the top start.
+- **Notes:** small paper leaves with the kind drawing (`KindIcon`), the kind name in its colour, a short line in Naskh, and the city. They show what people plant on a city tree. They are **examples**, written in `Home.hero.notes.<wish|better>.{text, city}`, not real leaves.
+- **Motion:** each tile drops in once on load (fade + small zoom + move up, 1s), one after another (`ORDER`, 180ms apart, from 300ms). Under the mouse a tile straightens, grows 3% and comes to the front. Reduced motion: no drop-in.
 
 ### The city map (chapter 3, tablet and desktop)
 
@@ -162,7 +180,8 @@ All timings in one table:
 | **Rise-in** | Parts of a chapter: fade in + move up 28px | `story.css`, `[data-rise]` | opacity 0.7s, move 0.9s | `--rise × 120ms + 150ms` | `ease` / `cubic-bezier(.2,.7,.2,1)` |
 | **Vine reveal** | The vine grows down to the active chapter | `story.css`, `.story-vine-reveal` | 1.4s | – | `cubic-bezier(.3,.6,.2,1)` |
 | **Hero entrance** | Hero text fades and slides up once, on load | `hero.tsx` (tw-animate-css) | 1.4s | 1s | ease |
-| **Hero photos** | Crossfade between 3 photos, each one slowly moving back (zoom out 114% → 100%) | `hero.tsx` | fade 1.2s, zoom 6.5s | a new photo every 5.5s (`INTERVAL_MS`) | ease / `cubic-bezier(.2,.6,.3,1)` |
+| **Hero collage** (desktop) | The 5 tiles drop in one after another; a tile straightens under the mouse | `hero-collage.tsx` | 1s; hover 0.5s | 300ms + 180ms per tile | ease-out |
+| **Hero photos** (phone, tablet) | Crossfade between 3 photos, each one slowly moving back (zoom out 114% → 100%) | `hero.tsx` | fade 1.2s, zoom 6.5s | a new photo every 5.5s (`INTERVAL_MS`) | ease / `cubic-bezier(.2,.6,.3,1)` |
 | **Scroll hint** | The small arrow bounces | `hero.tsx` (`animate-bounce`) | 1s, forever | – | Tailwind bounce |
 | **Tree: trunk** | Draws itself upward | `bloom-tree.tsx` | 1s | 1.2s | ease-out |
 | **Tree: branches** | Draw themselves | `bloom-tree.tsx` | 0.8s | 2s | ease-out |
