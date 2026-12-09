@@ -2,7 +2,7 @@
 
 import { Sprout } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
@@ -31,6 +31,9 @@ export function CityView({ city, cities }: { city: CityOption; cities: CityOptio
   const [openLeafId, setOpenLeafId] = useState<string | null>(null);
   const [lastLeafId, setLastLeafId] = useState<string | null>(null);
   const [planting, setPlanting] = useState(false);
+  // Unique ids: Next keeps the last city page hidden in the document (for a quick "back"), so fixed ids would repeat.
+  const headingId = useId();
+  const leavesHeadingId = useId();
 
   const leaves = state.status === "ready" ? state.leaves : null;
   const shownLeaves = leaves && filter !== "all" ? leaves.filter((leaf) => leaf.kind === filter) : leaves;
@@ -46,9 +49,9 @@ export function CityView({ city, cities }: { city: CityOption; cities: CityOptio
       <CityTopBar city={city} cities={cities} />
 
       {/* 1. The tree: the first thing on the page. */}
-      <section aria-labelledby="city-heading" className="flex flex-col items-center pt-6 text-center md:pt-4">
+      <section aria-labelledby={headingId} className="flex flex-col items-center pt-6 text-center md:pt-4">
         <p className="text-sm text-muted-foreground">{t("City.eyebrow")}</p>
-        <h1 id="city-heading" className="mt-1 font-heading text-3xl leading-normal font-medium text-balance sm:text-4xl lg:text-5xl lg:leading-snug">
+        <h1 id={headingId} data-city-heading className="mt-1 font-heading text-3xl leading-normal font-medium text-balance sm:text-4xl lg:text-5xl lg:leading-snug">
           {t("City.title", { city: city.name })}
         </h1>
         {leaves && leaves.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{t("City.tapHint")}</p>}
@@ -94,9 +97,9 @@ export function CityView({ city, cities }: { city: CityOption; cities: CityOptio
       </section>
 
       {/* 2. Every leaf, as a card. */}
-      <section aria-labelledby="leaves-heading" className="mt-16 md:mt-20">
+      <section aria-labelledby={leavesHeadingId} className="mt-16 md:mt-20">
         <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b pb-3">
-          <h2 id="leaves-heading" className="font-heading text-2xl font-medium">
+          <h2 id={leavesHeadingId} className="font-heading text-2xl font-medium">
             {t("City.allLeaves")}
           </h2>
           {shownLeaves && (

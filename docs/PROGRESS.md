@@ -92,6 +92,7 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 - Tap a leaf: a sheet (from the bottom on phones, centered on desktop) with the full text and «أنا كمان».
 - «ازرع ورقتك» opens the form in the same kind of sheet. «كل الأوراق» lists every leaf as a card.
 - «أنا كمان» is one state for the page: the sheet, the card and the leaf size all update together.
+- Last check (2026-12-09): 54 of 54 browser checks pass for home and city on desktop, tablet and mobile, production build, no console errors. See [CHECKS.md](CHECKS.md).
 
 ---
 

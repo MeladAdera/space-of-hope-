@@ -88,8 +88,11 @@ With **reduced motion**: no pop-in, no sway, sheets appear without sliding.
 All in `messages/ar.json` under `City` (new: `barLabel`, `changeCityOf`, `share*`, `tapHint`, `emptyTree`,
 `treeLabel`, `leafButton`, `leafSheetTitle`, `meTooHint`, `allLeaves`, `treeCap`).
 
+## Unique ids
+
+The headings use `useId()`, not fixed ids. Next keeps the last city page hidden in the document after moving to
+another city, so a fixed id like `city-heading` would appear twice.
+
 ## Checked
 
-Types, lint, production build. Desktop and mobile: tree, filter (fades 4 of 7 on Latakia, shows 3 cards),
-leaf sheet, «أنا كمان» in the sheet updates the card, plant sheet, city menu, empty Damascus. No console errors.
-Reduced motion: the sway stops.
+See [CHECKS.md](CHECKS.md): 54 of 54 checks pass on desktop, tablet and mobile (production build), with no console errors.
