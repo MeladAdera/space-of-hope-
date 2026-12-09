@@ -15,7 +15,7 @@ Built: [desktop](design/about-built-desktop.png), [mobile](design/about-built-mo
 | «قواعد الشجرة» | A card with the 5 rules |
 | «خصوصيتك» | What we save and what we don't. It has `id="privacy"`, so the footer link «الخصوصية» lands here |
 | «شو ما منوعد فيه» | The honest promise, as a quiet quote (centered on desktop) |
-| The maker | «صمّمها وبرمجها», the name (a link to the personal website), the role, and GitHub and LinkedIn buttons |
+| The maker | «صمّمها وبرمجها», the name (a link to the personal website), the role, and Instagram and LinkedIn buttons |
 | «ازرع ورقتك» | Goes to the plant chapter on the home page (`/#plant`) |
 
 **Layout:**
@@ -35,10 +35,10 @@ All of it lives in **one file**: `apps/web/src/features/about/author.ts`.
 ```ts
 export const AUTHOR = {
   name: "Melad Adera",
-  photo: "",                 // a file in apps/web/public, e.g. "/melad.jpg"; empty = the logo is shown
+  photo: "/melad.jpg",       // a file in apps/web/public (a 400×400 square crop); empty = the logo is shown
   role: "مهندس برمجيات من اللاذقية",
   website: "https://melad-adera.vercel.app/",   // the name links here
-  github: "https://github.com/MeladAdera",
+  instagram: "https://www.instagram.com/melad.dev",
   linkedin: "https://www.linkedin.com/in/melad-adera",
 };
 ```

@@ -139,7 +139,7 @@ export function AboutPage() {
 function MakerCard() {
   const t = useTranslations("About");
   const links = [
-    { label: "GitHub", href: AUTHOR.github },
+    { label: "Instagram", href: AUTHOR.instagram },
     { label: "LinkedIn", href: AUTHOR.linkedin },
   ].filter((link) => link.href);
 

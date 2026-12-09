@@ -5,9 +5,9 @@
  */
 export const AUTHOR = {
   name: "Melad Adera",
-  photo: "",
+  photo: "/melad.jpg",
   role: "مهندس برمجيات من اللاذقية",
   website: "https://melad-adera.vercel.app/",
-  github: "https://github.com/MeladAdera",
+  instagram: "https://www.instagram.com/melad.dev",
   linkedin: "https://www.linkedin.com/in/melad-adera",
 };

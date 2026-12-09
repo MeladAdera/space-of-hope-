@@ -103,7 +103,7 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 ### About page (`/about`): done ✅ (details in [about.md](about.md))
 - Built from the old mobile design: the story, how it works, the 5 rules, privacy, the promise, the maker card, and «ازرع ورقتك».
 - Tablet and desktop: steps in a row, rules and privacy side by side, and on desktop a photo beside the story with the question «شو بتتمنّى لمدينتك؟» pinned on it.
-- The maker card: Melad Adera (links to the website), GitHub and LinkedIn. The values are in `features/about/author.ts`. A photo can be added there.
+- The maker card: photo, Melad Adera (links to the website), Instagram and LinkedIn. The values are in `features/about/author.ts`.
 - The footer link «الخصوصية» lands on the privacy section.
 - Bug fixed: after visiting home, the home page snapping stayed on for every other page. Now it is on only while home is on screen.
 - Last check (2026-12-09): types, lint and build pass. No sideways scroll and no console errors on desktop, tablet and mobile.
@@ -113,11 +113,10 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 ## ⏳ Left to do
 
 1. Apply the design: ~~Home~~ → ~~City~~ → ~~About~~ → Admin → Not found (each on mobile, tablet, desktop).
-2. Add the maker photo on the About page (`features/about/author.ts`).
-3. Open the real Free services page (it is "coming soon" now).
-4. Real photos for the hero (the current ones are temporary).
-5. The real logo (the current one is temporary).
-6. Later (version 2): English, real admin accounts, deploy online.
+2. Open the real Free services page (it is "coming soon" now).
+3. Real photos for the hero (the current ones are temporary).
+4. The real logo (the current one is temporary).
+5. Later (version 2): English, real admin accounts, deploy online.
 
 ---
 
