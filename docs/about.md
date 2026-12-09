@@ -44,7 +44,7 @@ export const AUTHOR = {
 ```
 
 - A link left empty (`""`) is not shown.
-- The Instagram and LinkedIn buttons show each logo in its own colours (`components/brand-icons.tsx`).
+- The Instagram and LinkedIn buttons show each logo drawn in the site colours: deep green tile, cream lines (`components/brand-icons.tsx`).
 - Every outside link opens in a new tab. Screen readers hear «(بيفتح بصفحة جديدة)».
 - The name is in Latin letters, so it is marked `dir="ltr"`.
 
