@@ -1,4 +1,4 @@
-# The header (navbar) and the Not found page
+# The header (navbar), the footer and the Not found page
 
 Built: [header on desktop](design/header-desktop.png), [phone menu](design/header-phone-menu.png), [Not found desktop](design/not-found-built-desktop.png), [Not found mobile](design/not-found-built-mobile.png).
 
@@ -34,6 +34,26 @@ lib/use-scrolled.ts   true once the page is scrolled a little
 **Why the placeholder:** the header reads the page address (`usePathname`) to underline the current link. With Cache Components, Next allows that only inside a `<Suspense>` boundary. The placeholder (logo + «ازرع ورقتك») must not read the address, or the build fails on the city route.
 
 **Texts:** `Common.nav.*`, plus `Common.services`, `Common.about`, `Common.soon` and `Common.mainNav`.
+
+---
+
+## Footer
+
+Built: [desktop](design/footer-desktop.png), [mobile](design/footer-mobile.png).
+
+| Part | What it shows |
+|---|---|
+| The brand | Logo + «مساحة أمل», «دع مدينتك تزهر» (serif), one line about the site, and an outline «ازرع ورقتك» button |
+| «المنصّة» | الرئيسية · عن المنصّة · الخصوصية (lands on `/about#privacy`) · خدمات مجانية «قريباً» |
+| «المدن» | The first 6 cities, in the site's order (the 4 pinned ones first). Hidden if the API can't load |
+| Bottom line | «منصّة سورية مستقلة» and the signature: 🌱 «انزرعت بمحبّة من اللاذقية · Melad Adera» (the name links to the website in `features/about/author.ts`) |
+
+- **Desktop and tablet:** 3 columns (brand, platform, cities).
+- **Phone:** the brand on top, then the platform and cities columns side by side.
+- **Type:** the headings use the serif font, links are 15px at 80% cream, and the tagline is 2xl serif. These are readable on the dark green.
+- **On the home page** the footer is still the last snap point, so it can always be reached.
+
+**File:** `components/layout/site-footer.tsx` (server). **Texts:** `Common.footer.*`.
 
 ---
 
