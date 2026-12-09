@@ -1,0 +1,14 @@
+/* Each leaf on the city tree sways a little, each one at its own time (the delay is set inline). */
+@keyframes leaf-sway {
+  from { rotate: -6deg; }
+  to { rotate: 6deg; }
+}
+
+.leaf-sway {
+  transform-origin: 50% 85%;
+  animation: leaf-sway 3.4s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-sway { animation: none; }
+}

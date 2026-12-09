@@ -1,11 +1,11 @@
 import { Flower2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
-import type { Leaf } from "@/lib/api/types";
+import type { Leaf, MeTooResult } from "@/lib/api/types";
 import { LeafKindLabel } from "./leaf-kind-label";
 import { MeTooButton } from "./me-too-button";
 
-export function LeafCard({ leaf }: { leaf: Leaf }) {
+export function LeafCard({ leaf, onMeToo }: { leaf: Leaf; onMeToo: (result: MeTooResult) => void }) {
   const t = useTranslations();
 
   return (
@@ -31,7 +31,7 @@ export function LeafCard({ leaf }: { leaf: Leaf }) {
         <span className="text-sm text-muted-foreground">
           {leaf.displayName ?? t("Common.anonymous")}
         </span>
-        <MeTooButton leafId={leaf.id} initialOn={leaf.meToo} initialCount={leaf.meTooCount} />
+        <MeTooButton leafId={leaf.id} on={leaf.meToo} count={leaf.meTooCount} onChange={onMeToo} />
       </footer>
     </article>
   );

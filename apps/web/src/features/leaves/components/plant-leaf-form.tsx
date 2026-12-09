@@ -35,9 +35,11 @@ interface Props {
   cityName: string | null;
   /** Called once the leaf is saved. */
   onPlanted?: () => void;
+  /** Extra classes for the outer box (inside a sheet the box needs no border of its own). */
+  className?: string;
 }
 
-export function PlantLeafForm({ citySlug, cityName, onPlanted }: Props) {
+export function PlantLeafForm({ citySlug, cityName, onPlanted, className }: Props) {
   const t = useTranslations("PlantForm");
   const tKind = useTranslations("LeafKind");
   const ids = { body: useId(), name: useId(), error: useId() };
@@ -79,7 +81,7 @@ export function PlantLeafForm({ citySlug, cityName, onPlanted }: Props) {
 
   if (done) {
     return (
-      <div className="space-y-3 rounded-xl border bg-secondary p-5 text-center" role="status">
+      <div className={cn("space-y-3 rounded-xl border bg-secondary p-5 text-center", className)} role="status">
         <p className="font-heading text-xl font-medium">{t("successTitle")}</p>
         <p className="text-sm">{t("successBody")}</p>
         <Button variant="outline" onClick={() => setDone(false)}>
@@ -90,7 +92,7 @@ export function PlantLeafForm({ citySlug, cityName, onPlanted }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5 rounded-xl border bg-card p-5">
+    <form onSubmit={handleSubmit} noValidate className={cn("space-y-5 rounded-xl border bg-card p-5", className)}>
       <div className="space-y-1">
         <h2 className="font-heading text-xl font-medium">
           {cityName ? t("title", { city: cityName }) : t("titleNoCity")}

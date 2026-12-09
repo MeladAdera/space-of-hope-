@@ -29,5 +29,14 @@ export function useCityLeaves(citySlug: string) {
     setAttempt((n) => n + 1);
   }, []);
 
-  return { state, retry };
+  /** Change one leaf in place (for example after "me too"). */
+  const updateLeaf = useCallback((id: string, patch: Partial<Leaf>) => {
+    setState((s) =>
+      s.status === "ready"
+        ? { ...s, leaves: s.leaves.map((leaf) => (leaf.id === id ? { ...leaf, ...patch } : leaf)) }
+        : s,
+    );
+  }, []);
+
+  return { state, retry, updateLeaf };
 }

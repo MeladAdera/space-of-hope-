@@ -58,8 +58,8 @@ The design reference is the old version. Screenshots are in [`docs/design/`](des
 | Page | Reference | Status |
 |---|---|---|
 | Home | [desktop](design/home-desktop.png), [tablet](design/home-tablet.png), [mobile](design/home-mobile-chapters.png) (old mobile: [home-mobile.png](design/home-mobile.png)) | ✅ Done |
-| City | [city-mobile.png](design/city-mobile.png), [city-leaf-open-mobile.png](design/city-leaf-open-mobile.png) | 🟡 Next |
-| About | [about-mobile.png](design/about-mobile.png) | ⏳ (page not built yet) |
+| City | [city-mobile.png](design/city-mobile.png), [city-leaf-open-mobile.png](design/city-leaf-open-mobile.png) · built: [desktop](design/city-built-desktop.png), [mobile](design/city-built-mobile.png) | ✅ Done |
+| About | [about-mobile.png](design/about-mobile.png) | 🟡 Next (page not built yet) |
 | Admin | [admin-login-mobile.png](design/admin-login-mobile.png) | ⏳ |
 | Not found | [not-found-mobile.png](design/not-found-mobile.png) | ⏳ |
 
@@ -85,17 +85,19 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 - Header and dark green footer are shared by every page.
 - Note: the "عن المنصّة" and "الخصوصية" links go to `/about`, which shows "not found" until the About page is built.
 
-### City page: what it needs
-- Top bar: back, "غيّر المدينة" menu, share.
-- A swaying tree. Each leaf is a leaf, a bud (need), or a flower (better or resolved).
-- Legend with counts, filter chips, and leaf cards.
-- Tapping a leaf opens a bottom sheet with the "أنا كمان" button.
+### City page (`/<city>`): done ✅ (details in [city.md](city.md))
+- Tree first: the city's tree fills the first screen. Every leaf hangs on it as a leaf, a bud (need) or a flower (better, or a need that got solved), and sways a little.
+- Top bar: back, the city name as a menu to jump to another city, and «شارك».
+- Chips under the tree are the legend and the filter at once (drawing, name, count). They filter the tree and the cards.
+- Tap a leaf: a sheet (from the bottom on phones, centered on desktop) with the full text and «أنا كمان».
+- «ازرع ورقتك» opens the form in the same kind of sheet. «كل الأوراق» lists every leaf as a card.
+- «أنا كمان» is one state for the page: the sheet, the card and the leaf size all update together.
 
 ---
 
 ## ⏳ Left to do
 
-1. Apply the design: ~~Home~~ → City → About → Admin → Not found (each on mobile, tablet, desktop).
+1. Apply the design: ~~Home~~ → ~~City~~ → About → Admin → Not found (each on mobile, tablet, desktop).
 2. Build the About page (`/about`) with the rules and privacy text.
 3. Real photos for the hero (the current ones are temporary).
 4. The real logo (the current one is temporary).
