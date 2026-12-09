@@ -4,9 +4,10 @@ import type { CSSProperties } from "react";
 import { KindIcon } from "@/features/leaves/components/kind-icon";
 import { KIND_TEXT_COLOR } from "@/features/leaves/components/leaf-kind-label";
 import { cn } from "@/lib/utils";
-import detail from "../images/detail.jpg";
-import mid from "../images/mid.jpg";
-import wide from "../images/wide.jpg";
+import lantern from "../images/detail.jpg";
+// Latakia's Roman arch: "Latakia Tetraporticus 4036" by Dosseman, CC BY-SA 4.0, via Wikimedia Commons (resized).
+import arch from "../images/latakia-arch.jpg";
+import road from "../images/wide.jpg";
 
 /** Where a tile sits in the collage box, in % of the box. `start` is the reading side (right in Arabic). */
 type Place = { start: number; top: number; width: number; height?: number; tilt: number };
@@ -14,11 +15,11 @@ type Place = { start: number; top: number; width: number; height?: number; tilt:
 /** Each tile has two places: `small` for phones and tablets (a narrow, tall box), `large` for desktop. */
 type Places = { small: Place; large: Place; z: number };
 
-const PHOTOS: { key: "detail" | "mid" | "wide"; src: StaticImageData; position: string; places: Places }[] = [
+const PHOTOS: { key: "road" | "arch" | "lantern"; src: StaticImageData; position: string; places: Places }[] = [
   {
-    key: "wide",
-    src: wide,
-    position: "62% 50%",
+    key: "arch",
+    src: arch,
+    position: "50% 40%",
     places: {
       small: { start: 2, top: 5, width: 58, height: 54, tilt: 2 },
       large: { start: 0, top: 12, width: 46, height: 64, tilt: 2 },
@@ -26,8 +27,8 @@ const PHOTOS: { key: "detail" | "mid" | "wide"; src: StaticImageData; position: 
     },
   },
   {
-    key: "detail",
-    src: detail,
+    key: "lantern",
+    src: lantern,
     position: "50% 50%",
     places: {
       small: { start: 57, top: 0, width: 40, height: 33, tilt: -3 },
@@ -36,9 +37,9 @@ const PHOTOS: { key: "detail" | "mid" | "wide"; src: StaticImageData; position: 
     },
   },
   {
-    key: "mid",
-    src: mid,
-    position: "40% 40%",
+    key: "road",
+    src: road,
+    position: "62% 50%",
     places: {
       small: { start: 47, top: 36, width: 50, height: 33, tilt: -1.5 },
       large: { start: 41, top: 50, width: 37, height: 32, tilt: -1.5 },
@@ -60,7 +61,7 @@ const NOTES: { kind: "wish" | "better"; places: Places }[] = [
 ];
 
 // The order the tiles come in on load: the big photo first, the notes last.
-const ORDER = ["wide", "detail", "mid", "wish", "better"] as const;
+const ORDER = ["arch", "lantern", "road", "wish", "better"] as const;
 
 /** The places go in as CSS variables; PLACE (below) picks the small or the large set by screen width. */
 function tileStyle({ small, large, z }: Places, key: (typeof ORDER)[number]): CSSProperties {
@@ -109,7 +110,7 @@ export function HeroCollage({ className }: { className?: string }) {
               src={src}
               alt={t(`photos.${key}.alt`)}
               fill
-              priority={key === "wide"}
+              priority={key === "arch"}
               sizes="(min-width: 1024px) 30vw, 60vw"
               placeholder="blur"
               className="object-cover"

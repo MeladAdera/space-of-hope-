@@ -99,9 +99,9 @@ one set by screen width.
 
 | Tile | Phone / tablet (start / top / width, % of the box) | Desktop | Tilt |
 |---|---|---|---|
-| Wide photo (the big one) | 2 / 5 / 58, 54% high | 0 / 12 / 46, 64% high | 2° |
-| Detail photo | 57 / 0 / 40, 33% high | 45 / 2 / 31, 38% high | −3° |
-| Mid photo | 47 / 36 / 50, 33% high | 41 / 50 / 37, 32% high | −1.5° |
+| Big photo: **قوس النصر · اللاذقية** (`latakia-arch.jpg`) | 2 / 5 / 58, 54% high | 0 / 12 / 46, 64% high | 2° |
+| Small photo: the lantern, «تفصيل من الحارة» (`detail.jpg`) | 57 / 0 / 40, 33% high | 45 / 2 / 31, 38% high | −3° |
+| Middle photo: «الطريق للأموي» (`wide.jpg`) | 47 / 36 / 50, 33% high | 41 / 50 / 37, 32% high | −1.5° |
 | Wish note (leaf «بتمنّى») | 4 / 64 / 45 | 78 / 20 / 22 | 4–5° |
 | Flower note («عم يتحسّن») | 51 / 74 / 45 | 6 / 70 / 27 | −4° |
 
@@ -109,6 +109,9 @@ one set by screen width.
   tablet `min(760px, 80svh)`; desktop `min(700px, 78svh)`. `start` is the reading side (right in Arabic).
 - **Photo tiles:** a paper mat (card, border, soft green shadow) with a small name label at the top start. Smaller
   padding, corners and labels on phones.
+- **Photo rights:** only photos we may use. The arch is "Latakia Tetraporticus 4036" by Dosseman (CC BY-SA 4.0,
+  Wikimedia Commons), resized; its credit is in `features/about/photo-credits.ts` and shows at the end of the About
+  page. Add a line there for every photo with a license like this.
 - **Before (until 2026-12-09):** phones and tablets had a single photo frame with a slideshow. It was replaced by the
   collage, so every size tells the same story.
 - **Notes:** small paper leaves with the kind drawing (`KindIcon`), the kind name in its colour, a short line in Naskh, and the city. They show what people plant on a city tree. They are **examples**, written in `Home.hero.notes.<wish|better>.{text, city}`, not real leaves.
