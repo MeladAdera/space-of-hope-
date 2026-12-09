@@ -1,19 +1,24 @@
-import { Sprout } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Container } from "./container";
+import { LogoMark } from "./logo-mark";
 
 export function SiteHeader() {
   const t = useTranslations("Common");
 
   return (
-    <header className="border-b border-border/70 bg-background/90 backdrop-blur supports-backdrop-filter:bg-background/70 sticky top-0 z-40">
-      <Container className="flex h-14 items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 font-heading text-lg font-medium">
-          <Sprout className="size-5 text-better" aria-hidden />
+    <header>
+      <Container className="flex h-16 items-center justify-between">
+        <Link href="/" className="flex items-center gap-2.5 text-[17px] font-medium">
+          <LogoMark />
           {t("appName")}
         </Link>
-        <span className="hidden text-sm text-muted-foreground sm:block">{t("tagline")}</span>
+        <Link
+          href="/about"
+          className="flex min-h-11 items-center text-sm underline decoration-leaf underline-offset-[5px] hover:decoration-2"
+        >
+          {t("about")}
+        </Link>
       </Container>
     </header>
   );

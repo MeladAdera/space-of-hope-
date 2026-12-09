@@ -1,52 +1,59 @@
-import { Flower2, ShieldCheck, Sprout } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { getLocale } from "next-intl/server";
 import { Suspense } from "react";
-import { Container } from "@/components/layout/container";
-import { CityGrid, CityGridSkeleton } from "@/features/cities/components/city-grid";
+import { Skeleton } from "@/components/ui/skeleton";
+import { getCities } from "@/features/cities/data";
+import { EndingTree } from "@/features/home/components/ending-tree";
+import { FeaturedLeaves } from "@/features/home/components/featured-leaves";
+import { Hero } from "@/features/home/components/hero";
+import { IntroSection } from "@/features/home/components/intro-section";
+import { PlantSection } from "@/features/home/components/plant-section";
+import { StoryThread } from "@/features/home/components/story-thread";
+import { StoryProvider } from "@/features/home/story-context";
+import { localized } from "@/lib/localized";
 
-const STEPS = [
-  { key: "plant", Icon: Sprout },
-  { key: "review", Icon: ShieldCheck },
-  { key: "bloom", Icon: Flower2 },
-] as const;
-
+/**
+ * The home page tells one story, top to bottom:
+ * photos → why → plant your leaf → what others wrote → the tree blooms.
+ * A thin "thread" runs down the side and grows as you scroll.
+ */
 export default function HomePage() {
-  const t = useTranslations("Home");
+  return (
+    <StoryProvider>
+      <Hero />
+      <div className="mx-auto max-w-xl overflow-x-clip">
+        <StoryThread>
+          <IntroSection />
+          <Suspense fallback={<CitySectionsSkeleton />}>
+            <CitySections />
+          </Suspense>
+        </StoryThread>
+      </div>
+      <EndingTree />
+    </StoryProvider>
+  );
+}
+
+async function CitySections() {
+  const [cities, locale] = await Promise.all([getCities(), getLocale()]);
+  const options = cities.map((city) => ({ slug: city.slug, name: localized(city.name, locale) }));
 
   return (
-    <Container className="space-y-16 py-12 sm:py-20">
-      <section className="max-w-2xl space-y-5">
-        <h1 className="font-heading text-4xl leading-snug font-medium sm:text-5xl">{t("title")}</h1>
-        <p className="font-serif text-lg leading-loose text-card-foreground sm:text-xl">
-          {t("intro")}
-        </p>
-      </section>
+    <>
+      <PlantSection cities={options} />
+      <FeaturedLeaves cities={options} />
+    </>
+  );
+}
 
-      <section aria-labelledby="cities-heading" className="space-y-5">
-        <div className="space-y-1">
-          <h2 id="cities-heading" className="font-heading text-2xl font-medium">
-            {t("citiesHeading")}
-          </h2>
-          <p className="text-muted-foreground">{t("citiesHint")}</p>
-        </div>
-        <Suspense fallback={<CityGridSkeleton />}>
-          <CityGrid />
-        </Suspense>
-      </section>
-
-      <section aria-labelledby="how-heading" className="space-y-5">
-        <h2 id="how-heading" className="font-heading text-2xl font-medium">
-          {t("howHeading")}
-        </h2>
-        <ol className="grid gap-4 sm:grid-cols-3">
-          {STEPS.map(({ key, Icon }) => (
-            <li key={key} className="flex gap-3 rounded-xl border bg-card p-4">
-              <Icon className="mt-1 size-5 shrink-0 text-better" aria-hidden />
-              <p className="leading-relaxed">{t(`how.${key}`)}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </Container>
+function CitySectionsSkeleton() {
+  return (
+    <div className="space-y-3 ps-6 pe-14 pt-12 pb-10 sm:ps-8">
+      <Skeleton className="h-8 w-40" />
+      <div className="flex flex-wrap gap-2">
+        {Array.from({ length: 12 }, (_, i) => (
+          <Skeleton key={i} className="h-11 w-20 rounded-full" />
+        ))}
+      </div>
+    </div>
   );
 }

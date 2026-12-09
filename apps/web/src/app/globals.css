@@ -14,6 +14,10 @@
   --color-wish: var(--wish);
   --color-need: var(--need);
   --color-better: var(--better);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-sage: var(--sage);
+  --color-soil: var(--soil);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -65,6 +69,12 @@
   --wish: #124b31;
   --need: #8a5a12;
   --better: #2f6b3f;
+
+  /* Nature tones for the drawings (thread, tree, roots). */
+  --leaf: #9dc27a;
+  --leaf-soft: #c9ddb0;
+  --sage: #d0dab9;
+  --soil: #0b3322;
 }
 
 @layer base {

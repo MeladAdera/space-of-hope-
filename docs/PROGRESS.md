@@ -57,23 +57,23 @@ The design reference is the old version. Screenshots are in [`docs/design/`](des
 
 | Page | Reference | Status |
 |---|---|---|
-| Home | [home-mobile.png](design/home-mobile.png) | 🟡 Next |
-| City | [city-mobile.png](design/city-mobile.png), [city-leaf-open-mobile.png](design/city-leaf-open-mobile.png) | ⏳ |
+| Home | [home-mobile.png](design/home-mobile.png) | ✅ Done |
+| City | [city-mobile.png](design/city-mobile.png), [city-leaf-open-mobile.png](design/city-leaf-open-mobile.png) | 🟡 Next |
 | About | [about-mobile.png](design/about-mobile.png) | ⏳ (page not built yet) |
 | Admin | [admin-login-mobile.png](design/admin-login-mobile.png) | ⏳ |
 | Not found | [not-found-mobile.png](design/not-found-mobile.png) | ⏳ |
 
 The design is for **mobile only**. For tablet and desktop, we keep the same style 
 
-### Home page: what it needs
-- Header: logo, name, and a ☰ menu.
-- Hero: 3 city photos that fade and slowly zoom, with a caption and a pause button.
-- Title: "دع مدينتك تُزهر."
-- The "thread": a line on the side that grows as you scroll, with small leaves on it.
-- Intro text: "أهل المدينة أدرى بشعابها."
-- Plant form: pick a city (chips), then the leaf type, the text, and an optional name.
-- Examples: "كل مدينة بتحكي." with 3 leaf cards, and a "اقرا أوراق كل المدن" link.
-- Ending: a dark green section with a tree that blooms, and roots in the footer.
+### Home page: done
+- New header (logo, name, "عن المنصّة") and a dark green footer, used on every page.
+- Hero: 3 photos that fade and slowly zoom, caption, pause button. Photos live in `apps/web/src/features/home/images/`.
+- The thread grows as you scroll, with small leaves on it. After you plant a leaf, a light green leaf appears on it.
+- Plant form: pick a city (chips), then the existing form. Examples come from `GET /api/leaves/featured`, with links to every city.
+- Ending: the thread curves down, a tree grows and blooms, and roots grow above the footer.
+- Respects "reduce motion". Tested on mobile, tablet, and desktop.
+- Code: `apps/web/src/features/home/`. Shared helpers: `components/motion/reveal.tsx`, `lib/use-reading-line.ts`, `lib/use-reduced-motion.ts`.
+- Note: the "عن المنصّة" and "الخصوصية" links go to `/about`, which shows "not found" until the About page is built.
 
 ### City page: what it needs
 - Top bar: back, "غيّر المدينة" menu, share.
@@ -85,7 +85,7 @@ The design is for **mobile only**. For tablet and desktop, we keep the same styl
 
 ## ⏳ Left to do
 
-1. Apply the design: Home → City → About → Admin → Not found (each on mobile, tablet, desktop).
+1. Apply the design: ~~Home~~ → City → About → Admin → Not found (each on mobile, tablet, desktop).
 2. Build the About page (`/about`) with the rules and privacy text.
 3. Real photos for the hero (the current ones are temporary).
 4. The real logo (the current one is temporary).

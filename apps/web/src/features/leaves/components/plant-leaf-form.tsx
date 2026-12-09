@@ -32,9 +32,11 @@ function toErrorKey(error: unknown): ErrorKey {
 interface Props {
   citySlug: string;
   cityName: string;
+  /** Called once the leaf is saved. */
+  onPlanted?: () => void;
 }
 
-export function PlantLeafForm({ citySlug, cityName }: Props) {
+export function PlantLeafForm({ citySlug, cityName, onPlanted }: Props) {
   const t = useTranslations("PlantForm");
   const tKind = useTranslations("LeafKind");
   const ids = { body: useId(), name: useId(), error: useId() };
@@ -65,6 +67,7 @@ export function PlantLeafForm({ citySlug, cityName }: Props) {
       });
       setDone(true);
       setBody("");
+      onPlanted?.();
     } catch (e) {
       setError(toErrorKey(e));
     } finally {

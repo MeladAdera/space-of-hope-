@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Container } from "./container";
 
@@ -5,10 +6,20 @@ export function SiteFooter() {
   const t = useTranslations("Common");
 
   return (
-    <footer className="mt-16 border-t border-border/70 py-8 text-sm text-muted-foreground">
-      <Container className="flex flex-col items-center gap-1 text-center">
-        <p className="font-heading text-base text-foreground">{t("appName")}</p>
-        <p>{t("tagline")}</p>
+    <footer className="bg-soil pt-6 pb-7 text-leaf-soft">
+      <Container className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-4">
+          <p className="font-medium text-primary-foreground">{t("appName")}</p>
+          <nav className="flex gap-4 text-[13px]" aria-label={t("footerNav")}>
+            <Link href="/about" className="underline underline-offset-4 hover:text-primary-foreground">
+              {t("about")}
+            </Link>
+            <Link href="/about#privacy" className="underline underline-offset-4 hover:text-primary-foreground">
+              {t("privacy")}
+            </Link>
+          </nav>
+        </div>
+        <p className="text-xs text-leaf-soft/70">{t("independent")}</p>
       </Container>
     </footer>
   );

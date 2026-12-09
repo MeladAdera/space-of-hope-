@@ -26,6 +26,11 @@ export interface Leaf {
   meToo: boolean;
 }
 
+/** A published example for the home page, with its city. */
+export interface FeaturedLeaf extends Omit<Leaf, 'meToo'> {
+  city: City;
+}
+
 export interface AdminLeaf extends Omit<Leaf, 'meToo'> {
   status: LeafStatus;
   city: City;
