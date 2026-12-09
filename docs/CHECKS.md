@@ -5,7 +5,7 @@ Run it again after any big change. Every line was checked in a real browser (Chr
 
 ## Last full check: 2026-12-09 (before launch)
 
-**Result: 69 of 69 pass** on the production build (`next build` + `next start`, API from `backend/dist`),
+**Result: 69 of 69 pass** (70 of 70 after the new leaf form, on the dev server) on the production build (`next build` + `next start`, API from `backend/dist`),
 on desktop (1440×900), tablet (820×1180), phone (375×812) and a small phone (360×740).
 
 | Area | Status |
@@ -141,17 +141,19 @@ and deletes it at the end. The real waiting leaves are never touched.
 
 | Check | Expected |
 |---|---|
-| Home `#plant`, before a city is picked | The send button is off |
-| Map → حمص | Homs is picked, the form opens |
-| Text "قصير" → send | Refused, **nothing sent** to the API |
-| A real text + a name → send | The success message. The leaf is saved as **pending**, with the kind and the name |
+| Home `#plant`, on every size | The leaf form shows from the start (phones too) |
+| Send with no city | The «مدينتك» field turns red and gets the focus. Nothing sent |
+| «مدينتك» → حلب | The map marks حلب too |
+| Map → حمص | The «مدينتك» field shows حمص too |
+| Text "قصير" → send | The text box turns red and gets the focus, **nothing sent** to the API |
+| A real text + a name → send | The success message with «شوف شجرة حمص». The leaf is saved as **pending**, with the kind and the name |
 | Before review | The leaf is **not** on the public Homs tree |
 | Admin → the leaf → «انشرها» | The leaf is public, on the Homs tree, and has a card |
 | «أنا كمان» on the card | On, count 1. **After a reload** still on, count 1 |
 | «أنا كمان» again | Off, count gone |
 | «أنا كمان» in the tree sheet | The card shows the same state |
 | City page: filter «بتمنّى» | 2 cards |
-| City page: «ازرع ورقتك» sheet, "قصير" | Refused, nothing sent. Escape closes the sheet |
+| City page: «ازرع ورقتك» sheet | «مدينتك» starts on this city. "قصير" is refused, nothing sent. Escape closes the sheet |
 | «شارك» | Copies the city link |
 | **Keyboard only** (`/latakia`) | Every focused item shows a focus ring; Tab reaches the tree; Enter opens a leaf; Escape returns focus to it |
 | Keyboard: header «المدن» | Enter opens the menu, arrow + Enter go to a city |

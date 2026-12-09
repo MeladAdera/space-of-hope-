@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { LABEL_ON_RIGHT } from "@/features/cities/places";
 import { cn } from "@/lib/utils";
 import { CITY_POINTS, DOT_R, DOTS, MAP_H, MAP_W, nearestCity, WAVE_MS_PER_UNIT, WAVE_RADIUS } from "../syria-map";
-import type { CityOption } from "./plant-chapter";
+import type { CityOption } from "@/features/cities/city-option";
 
 interface Props {
   cities: CityOption[];

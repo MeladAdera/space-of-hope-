@@ -1,8 +1,8 @@
 "use client";
 
-import { MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import type { CityOption } from "@/features/cities/city-option";
 import { PlantLeafForm } from "@/features/leaves/components/plant-leaf-form";
 import { useStory } from "../story-context";
 import { Chapter, ChapterColumns, ChapterHeading, rise } from "./chapter";
@@ -10,16 +10,10 @@ import { CityMap } from "./city-map";
 
 export const PLANT_CHAPTER_ID = "plant";
 
-/** City names come already localized from the server, so this stays a simple client list. */
-export interface CityOption {
-  slug: string;
-  name: string;
-}
-
 /**
- * Chapter 3: pick your city on the map (the only city picker on the page), then write your leaf.
- * Desktop and tablet show the form from the start; it waits for a city before it sends.
- * Phones show a hint first, and the form once a city is picked.
+ * Chapter 3: pick your city, then write your leaf.
+ * The map and the form's «مدينتك» field are two ways to pick the same city: each one follows the other.
+ * The form shows on every size from the start.
  */
 export function PlantChapter({ cities }: { cities: CityOption[] }) {
   const t = useTranslations("Home.plant");
@@ -42,22 +36,16 @@ export function PlantChapter({ cities }: { cities: CityOption[] }) {
           <CityMap cities={cities} selected={selected} onSelect={setSelected} />
         </div>
 
-        {/* The vine sends a bud to this card. */}
+        {/* The vine sends a bud to this card. No key on the form: changing the city keeps what was written. */}
         <div data-vine="form" className="md:col-start-1 md:row-start-2 md:self-start" {...rise(2)}>
-          {!selected && (
-            <div className="flex min-h-32 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-input bg-card/60 p-6 text-center text-[15px] text-muted-foreground md:hidden">
-              <MapPin className="size-6 text-leaf" aria-hidden />
-              {t("pickHint")}
-            </div>
-          )}
-          {/* No key on purpose: changing the city keeps what was already written. */}
-          <div className={selected ? "animate-in duration-500 fade-in slide-in-from-bottom-2" : "max-md:hidden"}>
-            <PlantLeafForm
-              citySlug={selected?.slug ?? null}
-              cityName={selected?.name ?? null}
-              onPlanted={() => selected && setPlantedCity(selected.name)}
-            />
-          </div>
+          <PlantLeafForm
+            cities={cities}
+            citySlug={selected?.slug ?? null}
+            onCityChange={setSelected}
+            cityHint={t("formCityHint")}
+            linkToCity
+            onPlanted={(city) => setPlantedCity(city.name)}
+          />
         </div>
       </ChapterColumns>
     </Chapter>

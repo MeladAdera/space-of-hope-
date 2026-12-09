@@ -13,7 +13,7 @@ Screenshots of what is built: [desktop](design/city-built-desktop.png), [mobile]
 | 2 | Title | `city-view.tsx` | «شجرة المدينة», «شو بيتمنّى أهل <city>؟», and «اكبس على أي ورقة لتقراها.» once there are leaves |
 | 3 | The tree | `city-tree.tsx` | Trunk, branches and a soft crown. Each leaf is a button with its drawing |
 | 4 | Legend + filter | `city-view.tsx` | One chip per kind: drawing, name, count. Tapping one filters **both** the tree and the cards |
-| 5 | «ازرع ورقتك» | `city-view.tsx` | Opens the plant form in a sheet |
+| 5 | «ازرع ورقتك» | `city-view.tsx` | Opens the plant form in a sheet, set to this city (the visitor can pick another one in it) |
 | 6 | «كل الأوراق» | `city-view.tsx` | Every leaf as a card (`LeafCard`), with the count. 1 column on phones, 2 on tablet, 3 on desktop |
 
 ## Files
@@ -53,7 +53,7 @@ frontend/src/
 | Sheet | Opens from | Shows |
 |---|---|---|
 | Leaf | A leaf on the tree | Big drawing, kind, «انحلّت» / «مثال» badges, the text in Naskh, name · city, «أنا كمان», and a line explaining «أنا كمان» |
-| Plant | «ازرع ورقتك» | `PlantLeafForm` without its own border |
+| Plant | «ازرع ورقتك» | `PlantLeafForm` with `variant="plain"` (no leaf card inside the sheet) |
 
 - **Phone:** slides up from the bottom, rounded top, a grab bar, up to 88% of the screen, scrolls inside.
 - **Tablet / desktop:** a centered card, 34rem wide, fades and rises in.

@@ -5,13 +5,8 @@ import { ArrowLeft, Check, ChevronDown, MapPin, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import type { CityOption } from "@/features/cities/city-option";
 import { cn } from "@/lib/utils";
-
-export interface CityOption {
-  slug: string;
-  /** Already in the page's language. */
-  name: string;
-}
 
 const PILL =
   "inline-flex min-h-11 items-center gap-2 rounded-full border bg-card px-4 text-sm font-medium transition-colors hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none";

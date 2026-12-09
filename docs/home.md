@@ -19,7 +19,7 @@ The home page tells one story in **5 chapters**. Each chapter fills the screen. 
 |---|---|---|---|
 | 1 | `hero` | `hero.tsx` | The photo frame, title, question, the "اسحب، والحكاية بتكمل" hint |
 | 2 | `intro` | `intro-chapter.tsx` | "أهل المدينة أدرى بشعابها.", 3 short paragraphs, and the 3 leaf kinds with their drawings (leaf, bud, flower). **The vine starts here.** |
-| 3 | `plant` | `plant-chapter.tsx` | **Dot map of Syria**: the only city picker on the page. Then the plant form (desktop/tablet: shown from the start; phone: a dashed hint card until a city is picked) |
+| 3 | `plant` | `plant-chapter.tsx` | **Dot map of Syria** and the **leaf form**, on every size from the start. The map and the form's «مدينتك» field pick the same city |
 | 4 | `featured` | `featured-chapter.tsx` | 3 example leaves (from the API). Each card has a pill link «شجرة <city>» to that city's tree |
 | 5 | `finale` | `finale-chapter.tsx` | Dark ending: title, text, button, the tree, the roots |
 
@@ -83,7 +83,7 @@ The breakpoint is Tailwind's `md` (**768px**). The same value is used for the vi
 | Vine | Down the **side gutter** (the end side: left in Arabic) | Down the **middle**, between the two columns |
 | Room for the vine | `pe-14` (56px end padding) on every chapter | The middle gap |
 | Hero | Photo on top, text under it, hint at the bottom | **Tablet (md):** text on the start side, the photo frame on the end side, in the wider column (`1fr 1.2fr`), up to 760px / 80% of the screen height. **Desktop (lg):** the **photo collage** on the start side (`1.4fr 1fr`), the text beside it. No vine here, so the gap is narrow |
-| Plant | Title → dot map (tap anywhere: nearest city) → hint card, then the form once a city is picked | Title + form on the start side (form shown from the start), the **dot map** on the end side |
+| Plant | Title → dot map (tap anywhere: nearest city) → the leaf form | Title + form on the start side (form shown from the start), the **dot map** on the end side |
 | Featured | Title → cards | Title, then 3 cards in a row under it |
 | Finale text | Start-aligned | Centered, with the vine wrapping around it |
 
@@ -141,7 +141,9 @@ A **dot map of Syria**: the country drawn with ~2,300 small dots, and the cities
 - **Tap anywhere (phones):** on a phone, cities like Hama, Homs and Idlib are ~16px apart, too close for a button each. So on phones the buttons let taps through (`max-md:pointer-events-none`), and a tap anywhere on the map picks the **nearest city** within `TAP_RADIUS = 70` map units (~40px). See `nearestCity()` in `syria-map.ts`. On desktop a click that misses every button does the same. Keyboard users still have the buttons.
 - **Labels:** every city's name shows on every size (11px on phones, 13px from `sm`, 15px from `md`). To the left of the dot, or to the right for the cities in `LABEL_ON_RIGHT`. `pl-10` (phone) and `pl-16` (tablet) leave room for the coastal names.
 - **New city:** add it to `CITY_PLACES`. A city missing from there still shows, as a chip under the map.
-- **The form before a city:** `PlantLeafForm` takes `citySlug: null`. Then its title is «ازرع ورقة بمدينتك» and the send button is off and says «اختار مدينتك عالخريطة أوّل». The form has no `key`, so picking another city keeps what was already written.
+- **The form and the map share one city.** `PlantChapter` keeps it; the map sets it with a tap, the form's «مدينتك» field (a native `<select>`, so phones get their own picker) sets it too, and each one shows the other's choice. The form has no `key`, so picking another city keeps what was already written.
+- **The form before a city:** the title is «ازرع ورقتك» and the send button is **on**. Sending without a city marks the «مدينتك» field red, says «اختار مدينتك أوّل…» under it, and moves focus there. Text shorter than 10 letters does the same for the text box. Nothing is sent until both are right.
+- **The leaf look** (`plant-leaf-form.tsx`): the card has leaf corners (`rounded-[3.5rem_1rem]`: two round, two tight, on a diagonal), faint veins drawn behind the fields (`LeafVeins`), and it takes the colour of the chosen kind: soft green «بتمنّى», warm sand «ناقصها», light cream «عم يتحسّن». The kind is picked with 3 tiles (the same leaf / bud / flower drawings as the tree). After planting: «انزرعت ورقتك 🌱» with «ازرع ورقة تانية» and «شوف شجرة {city}».
 - **Reading a city's leaves:** through the city tree pills in the featured chapter, and the city page (`/<slug>`).
 
 ---
@@ -190,7 +192,7 @@ All timings in one table:
 | **"Your leaf" note** | Fades in under the tree (only after planting) | `finale-chapter.tsx` | 1s | 4.1s | ease |
 | **Map sweep** | The map's dots appear from east to west when the chapter arrives | `story.css`, `.map-dot` | 0.6s each | 0.2s + up to 0.6s (`--sweep`) | ease |
 | **Map wave** | Picking a city turns the dots around it green, nearest first | `story.css`, `.map-dot[data-lit]` | 0.4s each | 6ms per unit of distance (`--wave`) | ease |
-| **Form opens** | The form fades and slides in after a city is picked (on phones it appears then; on desktop it is already there) | `plant-chapter.tsx` | 0.5s | – | ease |
+| **Leaf colour** | The form card's colour changes with the chosen kind | `plant-leaf-form.tsx` | 0.5s | – | ease |
 
 The tree delays all live in `BLOOM_TIMING` (`bloom-tree.tsx`). They start when the finale arrives (`finaleReached`). The vine needs ~1.4s to reach the ground first, so the trunk waits 1.2s.
 
@@ -258,7 +260,7 @@ The vine reads the real position of these elements. **To move the vine, move the
 
 ### When it redraws
 
-On any size change of the story (`ResizeObserver`): fonts load, the cards arrive, the form opens, the window resizes.
+On any size change of the story (`ResizeObserver`): fonts load, the cards arrive, the form changes height (an error line, the success message), the window resizes.
 
 ---
 

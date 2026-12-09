@@ -6,6 +6,7 @@ import { useId, useState } from "react";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
+import type { CityOption } from "@/features/cities/city-option";
 import { Skeleton } from "@/components/ui/skeleton";
 import { KindIcon } from "@/features/leaves/components/kind-icon";
 import { LeafCard } from "@/features/leaves/components/leaf-card";
@@ -14,7 +15,7 @@ import { useCityLeaves } from "@/features/leaves/use-city-leaves";
 import { LEAF_KINDS, type Leaf } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 import { MAX_TREE_LEAVES } from "../tree-layout";
-import { CityTopBar, type CityOption } from "./city-top-bar";
+import { CityTopBar } from "./city-top-bar";
 import { CityTree, type Filter } from "./city-tree";
 import { LeafSheet } from "./leaf-sheet";
 
@@ -31,6 +32,8 @@ export function CityView({ city, cities }: { city: CityOption; cities: CityOptio
   const [openLeafId, setOpenLeafId] = useState<string | null>(null);
   const [lastLeafId, setLastLeafId] = useState<string | null>(null);
   const [planting, setPlanting] = useState(false);
+  // The plant form starts on this city; the visitor can pick another one in it.
+  const [plantCity, setPlantCity] = useState(city.slug);
   // Unique ids: Next keeps the last city page hidden in the document (for a quick "back"), so fixed ids would repeat.
   const headingId = useId();
   const leavesHeadingId = useId();
@@ -90,7 +93,10 @@ export function CityView({ city, cities }: { city: CityOption; cities: CityOptio
           })}
         </div>
 
-        <Button size="lg" onClick={() => setPlanting(true)} className="mt-5 h-12 rounded-full px-7 text-base">
+        <Button size="lg" onClick={() => {
+            setPlantCity(city.slug);
+            setPlanting(true);
+          }} className="mt-5 h-12 rounded-full px-7 text-base">
           <Sprout aria-hidden />
           {t("City.plantCta")}
         </Button>
@@ -153,7 +159,12 @@ export function CityView({ city, cities }: { city: CityOption; cities: CityOptio
       />
 
       <Sheet open={planting} onOpenChange={setPlanting} title={t("City.plantCta")} titleHidden>
-        <PlantLeafForm citySlug={city.slug} cityName={city.name} className="border-0 bg-transparent p-0" />
+        <PlantLeafForm
+          cities={cities}
+          citySlug={plantCity}
+          onCityChange={(c) => setPlantCity(c.slug)}
+          variant="plain"
+        />
       </Sheet>
     </Container>
   );
