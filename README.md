@@ -9,7 +9,7 @@ Each post is a "leaf" on the city's tree.
 | Backend  | NestJS 12, plain SQL with `pg` (no ORM)                           |
 | Database | PostgreSQL 16 in Docker                                           |
 
-**Progress and next steps:** [docs/PROGRESS.md](docs/PROGRESS.md). **Checks:** [docs/CHECKS.md](docs/CHECKS.md). **Pages:** [home](docs/home.md), [city](docs/city.md), [about](docs/about.md), [free services](docs/services.md). **Design reference:** [docs/design/](docs/design/).
+**Progress and next steps:** [docs/PROGRESS.md](docs/PROGRESS.md). **Checks:** [docs/CHECKS.md](docs/CHECKS.md). **Pages:** [home](docs/home.md), [city](docs/city.md), [about](docs/about.md), [admin](docs/admin.md), [free services](docs/services.md). **Design reference:** [docs/design/](docs/design/).
 
 ## Run it locally
 

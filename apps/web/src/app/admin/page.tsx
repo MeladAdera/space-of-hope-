@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function AdminPage() {
   return (
-    <Container className="max-w-3xl py-8 sm:py-12">
+    <Container className="py-8 sm:py-12">
       <AdminApp />
     </Container>
   );

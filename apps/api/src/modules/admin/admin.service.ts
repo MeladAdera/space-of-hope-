@@ -3,7 +3,11 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import type { AdminLeafDto, LeafStatus } from '../leaves/leaf.types.js';
+import {
+  LEAF_STATUSES,
+  type AdminLeafDto,
+  type LeafStatus,
+} from '../leaves/leaf.types.js';
 import { LeavesRepository } from '../leaves/leaves.repository.js';
 import type { UpdateLeafDto } from './dto/admin-leaves.dto.js';
 
@@ -13,6 +17,16 @@ export class AdminService {
 
   list(status: LeafStatus): Promise<AdminLeafDto[]> {
     return this.leaves.listByStatus(status);
+  }
+
+  /** The number of leaves in each tab. Every status is there, with 0 when it has none. */
+  async counts(): Promise<Record<LeafStatus, number>> {
+    const rows = await this.leaves.countByStatus();
+    const counts = Object.fromEntries(
+      LEAF_STATUSES.map((status) => [status, 0]),
+    ) as Record<LeafStatus, number>;
+    for (const row of rows) counts[row.status] = row.count;
+    return counts;
   }
 
   async update(id: string, dto: UpdateLeafDto): Promise<AdminLeafDto> {

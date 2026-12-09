@@ -94,6 +94,27 @@ Added 2026-12-09, checked on the dev server.
 
 ---
 
+## 6. Admin page `/admin`
+
+Added 2026-12-09, checked on the dev server. Uses its **own test leaf** (planted through the API with a made-up device id, deleted at the end), never the real waiting leaves.
+
+| Check | Expected |
+|---|---|
+| Wrong password | «كلمة السر غلط.» (the browser also logs the 401: that one is expected) |
+| Right password | The panel. The tab numbers match `GET /api/admin/leaves/counts`, and the waiting list has that many rows |
+| Desktop: pick the test leaf, press `P` | Published. It leaves the list, the waiting count goes down 1, the published count up 1 |
+| «تراجع» in the toast | Back to waiting, back in the list |
+| «انشرها» button | Published |
+| Published tab → «انحلّت: خلّيها زهرة» | Resolved, and the leaf is resolved on its city's tree (`GET /api/cities/homs/leaves`) |
+| «رجّعها برعم» | Not resolved again |
+| `R` | Rejected |
+| Rejected tab → «احذف» → Escape | The sheet closes, the leaf stays |
+| «احذف» → «إيه، احذفها» | Deleted; the counts are back to where they started |
+| «خروج» | Back to the login |
+| Tablet and phone | Cards (2 columns on tablet, 1 on phone), no sideways scroll |
+
+---
+
 ## Notes from this check
 
 - **Fixed:** after moving between cities with the menu, Next keeps the previous city page hidden in the document

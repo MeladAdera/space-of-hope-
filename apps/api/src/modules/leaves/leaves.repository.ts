@@ -143,6 +143,13 @@ export class LeavesRepository {
     );
   }
 
+  /** How many leaves have each status. A status with no leaves is missing from the rows. */
+  countByStatus() {
+    return this.db.query<{ status: LeafStatus; count: number }>(
+      `SELECT status, count(*)::int AS count FROM leaves GROUP BY status`,
+    );
+  }
+
   findForAdmin(id: string) {
     return this.db.queryOne<AdminLeafDto>(
       `${this.adminSelect} WHERE l.id = $1`,
@@ -152,8 +159,12 @@ export class LeavesRepository {
 
   async setStatus(id: string, status: LeafStatus): Promise<void> {
     await this.db.query(
-      `UPDATE leaves SET status = $2, reviewed_at = now() WHERE id = $1`,
-      [id, status],
+      // Back to 'pending' means "not reviewed yet", so the review time is cleared.
+      `UPDATE leaves
+          SET status = $2,
+              reviewed_at = CASE WHEN $3 THEN NULL ELSE now() END
+        WHERE id = $1`,
+      [id, status, status === 'pending'],
     );
   }
 

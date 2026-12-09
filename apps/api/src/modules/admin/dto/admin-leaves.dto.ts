@@ -8,9 +8,10 @@ export class AdminListLeavesQuery {
 }
 
 export class UpdateLeafDto {
+  /** 'pending' sends a leaf back to review (the admin page's «تراجع» uses it). */
   @IsOptional()
-  @IsIn(['published', 'rejected'])
-  status?: Exclude<LeafStatus, 'pending'>;
+  @IsIn(LEAF_STATUSES)
+  status?: LeafStatus;
 
   /** Only for published "need" leaves: marks it solved (a flower on the tree). */
   @IsOptional()
