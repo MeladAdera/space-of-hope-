@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId } from "react";
 import { useTranslations } from "next-intl";
-import { PencilLine, Search, ShieldCheck, Sprout } from "lucide-react";
+import { ArrowLeft, BriefcaseBusiness, GraduationCap, HandHeart, PencilLine, Search, ShieldCheck, Sprout, Users } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { LogoMark } from "@/components/layout/logo-mark";
 import { buttonVariants } from "@/components/ui/button";
@@ -18,6 +18,14 @@ const STEPS = [
   { key: "grow", icon: <KindIcon kind="wish" className="size-6" /> },
 ] as const;
 
+/** What the platform itself will offer. Only «خدمات مجانية» has a page so far. */
+const OFFERS = [
+  { key: "services", Icon: HandHeart, href: "/services" },
+  { key: "jobs", Icon: BriefcaseBusiness },
+  { key: "courses", Icon: GraduationCap },
+  { key: "initiatives", Icon: Users },
+] as const;
+
 const RULES = ["place", "names", "better", "respect", "compare"] as const;
 
 /** Section titles share one look. */
@@ -26,7 +34,7 @@ const H2 = "font-heading text-2xl font-medium md:text-3xl";
 /** The About page: the story, how it works, the rules, privacy, the promise, and who made it. */
 export function AboutPage() {
   const t = useTranslations("About");
-  const ids = { title: useId(), how: useId(), rules: useId(), privacy: useId(), promise: useId() };
+  const ids = { title: useId(), how: useId(), offer: useId(), rules: useId(), privacy: useId(), promise: useId() };
 
   return (
     <Container className="pt-8 pb-16 lg:pt-14">
@@ -82,6 +90,33 @@ export function AboutPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* ---- What we will offer ---- */}
+      <section aria-labelledby={ids.offer} className="mt-12 lg:mt-20">
+        <h2 id={ids.offer} className={H2}>
+          {t("offerTitle")}
+        </h2>
+        <p className="mt-2 text-muted-foreground">{t("offerLead")}</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {OFFERS.map((offer) => (
+            <li key={offer.key} className="flex flex-col rounded-2xl border bg-card p-5">
+              <offer.Icon className="size-6 text-better" strokeWidth={1.8} aria-hidden />
+              <p className="mt-3 font-medium">{t(`offer.${offer.key}.title`)}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`offer.${offer.key}.body`)}</p>
+              {"href" in offer && (
+                <Link
+                  href={offer.href}
+                  className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-medium text-better underline-offset-4 hover:underline"
+                >
+                  {t("offerMore")}
+                  <span className="sr-only"> {t(`offer.${offer.key}.title`)}</span>
+                  <ArrowLeft className="size-4" aria-hidden />
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ---- Rules and privacy: side by side from tablet up ---- */}

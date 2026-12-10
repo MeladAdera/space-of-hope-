@@ -5,6 +5,8 @@
  */
 export const AUTHOR = {
   name: "Melad Adera",
+  /** The name in Arabic, for the footer. */
+  nameAr: "ميلاد عديرة",
   photo: "/melad-laptop.jpg",
   role: "مهندس برمجيات من اللاذقية",
   website: "https://melad-adera.vercel.app/",

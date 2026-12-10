@@ -27,8 +27,10 @@ export function IntroChapter() {
         <div>
           <div className="space-y-3.5 font-serif text-lg leading-[1.9] text-card-foreground" {...rise(2)}>
             <p>{t.rich("who", { b: (chunks) => <strong className="font-medium text-foreground">{chunks}</strong> })}</p>
+            <p>{t("believe")}</p>
             <p>{t("what")}</p>
-            <p>{t("where")}</p>
+            <p>{t("together")}</p>
+            <p className="font-medium text-foreground">{t("closing")}</p>
           </div>
 
           {/* The three kinds of leaf, each with its drawing: the same drawings grow on the city tree. */}

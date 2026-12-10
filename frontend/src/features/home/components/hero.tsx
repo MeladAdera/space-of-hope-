@@ -25,7 +25,7 @@ export function Hero() {
               mark: (chunks) => <mark className="rounded bg-secondary px-1.5 text-inherit">{chunks}</mark>,
             })}
           </h1>
-          <p className="mt-2.5 font-serif text-[19px] leading-relaxed text-card-foreground lg:text-2xl">{t("question")}</p>
+          <p className="mt-2.5 font-serif text-[19px] leading-relaxed text-card-foreground lg:max-w-lg lg:text-2xl">{t("lead")}</p>
 
           <p className="mt-auto flex items-center gap-2 py-6 text-[13px] text-muted-foreground md:mt-10 md:py-0 md:text-sm">
             <ChevronDown className="size-4 animate-bounce motion-reduce:animate-none" aria-hidden />

@@ -8,11 +8,12 @@ import { LogoMark } from "./logo-mark";
 const LINK = "text-sm text-leaf-soft/80 underline-offset-4 transition-colors hover:text-primary-foreground hover:underline";
 
 /**
- * One calm dark green band. Desktop: the name (start) · © 2026 melad.dev (middle) · the links (end).
+ * One calm dark green band. Desktop: the name (start) · «صمّمها وبرمجها ميلاد عديرة» (middle) · the links (end).
  * Phone: the same three, centered and stacked.
  */
 export function SiteFooter() {
   const t = useTranslations("Common");
+  const tAbout = useTranslations("About");
 
   return (
     <footer data-site-footer className="bg-soil text-leaf-soft">
@@ -25,19 +26,18 @@ export function SiteFooter() {
           <p className="text-xs text-leaf-soft/60">{t("independent")}</p>
         </div>
 
-        {/* The maker, in the middle: a small pill. Latin text, so it reads left to right. */}
+        {/* The maker, in the middle: a small pill. In Arabic, in the light weight. */}
         <div className="order-last flex justify-center md:order-none">
           <a
             href={AUTHOR.instagram}
             target="_blank"
             rel="noreferrer"
-            dir="ltr"
             className="group inline-flex items-center gap-2 rounded-full border border-leaf-soft/20 py-1.5 ps-2.5 pe-3.5 text-sm transition-colors hover:border-leaf-soft/45 hover:bg-leaf-soft/10 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
           >
             <Sprout className="size-4 text-leaf" aria-hidden />
-            <span className="font-medium tracking-wide text-primary-foreground">melad.dev</span>
-            <span className="h-3.5 w-px bg-leaf-soft/25" aria-hidden />
-            <span className="text-leaf-soft/60 tabular-nums">2026</span>
+            <span className="text-leaf-soft/70">{tAbout("madeBy")}</span>
+            <span className="font-light text-primary-foreground">{AUTHOR.nameAr}</span>
+            <span className="sr-only"> {tAbout("newTab")}</span>
           </a>
         </div>
 
