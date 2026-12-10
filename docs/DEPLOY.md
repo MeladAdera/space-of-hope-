@@ -105,7 +105,7 @@ Preview deployments get other addresses, so their browser calls are blocked too.
 | Where | What | Why |
 |---|---|---|
 | `backend/src/main.ts` | `trust proxy` | Behind Vercel's proxy, without it the rate limit sees every visitor as one person. |
-| `backend/src/main.ts` | `helmet()` | Standard security headers. |
+| `backend/src/main.ts` | a few fixed security headers (`nosniff`, `DENY` framing, `no-referrer`), no `X-Powered-By` | `helmet` failed to type-check in Vercel's build, and a JSON API needs only these. |
 | `backend/src/database/database.service.ts` | pool `max: 3` on Vercel (10 locally), short idle and connect timeouts | Each function copy has its own pool; Neon limits connections. |
 | `*/vercel.json` | `regions: ["fra1"]` | Close to Neon Frankfurt. |
 | `frontend/src/app/robots.ts`, `sitemap.ts` | robots and a sitemap with every city | So the city trees can be found. `/admin` is disallowed (and `noindex`). |
