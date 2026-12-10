@@ -41,4 +41,9 @@ async function bootstrap() {
   Logger.log(`API ready on http://localhost:${port}/api`, 'Bootstrap');
 }
 
-await bootstrap();
+// Not awaited at the top level: on Vercel the module must finish loading while the server starts,
+// as in Vercel's NestJS example. A failed start still stops the process.
+bootstrap().catch((error: unknown) => {
+  Logger.error(error, 'Bootstrap');
+  process.exit(1);
+});
