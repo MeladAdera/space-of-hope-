@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getCities } from "@/features/cities/data";
+import { ServicesPage } from "@/features/services/components/services-page";
+import { getServiceStats } from "@/features/services/stats";
+import { localized } from "@/lib/localized";
 import { pageMetadata } from "@/lib/page-metadata";
-import { ServicesComingSoon } from "@/features/services/components/services-coming-soon";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -11,6 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function ServicesPage() {
-  return <ServicesComingSoon />;
+export default async function Page() {
+  const [cities, stats, locale] = await Promise.all([getCities(), getServiceStats(), getLocale()]);
+  // Names go to the browser already in the page's language.
+  const options = cities.map((c) => ({ slug: c.slug, name: localized(c.name, locale) }));
+  return <ServicesPage cities={options} volunteers={stats.volunteers} />;
 }

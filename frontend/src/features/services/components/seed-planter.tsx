@@ -4,7 +4,7 @@ import { CUBE_SERVICES, ORBIT_SERVICES } from "../data";
 import "../services.css";
 
 /**
- * The 3D "coming soon" object: a paper planter that turns, a sprout growing out of it,
+ * The 3D hero of the Free services page: a paper planter that turns, a sprout growing out of it,
  * and services circling around it. Pure CSS 3D (see services.css).
  * Decorative only: the same services are listed in text below it, so screen readers skip it.
  */

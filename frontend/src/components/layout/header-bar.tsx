@@ -86,9 +86,6 @@ export function HeaderBar({ cities }: { cities: NavCity[] }) {
           )}
           <Link href="/services" aria-current={current("/services")} className={NAV_LINK}>
             {t("services")}
-            {/* A small green dot: this page is "coming soon". */}
-            <span className="size-1.5 rounded-full bg-better" aria-hidden />
-            <span className="sr-only"> ({t("soon")})</span>
           </Link>
           <Link href="/about" aria-current={current("/about")} className={NAV_LINK}>
             {t("about")}
@@ -129,9 +126,9 @@ export function HeaderBar({ cities }: { cities: NavCity[] }) {
           <ul className="space-y-1">
             {[
               { href: "/", label: t("nav.home"), Icon: House },
-              { href: "/services", label: t("services"), Icon: Sparkles, soon: true },
+              { href: "/services", label: t("services"), Icon: Sparkles },
               { href: "/about", label: t("about"), Icon: Info },
-            ].map(({ href, label, Icon, soon }) => (
+            ].map(({ href, label, Icon }) => (
               <li key={href}>
                 <Link
                   href={href}
@@ -141,11 +138,6 @@ export function HeaderBar({ cities }: { cities: NavCity[] }) {
                 >
                   <Icon className="size-5 text-better" aria-hidden />
                   {label}
-                  {soon && (
-                    <span className="ms-auto rounded-full bg-secondary px-2.5 py-0.5 text-xs text-better">
-                      {t("soon")}
-                    </span>
-                  )}
                 </Link>
               </li>
             ))}

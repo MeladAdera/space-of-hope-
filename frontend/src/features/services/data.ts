@@ -9,11 +9,10 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
+import type { ServiceKind } from "@/lib/api/types";
 
-/** One free service the page will offer. `key` matches the texts in `Services.items`. */
-export type Service = { key: ServiceKey; Icon: LucideIcon };
-
-export type ServiceKey = "health" | "mind" | "learn" | "legal" | "work" | "home" | "language" | "tech";
+/** One free service. `key` matches the texts in `Services.items` and the API's service kinds. */
+export type Service = { key: ServiceKind; Icon: LucideIcon };
 
 /** The four written on the sides of the turning planter. */
 export const CUBE_SERVICES: Service[] = [
@@ -31,7 +30,7 @@ export const ORBIT_SERVICES: Service[] = [
   { key: "tech", Icon: Laptop },
 ];
 
-/** Every service, in the order the list shows them. */
+/** Every service, in the order the list and the forms show them. */
 export const SERVICES: Service[] = [
   CUBE_SERVICES[0],
   ORBIT_SERVICES[0],
@@ -44,3 +43,9 @@ export const SERVICES: Service[] = [
 ];
 
 export const STEPS = ["offer", "check", "reach"] as const;
+
+/** Services where the form reminds people that this is advice, not an emergency service. */
+export const SENSITIVE_SERVICES: readonly ServiceKind[] = ["health", "mind", "legal"];
+
+/** The icon of each service, for the forms and the admin page. */
+export const SERVICE_ICON = Object.fromEntries(SERVICES.map((s) => [s.key, s.Icon])) as Record<ServiceKind, LucideIcon>;

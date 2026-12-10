@@ -1,24 +1,28 @@
+import { ShieldCheck, Sprout, Users } from "lucide-react";
 import Link from "next/link";
 import { useId } from "react";
 import { useTranslations } from "next-intl";
-import { Sprout } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { buttonVariants } from "@/components/ui/button";
+import type { CityOption } from "@/features/cities/city-option";
 import { cn } from "@/lib/utils";
 import { SERVICES, STEPS } from "../data";
 import { SeedPlanter } from "./seed-planter";
+import { ServiceActions } from "./service-actions";
 
-/** The Free services page while it is not ready: a "coming soon" page worth looking at. */
-export function ServicesComingSoon() {
+/**
+ * The Free services page: volunteers offer help, people ask for it, and we connect them.
+ * The hero keeps the turning planter. The two forms open in sheets (ServiceActions).
+ */
+export function ServicesPage({ cities, volunteers }: { cities: CityOption[]; volunteers: number }) {
   const t = useTranslations("Services");
-  const tc = useTranslations("Common");
   const titleId = useId();
   const listId = useId();
   const stepsId = useId();
 
   return (
     <Container className="pt-6 pb-16 lg:pt-10">
-      {/* ---- Hero: the words and the turning planter ---- */}
+      {/* ---- Hero: the words, the two ways in, and the turning planter ---- */}
       <section aria-labelledby={titleId} className="grid items-center gap-6 lg:grid-cols-[1fr_auto] lg:gap-16">
         <figure className="order-first flex overflow-x-clip flex-col items-center lg:order-none lg:col-start-2 lg:row-start-1">
           <SeedPlanter className="animate-in duration-700 fade-in zoom-in-95" />
@@ -28,16 +32,22 @@ export function ServicesComingSoon() {
         </figure>
 
         <div className="flex flex-col items-start gap-4 text-start lg:col-start-1 lg:row-start-1">
-          <SoonBadge label={tc("soon")} />
+          {volunteers > 0 && (
+            <span className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-card px-3 py-1 text-sm font-medium">
+              <Users className="size-4 text-better" aria-hidden />
+              {t("volunteersJoined", { count: volunteers })}
+            </span>
+          )}
           <p className="text-sm font-medium text-better">{t("eyebrow")}</p>
           <h1 id={titleId} className="font-heading text-4xl leading-snug font-medium md:text-5xl">
             {t("title")}
           </h1>
           <p className="max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{t("lead")}</p>
+          <ServiceActions cities={cities} className="mt-2 max-w-[40rem]" />
         </div>
       </section>
 
-      {/* ---- What it will offer ---- */}
+      {/* ---- The services ---- */}
       <section aria-labelledby={listId} className="mt-14 lg:mt-20">
         <h2 id={listId} className="font-heading text-2xl font-medium md:text-3xl">
           {t("comingTitle")}
@@ -46,7 +56,7 @@ export function ServicesComingSoon() {
           {SERVICES.map(({ key, Icon }, i) => (
             <li
               key={key}
-              className="flex animate-in gap-3 rounded-2xl border border-dashed border-foreground/20 bg-card/60 p-4 fill-mode-both duration-500 fade-in slide-in-from-bottom-2"
+              className="flex animate-in gap-3 rounded-2xl border bg-card p-4 fill-mode-both duration-500 fade-in slide-in-from-bottom-2"
               style={{ animationDelay: `${300 + i * 70}ms` }}
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary">
@@ -61,7 +71,7 @@ export function ServicesComingSoon() {
         </ul>
       </section>
 
-      {/* ---- How it will work ---- */}
+      {/* ---- How it works ---- */}
       <section aria-labelledby={stepsId} className="mt-14 lg:mt-20">
         <h2 id={stepsId} className="font-heading text-2xl font-medium md:text-3xl">
           {t("stepsTitle")}
@@ -81,8 +91,18 @@ export function ServicesComingSoon() {
         </ol>
       </section>
 
-      {/* ---- Meanwhile ---- */}
-      <div className="mt-14 flex flex-col items-start gap-4 rounded-3xl bg-secondary p-6 sm:flex-row sm:items-center sm:justify-between lg:mt-20 lg:p-8">
+      {/* ---- Safety and privacy ---- */}
+      <section className="mt-14 flex gap-4 rounded-3xl border bg-card p-6 lg:mt-20 lg:p-8">
+        <ShieldCheck className="mt-1 size-7 shrink-0 text-better" aria-hidden />
+        <div className="space-y-2">
+          <h2 className="font-heading text-xl font-medium md:text-2xl">{t("safetyTitle")}</h2>
+          <p className="leading-relaxed text-muted-foreground">{t("safetyBody")}</p>
+          <p className="leading-relaxed text-muted-foreground">{t("privacyBody")}</p>
+        </div>
+      </section>
+
+      {/* ---- Meanwhile: the tree ---- */}
+      <div className="mt-6 flex flex-col items-start gap-4 rounded-3xl bg-secondary p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8">
         <div>
           <p className="font-heading text-xl font-medium md:text-2xl">{t("meanwhileTitle")}</p>
           <p className="mt-1 text-muted-foreground">{t("meanwhileBody")}</p>
@@ -93,18 +113,5 @@ export function ServicesComingSoon() {
         </Link>
       </div>
     </Container>
-  );
-}
-
-/** «قريباً» with a soft pulsing dot. */
-function SoonBadge({ label }: { label: string }) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-card px-3 py-1 text-sm font-medium">
-      <span className="relative flex size-2.5" aria-hidden>
-        <span className="absolute inset-0 animate-ping rounded-full bg-leaf motion-reduce:hidden" />
-        <span className="relative size-2.5 rounded-full bg-better" />
-      </span>
-      {label}
-    </span>
   );
 }
