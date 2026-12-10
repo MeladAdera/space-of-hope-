@@ -6,6 +6,11 @@ Before that, every new leaf waited here until someone reviewed it. The page is b
 
 Built: [desktop](design/admin-built-desktop.png), [mobile](design/admin-built-mobile.png), [login](design/admin-login-built-mobile.png), [delete](design/admin-delete-desktop.png). Old reference: [admin-login-mobile.png](design/admin-login-mobile.png).
 
+**Since 2026-12-11 the page has three sections**, switched at the top: **«الأوراق»** (everything below),
+**«المتطوعين»** and **«الطلبات»** (free services: check volunteers and connect help requests to them). Each section
+shows its waiting count and has its own status tabs (`components/status-tabs.tsx`). The two new sections are
+described in [volunteers.md](volunteers.md#the-workflow).
+
 ---
 
 ## The parts

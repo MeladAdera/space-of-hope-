@@ -1,8 +1,10 @@
 # Free services page (`/services`): «خدمات مجانية»
 
-The page is **not open yet**. Until it is, `/services` is a "coming soon" page that is worth looking at, not just the word «قريباً».
+**Open since 11 Dec 2026.** Volunteers offer help, people ask for it, and the admin connects them.
+The workflow, rules, API, admin screens and checks are in **[volunteers.md](volunteers.md)**. This page covers the
+page's layout and the 3D planter.
 
-Built: [desktop](design/services-built-desktop.png), [mobile](design/services-built-mobile.png).
+Old "coming soon" screenshots: [desktop](design/services-built-desktop.png), [mobile](design/services-built-mobile.png).
 
 ---
 
@@ -11,10 +13,12 @@ Built: [desktop](design/services-built-desktop.png), [mobile](design/services-bu
 | Part | What it is |
 |---|---|
 | The 3D object | A paper planter that turns slowly. A sprout grows out of its soil. Four services are written on its sides, and four more circle around it on a ring. Under it: «البذرة انزرعت… وعم تكبر.» |
-| Words | A «قريباً» badge with a soft pulsing dot, the eyebrow, the title «خدمات مجانية», and one paragraph about the idea |
-| «شو رح تلاقي فيها» | The 8 planned services as cards (icon, name, one line). Dashed borders say "not ready yet" |
-| «كيف رح تشتغل» | 3 steps: someone offers a service → we check it → it reaches who needs it |
-| Meanwhile | A green card: «لهلّق، الشجرة ناطرتك.» and a «ازرع ورقتك» button to the plant chapter on the home page (`/#plant`) |
+| Words | «انضمّ N متطوّع» (only when N > 0), the eyebrow, the title, and one paragraph about the idea |
+| Two big buttons | **«أريد أن أساعد»** (green) and **«أحتاج مساعدة»**. Each opens its form in a sheet (see [volunteers.md](volunteers.md)) |
+| «الخدمات» | The 8 services as cards (icon, name, one line) |
+| «كيف تعمل» | 3 steps: someone offers a service → we check it → it reaches who needs it |
+| «بأمان، وبخصوصية» | We check every volunteer; it is not an emergency service; contacts are never shown on the site |
+| Meanwhile | A green card: «والشجرة بانتظارك أيضاً.» and a «ازرع ورقتك» button to the plant chapter on the home page (`/#plant`) |
 
 **Layout:**
 
@@ -24,7 +28,7 @@ Built: [desktop](design/services-built-desktop.png), [mobile](design/services-bu
 | Tablet | The same order, with 2 columns of cards |
 | Desktop | Words on the start side (right) and the object on the end side (left), then 4 columns of cards and 3 steps in a row |
 
-**Header and footer:** both have a «خدمات مجانية» link. In the header the link has a small green dot, and screen readers hear «(قريباً)».
+**Header and footer:** both link to the page. The "soon" dot and label were removed when the page opened.
 
 ---
 
@@ -62,25 +66,25 @@ It is **CSS 3D only**. There is no library and no JavaScript (it is a server com
 
 ```
 frontend/src/
-├─ app/services/page.tsx                      the route + page title «خدمات مجانية · مساحة أمل»
+├─ app/services/page.tsx                      the route: loads the cities and the volunteer count, then ServicesPage
 └─ features/services/
-   ├─ data.ts                                 the 8 services (key + icon), which 4 go on the planter, which 4 on the ring, the 3 steps
+   ├─ data.ts                                 the 8 services (key + icon), the planter and ring sets, the 3 steps,
+   │                                          SERVICE_ICON, SENSITIVE_SERVICES (health, mind, legal)
    ├─ services.css                            the 3D object (see above)
+   ├─ api.ts, stats.ts, contact.ts            the form calls, the cached count, the contact check
    └─ components/
       ├─ seed-planter.tsx                     the 3D object + the sprout drawing
-      └─ services-coming-soon.tsx             the whole page
+      ├─ services-page.tsx                    the whole page
+      ├─ service-actions.tsx                  the two big buttons and their sheet
+      ├─ volunteer-form.tsx, help-request-form.tsx, form-parts.tsx   the forms
 ```
 
-**Texts:** `Services.*` in `frontend/messages/ar/services.json`, plus `Common.services`, `Common.soon` and `Common.mainNav` in `shared.json`.
+**Texts:** `Services.*` in `frontend/messages/ar/services.json`, the forms in `service-forms.json`, plus `Common.services` and `Common.mainNav` in `shared.json`.
 
 **To add or change a service:**
-1. Add the key and icon in `data.ts`.
+1. Add the key and icon in `data.ts`, and the key in `SERVICE_KINDS` (`lib/api/types.ts`).
 2. Add `Services.items.<key>.name` and `.body` in `messages/ar/services.json`.
+3. Add the key to the API (`free-services.types.ts`) and to the database enum with a new migration
+   (`ALTER TYPE service_kind ADD VALUE '<key>'`).
 
 The planter has exactly 4 sides, so `CUBE_SERVICES` must stay at 4. The ring can take any number: the chips spread out evenly.
-
----
-
-## When the real page is ready
-
-Replace `ServicesComingSoon` in `app/services/page.tsx` with the real page. In the header, remove the green dot and the «(قريباً)» text (`components/layout/site-header.tsx`). `SeedPlanter` can stay as the hero of the real page.

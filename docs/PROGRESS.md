@@ -2,7 +2,7 @@
 
 Where the project is, what we did, and what is left.
 
-Last update: 10 Dec 2026
+Last update: 11 Dec 2026
 
 ---
 
@@ -137,6 +137,16 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 - Last check: API tests (11), types, lint and production build pass. Browser (phone size): the link opens the leaf,
   the Story image downloads and reads correctly, closing drops `?leaf=`, the copied link is right, no console errors.
 
+### Free services: volunteers and help requests: done ✅ (11 Dec 2026, full details for review: [volunteers.md](volunteers.md))
+- `/services` is open. «أريد أن أساعد»: a volunteer offers services. «أحتاج مساعدة»: someone asks for one service in their city.
+- The admin page has 3 sections now: «الأوراق | المتطوعين | الطلبات». The admin checks each volunteer, then connects
+  each request to an approved volunteer who offers that service («وصّل بمتطوّع», best fit first), and sends each side
+  a ready WhatsApp message with the other's contact.
+- Contacts are never shown on the site; only the admin sees them. Spam limits like leaves (3 a day per device for each form).
+- New: migration `003_services.sql` (run it on Neon before deploying), API module `free-services`, admin routes.
+- Not built yet (phase 3): volunteer accounts, automatic matching, feedback, clearing old contacts.
+- Last check: 40 API tests; types, lint, build; browser checks for both forms and the whole admin flow, on phone and desktop.
+
 ---
 
 ## ⏳ Left to do
@@ -146,7 +156,7 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 3. ~~Check every interaction again (production build)~~ ✅ 69 / 69, see [CHECKS.md](CHECKS.md). The project now sits directly in `A Space of Hope/` (no `masahat-amal/` folder).
 4. ~~Real photos~~ ✅ (the Latakia arch). Identity: ~~logo, favicon, phone icon, share image~~ ✅, see [identity.md](identity.md). Every page has its own title, description and share card (`lib/page-metadata.ts`).
 5. Deploy: frontend + backend on Vercel, the database on Neon. Code is ready; follow `docs/DEPLOY.md` step by step.
-6. Later: open the real Free services page; version 2: English, real admin accounts.
+6. ~~Open the real Free services page~~ ✅ (phases 1 + 2, see [volunteers.md](volunteers.md)). Later: phase 3 of services; version 2: English, real admin accounts.
 
 ---
 
