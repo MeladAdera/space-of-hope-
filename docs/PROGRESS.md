@@ -133,7 +133,7 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 1. ~~Apply the design to every page~~ ✅
 2. ~~Remove the old version~~ ✅, then ~~rename the folders to `frontend/` and `backend/`~~ ✅ (run with `npm run dev:backend` and `npm run dev:frontend`).
 3. ~~Check every interaction again (production build)~~ ✅ 69 / 69, see [CHECKS.md](CHECKS.md). The project now sits directly in `A Space of Hope/` (no `masahat-amal/` folder).
-4. Real photos, then the last design and identity touches (logo, favicon, share image).
+4. ~~Real photos~~ ✅ (the Latakia arch, credited on About). Identity: ~~logo, favicon, phone icon, share image~~ ✅, see [identity.md](identity.md). Still to do: a title and description per page, and a share card per city.
 5. Deploy: frontend + backend on Vercel, the database on Neon (a step-by-step `docs/DEPLOY.md` comes before this step).
 6. Later: open the real Free services page; version 2: English, real admin accounts.
 

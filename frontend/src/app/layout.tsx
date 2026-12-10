@@ -23,9 +23,22 @@ const naskh = Noto_Naskh_Arabic({
   display: "swap",
 });
 
+/** The public address, for full links in share cards. On Vercel, Next falls back to the production address. */
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
+
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Metadata");
-  return { title: t("title"), description: t("description") };
+  const [t, common] = await Promise.all([getTranslations("Metadata"), getTranslations("Common")]);
+  const title = t("title");
+  const description = t("description");
+  return {
+    metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
+    title,
+    description,
+    applicationName: common("appName"),
+    // The share image comes from app/opengraph-image.png.
+    openGraph: { type: "website", siteName: common("appName"), locale: "ar_SY", title, description },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 export const viewport: Viewport = { themeColor: "#fbf5eb" };
