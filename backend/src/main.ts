@@ -2,12 +2,18 @@ import 'reflect-metadata';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import helmet from 'helmet';
 import { AppModule } from './app.module.js';
 import { VOTER_ID_HEADER } from './common/voter/voter-id.decorator.js';
 import type { Env } from './config/env.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  // On Vercel every request comes through one proxy: trust it, so req.ip (used by the rate limit) is the visitor.
+  app.set('trust proxy', 1);
+  // Security headers. The API only returns JSON, so the defaults fit.
+  app.use(helmet());
   const config = app.get<ConfigService<Env, true>>(ConfigService);
 
   app.setGlobalPrefix('api');

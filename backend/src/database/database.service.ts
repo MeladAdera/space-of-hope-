@@ -14,7 +14,10 @@ export class DatabaseService implements OnApplicationShutdown {
   constructor(config: ConfigService<Env, true>) {
     this.pool = new pg.Pool({
       connectionString: config.get('DATABASE_URL', { infer: true }),
-      max: 10,
+      // On Vercel each function copy opens its own pool, and Neon limits connections: keep it small there.
+      max: process.env.VERCEL ? 3 : 10,
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 5_000,
     });
   }
 

@@ -12,7 +12,8 @@ import { pageMetadata } from "@/lib/page-metadata";
 export async function generateMetadata({ params }: PageProps<"/[city]">): Promise<Metadata> {
   const { city: slug } = await params;
   const [city, locale, t] = await Promise.all([getCity(slug), getLocale(), getTranslations("Metadata")]);
-  if (!city) return {};
+  // A missing city shows the not-found page (Next marks it noindex, see docs/DEPLOY.md).
+  if (!city) notFound();
   const name = localized(city.name, locale);
   return pageMetadata({ title: t("cityTitle", { city: name }), description: t("cityDescription", { city: name }) });
 }

@@ -10,7 +10,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import pg from 'pg';
 
-const DB_DIR = path.resolve(import.meta.dirname, '../../../db');
+const DB_DIR = path.resolve(import.meta.dirname, '../../db');
 const LOCK_ID = 727_001;
 
 type Command = 'migrate' | 'seed';
