@@ -38,7 +38,7 @@ Both Vercel projects come from the same GitHub repo. The region is set in `backe
    DATABASE_URL='<direct string>' node scripts/db.ts migrate
    DATABASE_URL='<direct string>' node scripts/db.ts seed
    ```
-   `migrate` prints `applied 001_init.sql` and `002_city_position.sql`. `seed` adds the cities and the example leaves.
+   `migrate` prints `applied 001_init.sql`, `002_city_position.sql` and `003_services.sql`. `seed` adds the cities and the example leaves.
    Running them again is safe: migrate skips what is applied, and the seeds are idempotent.
 4. **Backups:** in Settings → Storage / Restore, check the restore window of your plan (the free plan's is short). Before risky changes, make a branch in Neon: it is an instant copy.
 
@@ -99,6 +99,17 @@ Preview deployments get other addresses, so their browser calls are blocked too.
 - [ ] Plant a test leaf → it waits in `/admin` → approve it → it shows on the tree → «أنا كمان» on and off → delete it from admin.
 - [ ] Share a link on WhatsApp: the card shows the picture and the page's own title.
 - [ ] The tab shows the favicon.
+
+## 7. Updating the live site
+
+When a change adds a file in `db/migrations/`, run migrate on Neon **before** the new API goes live
+(the new code needs the new tables). With the **direct** string, from `backend/`:
+
+```bash
+DATABASE_URL='<direct string>' node scripts/db.ts migrate
+```
+
+It applies only the new files. Example: the free services feature (11 Dec 2026) needs `003_services.sql`.
 
 ## What the code does for Vercel
 
