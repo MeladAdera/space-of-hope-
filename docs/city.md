@@ -72,6 +72,30 @@ leaf's size on the tree, at once. If the server says no, the old value comes bac
 - **City menu:** the city name with a pin and a chevron (read aloud «غيّر المدينة، هلّق <city>»). Opens a list of all cities; the current one is bold with a check. Each item is a real link (`Menu.LinkItem`).
 - **Share:** uses the phone's share window when there is one. Otherwise it copies the link and says «نسخنا الرابط».
 
+## Sharing one leaf
+
+Full details, decisions and checks: [share-leaf.md](share-leaf.md).
+
+Every leaf has its own link: `/<city>?leaf=<id>` (`features/leaves/leaf-link.ts`). Opening it opens that leaf's sheet
+once the leaves load. Closing the sheet removes `?leaf=` from the address, so it does not open again.
+
+`ShareLeaf` (`features/leaves/components/share-leaf.tsx`) shows two buttons: in the leaf sheet, and on the
+"planted" card right after planting:
+
+- **«صورة للستوري»**: a 1080 × 1920 image of the leaf (`features/leaves/story-image.ts`). On phones it opens the share
+  window with the image, so it can go straight to Instagram Stories. Where files can't be shared, it downloads.
+- **«شارك الرابط»**: the share window with the leaf's link. Where there is none (most desktops), it copies the link.
+
+**Why the Story image is drawn in the browser (canvas) and not on the server (`next/og`):** we tested `next/og`
+with Arabic. It joins the letters, but it puts the words in left-to-right order, measures each word too wide
+(big gaps), and reverses a word that starts with «(». The browser gets all of this right. The colours in
+`story-image.ts` copy the tokens in `globals.css`, and the fonts are the site's own (read from `--font-naskh` and `--font-sans`).
+
+**The link preview** (WhatsApp, Telegram): `generateMetadata` in `app/[city]/page.tsx` reads `?leaf=`, asks the API
+for the leaf (`GET /leaves/:id`, published leaves only), and uses the leaf's words as the description, with
+one fixed image per kind (`public/og-leaf-{wish,need,better}.png`, see [identity.md](identity.md)). A wrong or
+hidden leaf id falls back to the city's own preview.
+
 ## Motion
 
 | What | Where | Duration | Delay |
@@ -87,6 +111,7 @@ With **reduced motion**: no pop-in, no sway, sheets appear without sliding.
 
 All in `messages/ar/city.json` under `City` (new: `barLabel`, `changeCityOf`, `share*`, `tapHint`, `emptyTree`,
 `treeLabel`, `leafButton`, `leafSheetTitle`, `meTooHint`, `allLeaves`, `treeCap`).
+Sharing a leaf: `ShareLeaf` in `messages/ar/share-leaf.json`, and `Metadata.leafTitle` / `leafImageAlt` in `shared.json`.
 
 ## Unique ids
 

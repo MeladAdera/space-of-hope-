@@ -1,5 +1,3 @@
-import type { Leaf, LeafKind } from "@/lib/api/types";
-
 /** The tree is drawn on a 600 × 520 grid. The trunk stands at x = 300 and the crown is an oval above it. */
 export const TREE = { width: 600, height: 520 } as const;
 const CROWN = { cx: 300, cy: 205, rx: 250, ry: 170 };
@@ -33,11 +31,6 @@ export function treeSpot(i: number, n: number): TreeSpot {
     top: (y / TREE.height) * 100,
     tilt: Math.round(((x - CROWN.cx) / CROWN.rx) * 35),
   };
-}
-
-/** How a leaf is drawn: a need that got solved opens into a flower. */
-export function drawnKind(leaf: Pick<Leaf, "kind" | "resolved">): LeafKind {
-  return leaf.resolved ? "better" : leaf.kind;
 }
 
 /** Leaves with more "me too" grow a little (up to +30%). */

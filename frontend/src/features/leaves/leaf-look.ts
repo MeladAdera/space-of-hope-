@@ -1,4 +1,4 @@
-import type { LeafKind } from "@/lib/api/types";
+import type { Leaf, LeafKind } from "@/lib/api/types";
 
 /**
  * The paper-leaf look, shared by the plant form and the home page's leaf cards.
@@ -15,3 +15,7 @@ export const LEAF_SURFACE: Record<LeafKind, string> = {
 /** Leaf shape: two round corners and two tight ones, on a diagonal. */
 export const LEAF_SHAPE = "rounded-[3.5rem_1rem] border shadow-sm";
 
+/** How a leaf is drawn: a need that got solved opens into a flower. */
+export function drawnKind(leaf: Pick<Leaf, "kind" | "resolved">): LeafKind {
+  return leaf.resolved ? "better" : leaf.kind;
+}

@@ -22,6 +22,7 @@ function setup(recentCount = 0) {
   const repo = {
     countByAuthorSince: vi.fn().mockResolvedValue(recentCount),
     create: vi.fn().mockResolvedValue({ id: 'new-id', status: 'published' }),
+    findPublished: vi.fn().mockResolvedValue(undefined),
   };
   const voters = { hash: vi.fn((id: string) => `hash:${id}`) };
   const service = new LeavesService(
@@ -70,6 +71,20 @@ describe('LeavesService.create', () => {
     await expect(service.create(dto, VOTER)).rejects.toBeInstanceOf(
       NotFoundException,
     );
+  });
+});
+
+describe('LeavesService.getOne', () => {
+  it('returns a published leaf', async () => {
+    const { service, repo } = setup();
+    const leaf = { id: 'a', kind: 'wish' } as FeaturedLeafDto;
+    repo.findPublished.mockResolvedValue(leaf);
+    await expect(service.getOne('a')).resolves.toBe(leaf);
+  });
+
+  it('answers 404 for a missing, pending or rejected leaf', async () => {
+    const { service } = setup();
+    await expect(service.getOne('a')).rejects.toBeInstanceOf(NotFoundException);
   });
 });
 

@@ -2,7 +2,7 @@
 
 Where the project is, what we did, and what is left.
 
-Last update: 9 Dec 2026
+Last update: 10 Dec 2026
 
 ---
 
@@ -125,6 +125,17 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 - Footer: kept simple (name, 3 links, «منصّة سورية مستقلة») plus «© 2026 melad.dev», which links to the Instagram.
 - Not found: a drawing of a seed that isn't planted yet, «هالصفحة لسّا ما زرعناها.», «رجوع للرئيسية», and a pill for every city.
 - Last check (2026-12-09): build, types and lint pass. The menu, the phone sheet, the current link, the frosted look, the home exception, and no sideways scroll at 360/375/768/1440px. No console errors.
+
+### Sharing one leaf: done ✅ (10 Dec 2026, full details for review: [share-leaf.md](share-leaf.md))
+- For the first Instagram reel: people who plant a leaf can share it, so each visitor can bring others.
+- Every leaf has a link (`/<city>?leaf=<id>`) that opens it. New API route: `GET /api/leaves/:id` (published only).
+- «صورة للستوري»: a 1080 × 1920 Story image of the leaf, drawn in the browser (Arabic is right there; `next/og` is not).
+- «شارك الرابط»: the share window, or the link is copied.
+- Both buttons are on the "planted" card and in every leaf's sheet.
+- A shared link shows the leaf's words and a picture of its kind in WhatsApp and Telegram.
+- We chose this over the real Free services page for now: that page needs volunteers first, and on reel day it would be empty.
+- Last check: API tests (11), types, lint and production build pass. Browser (phone size): the link opens the leaf,
+  the Story image downloads and reads correctly, closing drops `?leaf=`, the copied link is right, no console errors.
 
 ---
 

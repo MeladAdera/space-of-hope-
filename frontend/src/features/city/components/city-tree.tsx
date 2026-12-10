@@ -4,7 +4,8 @@ import { useTranslations } from "next-intl";
 import { KindIcon } from "@/features/leaves/components/kind-icon";
 import type { Leaf, LeafKind } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
-import { drawnKind, leafScale, MAX_TREE_LEAVES, TREE, treeSpot } from "../tree-layout";
+import { drawnKind } from "@/features/leaves/leaf-look";
+import { leafScale, MAX_TREE_LEAVES, TREE, treeSpot } from "../tree-layout";
 import "../city.css";
 
 export type Filter = LeafKind | "all";

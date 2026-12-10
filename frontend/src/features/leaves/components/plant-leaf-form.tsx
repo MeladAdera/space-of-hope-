@@ -22,6 +22,7 @@ import { plantLeaf } from "../api";
 import { LEAF_SHAPE, LEAF_SURFACE } from "../leaf-look";
 import { KindIcon } from "./kind-icon";
 import { LeafVeins } from "./leaf-veins";
+import { ShareLeaf, type SharedLeaf } from "./share-leaf";
 import { KIND_TEXT_COLOR } from "./leaf-kind-label";
 
 type ServerError = "dailyLimit" | "tooFast" | "generic";
@@ -67,6 +68,7 @@ export function PlantLeafForm({
   const desk = (classes: string) => (leaf ? classes : "");
   const t = useTranslations("PlantForm");
   const tKind = useTranslations("LeafKind");
+  const tShare = useTranslations("ShareLeaf");
   const ids = {
     city: useId(),
     cityError: useId(),
@@ -85,7 +87,8 @@ export function PlantLeafForm({
   const [submitting, setSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({ city: false, body: false });
   const [serverError, setServerError] = useState<ServerError | null>(null);
-  const [planted, setPlanted] = useState<CityOption | null>(null);
+  // The new leaf and its city, for the "planted" card and its share buttons.
+  const [planted, setPlanted] = useState<{ city: CityOption; leaf: SharedLeaf } | null>(null);
 
   const city = cities.find((c) => c.slug === citySlug) ?? null;
 
@@ -99,14 +102,16 @@ export function PlantLeafForm({
 
     setSubmitting(true);
     try {
-      await plantLeaf({
+      const leafBody = body.trim();
+      const name = displayName.trim() || undefined;
+      const { id } = await plantLeaf({
         citySlug: city.slug,
         kind,
-        body: body.trim(),
-        displayName: displayName.trim() || undefined,
+        body: leafBody,
+        displayName: name,
         website: honeypot || undefined,
       });
-      setPlanted(city);
+      setPlanted({ city, leaf: { id, kind, body: leafBody, displayName: name ?? null, resolved: false } });
       setBody("");
       onPlanted?.(city);
     } catch (e) {
@@ -135,9 +140,14 @@ export function PlantLeafForm({
         <p className="relative max-w-xs text-[15px] text-muted-foreground">
           {t("successBody")}
         </p>
-        <div className="relative mt-2 flex flex-wrap justify-center gap-2">
+        <div className="relative mt-3 w-full border-t pt-4">
+          <p className="font-medium text-foreground">{tShare("title")}</p>
+          <p className="mx-auto mt-1 max-w-xs text-sm text-muted-foreground">{tShare("hint")}</p>
+          <ShareLeaf leaf={planted.leaf} city={planted.city} className="mt-3" />
+        </div>
+        <div className="relative mt-1 flex flex-wrap justify-center gap-2">
           <Button
-            variant="outline"
+            variant="ghost"
             className="h-11 rounded-full px-5"
             onClick={() => setPlanted(null)}
           >
@@ -145,13 +155,13 @@ export function PlantLeafForm({
           </Button>
           {linkToCity && (
             <Link
-              href={`/${planted.slug}`}
+              href={`/${planted.city.slug}`}
               className={cn(
                 buttonVariants({ variant: "ghost" }),
                 "h-11 rounded-full px-5",
               )}
             >
-              {t("seeTree", { city: planted.name })}
+              {t("seeTree", { city: planted.city.name })}
             </Link>
           )}
         </div>

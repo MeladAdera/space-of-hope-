@@ -4,6 +4,7 @@
  *
  * shared.json      page titles (Metadata), header and footer (Common), leaf kinds, «أنا كمان»
  * plant-form.json  the plant-a-leaf form (Home and City pages)
+ * share-leaf.json  sharing one leaf: its link and its Story image
  * home.json        Home page
  * city.json        a city tree page
  * about.json       About
@@ -18,8 +19,9 @@ import home from "./home.json";
 import notFound from "./not-found.json";
 import plantForm from "./plant-form.json";
 import services from "./services.json";
+import shareLeaf from "./share-leaf.json";
 import shared from "./shared.json";
 
-const messages = { ...shared, ...plantForm, ...home, ...city, ...about, ...services, ...admin, ...notFound };
+const messages = { ...shared, ...plantForm, ...shareLeaf, ...home, ...city, ...about, ...services, ...admin, ...notFound };
 
 export default messages;

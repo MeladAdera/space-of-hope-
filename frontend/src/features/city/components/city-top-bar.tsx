@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import type { CityOption } from "@/features/cities/city-option";
+import { shareLink } from "@/lib/share";
 import { cn } from "@/lib/utils";
 
 const PILL =
@@ -16,18 +17,11 @@ export function CityTopBar({ city, cities }: { city: CityOption; cities: CityOpt
   const t = useTranslations();
 
   async function share() {
-    const url = window.location.href;
-    if (navigator.share) {
-      // Closing the share window throws: that is fine, nothing to do.
-      await navigator.share({ title: document.title, text: t("City.shareText", { city: city.name }), url }).catch(() => {});
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      toast.success(t("City.shareCopied"));
-    } catch {
-      toast.error(t("City.shareError"));
-    }
+    // The city's own link, even when a leaf is open (each leaf has its own share button).
+    const url = new URL(`/${city.slug}`, window.location.origin).href;
+    const outcome = await shareLink({ title: t("Metadata.cityTitle", { city: city.name }), text: t("City.shareText", { city: city.name }), url });
+    if (outcome === "copied") toast.success(t("City.shareCopied"));
+    if (outcome === "failed") toast.error(t("City.shareError"));
   }
 
   return (

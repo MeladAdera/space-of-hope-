@@ -28,6 +28,12 @@ export class LeavesController {
     return this.leaves.listFeatured();
   }
 
+  // After 'featured', so that word is not read as an id.
+  @Get(':id')
+  getOne(@Param('id', ParseUUIDPipe) id: string): Promise<FeaturedLeafDto> {
+    return this.leaves.getOne(id);
+  }
+
   @Post()
   @Throttle(5, MINUTE)
   create(

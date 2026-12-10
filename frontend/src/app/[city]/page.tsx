@@ -6,15 +6,33 @@ import { Container } from "@/components/layout/container";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCities, getCity } from "@/features/cities/data";
 import { CityView } from "@/features/city/components/city-view";
+import { getLeaf } from "@/features/leaves/data";
+import { drawnKind } from "@/features/leaves/leaf-look";
+import { LEAF_PARAM, leafPreviewImage } from "@/features/leaves/leaf-link";
 import { localized } from "@/lib/localized";
 import { pageMetadata } from "@/lib/page-metadata";
 
-export async function generateMetadata({ params }: PageProps<"/[city]">): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<"/[city]">): Promise<Metadata> {
   const { city: slug } = await params;
-  const [city, locale, t] = await Promise.all([getCity(slug), getLocale(), getTranslations("Metadata")]);
+  const leafId = (await searchParams)[LEAF_PARAM];
+  const [city, leaf, locale, t] = await Promise.all([
+    getCity(slug),
+    typeof leafId === "string" ? getLeaf(leafId) : null,
+    getLocale(),
+    getTranslations("Metadata"),
+  ]);
   // A missing city shows the not-found page (Next marks it noindex, see docs/DEPLOY.md).
   if (!city) notFound();
   const name = localized(city.name, locale);
+
+  // A shared leaf link: its own preview, with the leaf's words as the description.
+  if (leaf && leaf.city.slug === slug) {
+    return pageMetadata({
+      title: t("leafTitle", { city: name }),
+      description: leaf.body,
+      image: { url: leafPreviewImage(drawnKind(leaf)), alt: t("leafImageAlt") },
+    });
+  }
   return pageMetadata({ title: t("cityTitle", { city: name }), description: t("cityDescription", { city: name }) });
 }
 

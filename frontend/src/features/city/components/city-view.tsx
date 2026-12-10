@@ -2,6 +2,7 @@
 
 import { Sprout } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useId, useState } from "react";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { KindIcon } from "@/features/leaves/components/kind-icon";
 import { LeafCard } from "@/features/leaves/components/leaf-card";
 import { PlantLeafForm } from "@/features/leaves/components/plant-leaf-form";
+import { LEAF_PARAM } from "@/features/leaves/leaf-link";
 import { useCityLeaves } from "@/features/leaves/use-city-leaves";
 import { LEAF_KINDS, type Leaf } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
@@ -38,13 +40,26 @@ export function CityView({ city, cities }: { city: CityOption; cities: CityOptio
   const headingId = useId();
   const leavesHeadingId = useId();
 
+  // A shared leaf link (/aleppo?leaf=<id>) opens that leaf once the leaves are here.
+  const pathname = usePathname();
+  const linkedId = useSearchParams().get(LEAF_PARAM);
+
   const leaves = state.status === "ready" ? state.leaves : null;
   const shownLeaves = leaves && filter !== "all" ? leaves.filter((leaf) => leaf.kind === filter) : leaves;
-  const sheetLeaf = leaves?.find((leaf) => leaf.id === lastLeafId) ?? null;
+  const linkedLeafId = linkedId && leaves?.some((leaf) => leaf.id === linkedId) ? linkedId : null;
+  const shownLeafId = openLeafId ?? linkedLeafId;
+  const sheetLeaf = leaves?.find((leaf) => leaf.id === (lastLeafId ?? linkedLeafId)) ?? null;
 
   function openLeaf(leaf: Leaf) {
     setLastLeafId(leaf.id);
     setOpenLeafId(leaf.id);
+  }
+
+  function closeLeaf() {
+    // Keep the leaf while the sheet slides away, and drop ?leaf= so it does not open again.
+    if (shownLeafId) setLastLeafId(shownLeafId);
+    setOpenLeafId(null);
+    if (linkedId) window.history.replaceState(null, "", pathname);
   }
 
   return (
@@ -62,7 +77,7 @@ export function CityView({ city, cities }: { city: CityOption; cities: CityOptio
         <CityTree
           leaves={leaves}
           filter={filter}
-          selectedId={openLeafId}
+          selectedId={shownLeafId}
           onSelect={openLeaf}
           className="mt-2 w-[min(100%,46rem,calc((100svh-23rem)*1.15))] min-w-[min(100%,20rem)]"
         />
@@ -151,10 +166,10 @@ export function CityView({ city, cities }: { city: CityOption; cities: CityOptio
       </section>
 
       <LeafSheet
-        open={openLeafId !== null}
+        open={shownLeafId !== null}
         leaf={sheetLeaf}
-        cityName={city.name}
-        onClose={() => setOpenLeafId(null)}
+        city={city}
+        onClose={closeLeaf}
         onMeToo={(result) => sheetLeaf && updateLeaf(sheetLeaf.id, result)}
       />
 

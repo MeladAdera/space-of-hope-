@@ -72,6 +72,13 @@ export class LeavesService {
     return pickFeatured(top);
   }
 
+  /** One published leaf with its city, for its own link and share image. */
+  async getOne(id: string): Promise<FeaturedLeafDto> {
+    const leaf = await this.leaves.findPublished(id);
+    if (!leaf) throw new NotFoundException('Leaf not found');
+    return leaf;
+  }
+
   /** New leaves go on the tree at once. The admin page can still reject or delete them afterwards. */
   async create(dto: CreateLeafDto, voterId: string): Promise<CreatedLeaf> {
     // A filled honeypot means a bot. Answer as if it worked, and save nothing.

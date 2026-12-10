@@ -60,6 +60,19 @@ export class LeavesRepository {
     );
   }
 
+  /** One published leaf with its city, or undefined. */
+  findPublished(id: string) {
+    return this.db.queryOne<FeaturedLeafDto>(
+      `SELECT ${LEAF_COLUMNS},
+              json_build_object('slug', c.slug, 'name', c.name) AS city
+         FROM leaves l
+         JOIN cities c ON c.id = l.city_id
+        WHERE l.id = $1
+          AND l.status = 'published'`,
+      [id],
+    );
+  }
+
   async countByAuthorSince(authorHash: string, hours: number): Promise<number> {
     const row = await this.db.queryOne<{ count: number }>(
       `SELECT count(*)::int AS count

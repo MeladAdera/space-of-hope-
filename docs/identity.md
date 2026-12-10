@@ -26,9 +26,16 @@ Every page uses the same image, but its own title and description, so a shared c
 
 Preview of the tab, the phone icon and a WhatsApp card: `docs/design/logo/preview.png`.
 
+## Leaf link previews
+
+A shared leaf link (`/<city>?leaf=<id>`) shows one of three images, one per kind: `frontend/public/og-leaf-wish.png`,
+`og-leaf-need.png`, `og-leaf-better.png` (1200 × 630). Each has the kind's drawing on a leaf card, a line for the kind
+(«أمنية لمدينة سورية»…), «ورقة على الشجرة» and the logo. The leaf's own words are in the link's description, which
+apps show as normal text. See [city.md](city.md#sharing-one-leaf). A solved need uses the flower image.
+
 ## Remake the images
 
-The PNG and ICO files are made from the SVGs. The share image needs the site fonts, so the dev server must be running:
+The PNG and ICO files, and the 3 leaf previews, are made by the same script. The share image needs the site fonts, so the dev server must be running:
 
 ```bash
 npm run dev:frontend   # in another terminal

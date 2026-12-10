@@ -9,9 +9,18 @@ import { getTranslations } from "next-intl/server";
  */
 const SHARE_IMAGE = { url: "/og-image.png", width: 1200, height: 630 } as const;
 
-export async function pageMetadata({ title, description }: { title: string; description: string }): Promise<Metadata> {
+export async function pageMetadata({
+  title,
+  description,
+  image,
+}: {
+  title: string;
+  description: string;
+  /** Another 1200 × 630 share image, such as a leaf's. */
+  image?: { url: string; alt: string };
+}): Promise<Metadata> {
   const [common, t] = await Promise.all([getTranslations("Common"), getTranslations("Metadata")]);
-  const images = [{ ...SHARE_IMAGE, alt: t("shareImageAlt") }];
+  const images = [image ? { ...SHARE_IMAGE, ...image } : { ...SHARE_IMAGE, alt: t("shareImageAlt") }];
   return {
     title,
     description,
