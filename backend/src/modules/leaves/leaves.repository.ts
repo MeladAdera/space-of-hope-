@@ -71,11 +71,11 @@ export class LeavesRepository {
     return row?.count ?? 0;
   }
 
-  /** Returns undefined when the city does not exist. */
+  /** Publishes at once (no review first). Returns undefined when the city does not exist. */
   create(leaf: NewLeaf) {
     return this.db.queryOne<{ id: string; status: LeafStatus }>(
-      `INSERT INTO leaves (city_id, kind, body, display_name, author_hash)
-       SELECT c.id, $2::leaf_kind, $3, $4, $5 FROM cities c WHERE c.slug = $1
+      `INSERT INTO leaves (city_id, kind, body, display_name, author_hash, status, reviewed_at)
+       SELECT c.id, $2::leaf_kind, $3, $4, $5, 'published', now() FROM cities c WHERE c.slug = $1
        RETURNING id, status`,
       [leaf.citySlug, leaf.kind, leaf.body, leaf.displayName, leaf.authorHash],
     );

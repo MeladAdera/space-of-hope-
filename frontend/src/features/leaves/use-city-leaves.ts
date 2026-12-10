@@ -29,6 +29,9 @@ export function useCityLeaves(citySlug: string) {
     setAttempt((n) => n + 1);
   }, []);
 
+  /** Load again without the loading state, so the tree stays on screen (for example after planting). */
+  const refresh = useCallback(() => setAttempt((n) => n + 1), []);
+
   /** Change one leaf in place (for example after "me too"). */
   const updateLeaf = useCallback((id: string, patch: Partial<Leaf>) => {
     setState((s) =>
@@ -38,5 +41,5 @@ export function useCityLeaves(citySlug: string) {
     );
   }, []);
 
-  return { state, retry, updateLeaf };
+  return { state, retry, refresh, updateLeaf };
 }

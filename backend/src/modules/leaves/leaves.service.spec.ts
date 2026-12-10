@@ -21,7 +21,7 @@ const dto = leafInput();
 function setup(recentCount = 0) {
   const repo = {
     countByAuthorSince: vi.fn().mockResolvedValue(recentCount),
-    create: vi.fn().mockResolvedValue({ id: 'new-id', status: 'pending' }),
+    create: vi.fn().mockResolvedValue({ id: 'new-id', status: 'published' }),
   };
   const voters = { hash: vi.fn((id: string) => `hash:${id}`) };
   const service = new LeavesService(
@@ -36,7 +36,7 @@ describe('LeavesService.create', () => {
     const { service, repo } = setup();
     await expect(service.create(dto, VOTER)).resolves.toEqual({
       id: 'new-id',
-      status: 'pending',
+      status: 'published',
     });
     expect(repo.create).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -52,7 +52,7 @@ describe('LeavesService.create', () => {
       leafInput({ website: 'spam.example' }),
       VOTER,
     );
-    expect(result.status).toBe('pending');
+    expect(result.status).toBe('published');
     expect(repo.create).not.toHaveBeenCalled();
   });
 

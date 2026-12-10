@@ -2,7 +2,7 @@
   "PlantForm": {
     "title": "ازرع ورقة بـ{city}",
     "titleNoCity": "ازرع ورقتك",
-    "description": "شو بتتمنّى لمدينتك؟ ورقتك بتنزرع على شجرتها بعد ما نراجعها.",
+    "description": "شو بتتمنّى لمدينتك؟ ورقتك بتنزرع على شجرتها فوراً.",
     "cityLabel": "مدينتك",
     "cityPlaceholder": "اختار مدينتك…",
     "kindLabel": "نوع الورقة",
@@ -28,7 +28,7 @@
     "submit": "ازرع ورقتك",
     "submitting": "عم نزرعها…",
     "successTitle": "انزرعت ورقتك 🌱",
-    "successBody": "منراجعها، وبتطلع على الشجرة قريباً.",
+    "successBody": "صارت على شجرة مدينتك.",
     "plantAnother": "ازرع ورقة تانية",
     "seeTree": "شوف شجرة {city}",
     "errors": {

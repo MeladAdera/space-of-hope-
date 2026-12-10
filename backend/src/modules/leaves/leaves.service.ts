@@ -72,10 +72,10 @@ export class LeavesService {
     return pickFeatured(top);
   }
 
-  /** New leaves wait for review; they are not public until an admin publishes them. */
+  /** New leaves go on the tree at once. The admin page can still reject or delete them afterwards. */
   async create(dto: CreateLeafDto, voterId: string): Promise<CreatedLeaf> {
     // A filled honeypot means a bot. Answer as if it worked, and save nothing.
-    if (dto.website) return { id: randomUUID(), status: 'pending' };
+    if (dto.website) return { id: randomUUID(), status: 'published' };
 
     const authorHash = this.voters.hash(voterId);
     if (

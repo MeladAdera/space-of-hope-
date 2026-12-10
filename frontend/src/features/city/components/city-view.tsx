@@ -27,7 +27,7 @@ const FILTERS: Filter[] = ["all", ...LEAF_KINDS];
  */
 export function CityView({ city, cities }: { city: CityOption; cities: CityOption[] }) {
   const t = useTranslations();
-  const { state, retry, updateLeaf } = useCityLeaves(city.slug);
+  const { state, retry, refresh, updateLeaf } = useCityLeaves(city.slug);
   const [filter, setFilter] = useState<Filter>("all");
   const [openLeafId, setOpenLeafId] = useState<string | null>(null);
   const [lastLeafId, setLastLeafId] = useState<string | null>(null);
@@ -163,6 +163,8 @@ export function CityView({ city, cities }: { city: CityOption; cities: CityOptio
           cities={cities}
           citySlug={plantCity}
           onCityChange={(c) => setPlantCity(c.slug)}
+          // Leaves are published at once: show the new one on this tree right away.
+          onPlanted={(c) => c.slug === city.slug && refresh()}
           variant="plain"
         />
       </Sheet>

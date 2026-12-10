@@ -1,6 +1,8 @@
 # Admin page (`/admin`): «لوحة المراجعة»
 
-Every new leaf waits here until someone reviews it. The page is built so reviewing is fast on a phone, and quick with the keyboard on a desktop.
+**Since 2026-12-10 new leaves are published at once** (the owner's decision for launch): they go straight to the «منشورة» tab and the tree, and this page is for removing what breaks the rules afterwards (reject or delete). The «بانتظار المراجعة» tab stays for leaves sent back with «تراجع». To go back to review-first, drop `status, reviewed_at` and `'published', now()` from `create()` in `backend/src/modules/leaves/leaves.repository.ts`.
+
+Before that, every new leaf waited here until someone reviewed it. The page is built so reviewing is fast on a phone, and quick with the keyboard on a desktop.
 
 Built: [desktop](design/admin-built-desktop.png), [mobile](design/admin-built-mobile.png), [login](design/admin-login-built-mobile.png), [delete](design/admin-delete-desktop.png). Old reference: [admin-login-mobile.png](design/admin-login-mobile.png).
 
