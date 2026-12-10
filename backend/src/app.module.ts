@@ -7,6 +7,7 @@ import { validateEnv } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
 import { AdminModule } from './modules/admin/admin.module.js';
 import { CitiesModule } from './modules/cities/cities.module.js';
+import { FreeServicesModule } from './modules/free-services/free-services.module.js';
 import { LeavesModule } from './modules/leaves/leaves.module.js';
 
 @Module({
@@ -20,6 +21,7 @@ import { LeavesModule } from './modules/leaves/leaves.module.js';
     VoterModule,
     CitiesModule,
     LeavesModule,
+    FreeServicesModule,
     AdminModule,
   ],
   // 120 requests a minute per IP on every route; some routes set a stricter one with @Throttle.
