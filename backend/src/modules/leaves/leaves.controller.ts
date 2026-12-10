@@ -7,7 +7,7 @@ import {
   ParseUUIDPipe,
   Post,
 } from '@nestjs/common';
-import { Throttle } from '@nestjs/throttler';
+import { Throttle } from '../../common/throttle/throttle.js';
 import { VoterId } from '../../common/voter/voter-id.decorator.js';
 import { CreateLeafDto } from './dto/create-leaf.dto.js';
 import type { FeaturedLeafDto } from './leaf.types.js';
@@ -29,7 +29,7 @@ export class LeavesController {
   }
 
   @Post()
-  @Throttle({ default: { limit: 5, ttl: MINUTE } })
+  @Throttle(5, MINUTE)
   create(
     @Body() dto: CreateLeafDto,
     @VoterId() voterId: string,
@@ -38,7 +38,7 @@ export class LeavesController {
   }
 
   @Post(':id/me-too')
-  @Throttle({ default: { limit: 30, ttl: MINUTE } })
+  @Throttle(30, MINUTE)
   addMeToo(
     @Param('id', ParseUUIDPipe) id: string,
     @VoterId() voterId: string,
@@ -47,7 +47,7 @@ export class LeavesController {
   }
 
   @Delete(':id/me-too')
-  @Throttle({ default: { limit: 30, ttl: MINUTE } })
+  @Throttle(30, MINUTE)
   removeMeToo(
     @Param('id', ParseUUIDPipe) id: string,
     @VoterId() voterId: string,

@@ -107,6 +107,7 @@ Preview deployments get other addresses, so their browser calls are blocked too.
 | `backend/src/main.ts` | `trust proxy` | Behind Vercel's proxy, without it the rate limit sees every visitor as one person. |
 | `backend/src/main.ts` | a few fixed security headers (`nosniff`, `DENY` framing, `no-referrer`), no `X-Powered-By` | `helmet` failed to type-check in Vercel's build, and a JSON API needs only these. |
 | `backend/src/database/database.service.ts` | pool `max: 3` on Vercel (10 locally), short idle and connect timeouts | Each function copy has its own pool; Neon limits connections. |
+| `backend/src/common/throttle/throttle.ts` | our own small per-IP rate limit in place of `@nestjs/throttler` | That package is CommonJS and loads the ESM-only Nest 12 with `require()`, which crashes on Vercel (`ERR_REQUIRE_ESM`). Locally Node allows it, so test with `node --no-experimental-require-module dist/main.js`. |
 | `*/vercel.json` | `regions: ["fra1"]` | Close to Neon Frankfurt. |
 | `frontend/src/app/robots.ts`, `sitemap.ts` | robots and a sitemap with every city | So the city trees can be found. `/admin` is disallowed (and `noindex`). |
 | `frontend/src/lib/site-url.ts` | the public address | `NEXT_PUBLIC_SITE_URL`, else Vercel's production domain. |

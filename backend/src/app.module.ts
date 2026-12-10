@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { ThrottleGuard } from './common/throttle/throttle.js';
 import { VoterModule } from './common/voter/voter.module.js';
 import { validateEnv } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
@@ -16,14 +16,13 @@ import { LeavesModule } from './modules/leaves/leaves.module.js';
       cache: true,
       validate: validateEnv,
     }),
-    // Default limit for every route; some routes set a stricter one with @Throttle.
-    ThrottlerModule.forRoot([{ name: 'default', ttl: 60_000, limit: 120 }]),
     DatabaseModule,
     VoterModule,
     CitiesModule,
     LeavesModule,
     AdminModule,
   ],
-  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
+  // 120 requests a minute per IP on every route; some routes set a stricter one with @Throttle.
+  providers: [{ provide: APP_GUARD, useClass: ThrottleGuard }],
 })
 export class AppModule {}
