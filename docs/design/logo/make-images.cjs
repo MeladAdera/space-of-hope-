@@ -2,7 +2,7 @@
  * Makes the PNG icons and the share image from the SVGs in this folder.
  * Needs Playwright and the web dev server on :3000 (for the site fonts).
  *   PLAYWRIGHT=/path/to/node_modules/playwright node docs/design/logo/make-images.cjs
- * Writes: frontend/src/app/apple-icon.png, favicon.ico, opengraph-image.png
+ * Writes: frontend/src/app/apple-icon.png, favicon.ico, and frontend/public/og-image.png
  */
 const fs = require("fs");
 const path = require("path");
@@ -70,7 +70,7 @@ function ico(pngs) {
   </div>
   <div style="position:absolute;left:-70px;bottom:-170px;width:440px;height:440px;opacity:.07">${fill(svg("logo.svg").replace(/fill="#e7f5ce"/, 'fill="none"').replace(/#9dc27a/g, "#124b31"))}</div>
 </div>`;
-  fs.writeFileSync(path.join(app, "opengraph-image.png"), await withSiteFonts(1200, 630, og));
+  fs.writeFileSync(path.join(app, "../../public/og-image.png"), await withSiteFonts(1200, 630, og));
   // Last: a broken favicon would break the dev page used above.
   fs.writeFileSync(path.join(app, "favicon.ico"), ico(pngs));
   await browser.close();

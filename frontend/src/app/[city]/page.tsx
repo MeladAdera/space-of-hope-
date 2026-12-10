@@ -7,13 +7,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getCities, getCity } from "@/features/cities/data";
 import { CityView } from "@/features/city/components/city-view";
 import { localized } from "@/lib/localized";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export async function generateMetadata({ params }: PageProps<"/[city]">): Promise<Metadata> {
   const { city: slug } = await params;
   const [city, locale, t] = await Promise.all([getCity(slug), getLocale(), getTranslations("Metadata")]);
   if (!city) return {};
   const name = localized(city.name, locale);
-  return { title: t("cityTitle", { city: name }), description: t("cityDescription", { city: name }) };
+  return pageMetadata({ title: t("cityTitle", { city: name }), description: t("cityDescription", { city: name }) });
 }
 
 export default function CityPage({ params }: PageProps<"/[city]">) {

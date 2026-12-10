@@ -63,7 +63,7 @@ frontend/src/
 
 **Photo:** `frontend/public/melad-laptop.jpg` (400×400). When you change the photo, give the file a **new name**: Next caches images by name, so the same name keeps showing the old one.
 
-**Texts:** `About.*` in `frontend/messages/ar.json`. The bold «مساحة أمل» in the last story paragraph uses `<b>` in the text and `t.rich`.
+**Texts:** `About.*` in `frontend/messages/ar/about.json`. The bold «مساحة أمل» in the last story paragraph uses `<b>` in the text and `t.rich`.
 
 **Unique ids:** the section headings get their ids from `useId()`, like the City page (see [city.md](city.md)). Only `#privacy` is fixed, because the footer links to it.
 

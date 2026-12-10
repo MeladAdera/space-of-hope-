@@ -1,6 +1,6 @@
 /**
  * Languages the site supports.
- * To add one: add it here, add messages/<locale>.json, and add its city names in the database.
+ * To add one: add it here, add messages/<locale>/ (copy the ar folder and translate it), and add its city names in the database.
  */
 export const locales = ["ar"] as const;
 export type Locale = (typeof locales)[number];

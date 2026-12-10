@@ -1,0 +1,25 @@
+/**
+ * All Arabic text, one file per page.
+ * The keys in the code stay the same: t("Home.hero.title") reads Home in home.json.
+ *
+ * shared.json      page titles (Metadata), header and footer (Common), leaf kinds, «أنا كمان»
+ * plant-form.json  the plant-a-leaf form (Home and City pages)
+ * home.json        Home page
+ * city.json        a city tree page
+ * about.json       About
+ * services.json    Free services
+ * admin.json       Admin
+ * not-found.json   the page for a wrong link
+ */
+import about from "./about.json";
+import admin from "./admin.json";
+import city from "./city.json";
+import home from "./home.json";
+import notFound from "./not-found.json";
+import plantForm from "./plant-form.json";
+import services from "./services.json";
+import shared from "./shared.json";
+
+const messages = { ...shared, ...plantForm, ...home, ...city, ...about, ...services, ...admin, ...notFound };
+
+export default messages;

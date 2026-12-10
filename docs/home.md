@@ -110,8 +110,8 @@ one set by screen width.
 - **Photo tiles:** a paper mat (card, border, soft green shadow) with a small name label at the top start. Smaller
   padding, corners and labels on phones.
 - **Photo rights:** only photos we may use. The arch is "Latakia Tetraporticus 4036" by Dosseman (CC BY-SA 4.0,
-  Wikimedia Commons), resized; its credit is in `features/about/photo-credits.ts` and shows at the end of the About
-  page. Add a line there for every photo with a license like this.
+  Wikimedia Commons), resized and cropped. The site shows no credit for it (removed on 2026-12-10 at the owner's
+  request). The license asks for the author's name, the license and a note of the changes.
 - **Before (until 2026-12-09):** phones and tablets had a single photo frame with a slideshow. It was replaced by the
   collage, so every size tells the same story.
 - **Notes:** small paper leaves with the kind drawing (`KindIcon`), the kind name in its colour, a short line in Naskh, and the city. They show what people plant on a city tree. They are **examples**, written in `Home.hero.notes.<wish|better>.{text, city}`, not real leaves.

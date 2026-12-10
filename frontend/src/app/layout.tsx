@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { DirectionProvider } from "@/components/ui/direction";
 import { Toaster } from "@/components/ui/sonner";
 import { getDirection } from "@/i18n/config";
+import { pageMetadata } from "@/lib/page-metadata";
 import "./globals.css";
 
 const sans = IBM_Plex_Sans_Arabic({
@@ -28,16 +29,10 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, common] = await Promise.all([getTranslations("Metadata"), getTranslations("Common")]);
-  const title = t("title");
-  const description = t("description");
   return {
+    ...(await pageMetadata({ title: t("title"), description: t("description") })),
     metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
-    title,
-    description,
     applicationName: common("appName"),
-    // The share image comes from app/opengraph-image.png.
-    openGraph: { type: "website", siteName: common("appName"), locale: "ar_SY", title, description },
-    twitter: { card: "summary_large_image", title, description },
   };
 }
 

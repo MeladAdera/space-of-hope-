@@ -46,7 +46,7 @@ We build in this order and finish each part before the next:
 
 ### 4. Frontend (works, but without the design)
 - Pages: home, city, admin, not found.
-- Arabic, right to left, and all text in one file: `frontend/messages/ar.json`.
+- Arabic, right to left, and all text in `frontend/messages/ar/`: one file per page (`home.json`, `city.json`, `about.json`, `services.json`, `admin.json`, `not-found.json`), plus `shared.json` (page titles, header, footer, leaf kinds) and `plant-form.json` (the form on Home and City). `index.ts` joins them, so keys stay `Home.…`, `City.…`.
 - Uses shadcn/ui components.
 - Tested in a real browser: plant a leaf → admin publishes it → it shows on the site → "me too" works.
 
@@ -133,7 +133,7 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
 1. ~~Apply the design to every page~~ ✅
 2. ~~Remove the old version~~ ✅, then ~~rename the folders to `frontend/` and `backend/`~~ ✅ (run with `npm run dev:backend` and `npm run dev:frontend`).
 3. ~~Check every interaction again (production build)~~ ✅ 69 / 69, see [CHECKS.md](CHECKS.md). The project now sits directly in `A Space of Hope/` (no `masahat-amal/` folder).
-4. ~~Real photos~~ ✅ (the Latakia arch, credited on About). Identity: ~~logo, favicon, phone icon, share image~~ ✅, see [identity.md](identity.md). Still to do: a title and description per page, and a share card per city.
+4. ~~Real photos~~ ✅ (the Latakia arch). Identity: ~~logo, favicon, phone icon, share image~~ ✅, see [identity.md](identity.md). Every page has its own title, description and share card (`lib/page-metadata.ts`).
 5. Deploy: frontend + backend on Vercel, the database on Neon (a step-by-step `docs/DEPLOY.md` comes before this step).
 6. Later: open the real Free services page; version 2: English, real admin accounts.
 

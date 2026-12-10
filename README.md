@@ -66,7 +66,7 @@ A Space of Hope/          (the repo root)
 │     └─ modules/         cities · leaves · admin
 │                         controller → service → repository (SQL lives only in repositories)
 ├─ frontend/              Next.js (the website)
-│  ├─ messages/ar.json    every piece of UI text
+│  ├─ messages/ar/        every piece of UI text, one file per page (+ shared.json, plant-form.json)
 │  └─ src/
 │     ├─ app/             pages: /  ·  /[city]  ·  /about  ·  /services  ·  /admin
 │     ├─ features/        home · cities · leaves · about · services · admin · not-found
@@ -102,7 +102,7 @@ A Space of Hope/          (the repo root)
 ## Add a language later
 
 1. Add the code to `locales` in `frontend/src/i18n/config.ts`.
-2. Add `frontend/messages/<code>.json` (copy `ar.json` and translate it).
+2. Add `frontend/messages/<code>/` (copy the `ar/` folder and translate it), and load it in `src/i18n/request.ts`.
 3. Add city names: `UPDATE cities SET name = name || '{"en": "Aleppo"}' WHERE slug = 'aleppo';` (in a new migration or seed).
 4. Switch next-intl to its "routing" setup so the locale comes from the URL (`/en/...`).
 

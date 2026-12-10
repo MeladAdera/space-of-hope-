@@ -75,6 +75,6 @@ frontend/src/
       └─ delete-confirm.tsx                   the «تحذفها نهائياً؟» sheet
 ```
 
-**Texts:** `Admin.*` in `frontend/messages/ar.json`.
+**Texts:** `Admin.*` in `frontend/messages/ar/admin.json`.
 
 **Why the layout is picked in JavaScript (`useMediaQuery`) and not with CSS only:** the phone cards and the desktop list + pane are different trees. Drawing both and hiding one with CSS would put every button on the page twice.

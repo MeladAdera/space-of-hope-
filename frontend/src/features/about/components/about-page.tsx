@@ -10,7 +10,6 @@ import wide from "@/features/home/images/wide.jpg";
 import { KindIcon } from "@/features/leaves/components/kind-icon";
 import { cn } from "@/lib/utils";
 import { AUTHOR } from "../author";
-import { PHOTO_CREDITS } from "../photo-credits";
 import { InstagramIcon, LinkedInIcon } from "./brand-icons";
 
 const STEPS = [
@@ -134,27 +133,6 @@ export function AboutPage() {
           {t("plant")}
         </Link>
       </div>
-
-      {/* ---- Photo credits (Creative Commons licenses ask for them) ---- */}
-      {PHOTO_CREDITS.length > 0 && (
-        <p className="mt-10 text-xs leading-relaxed text-muted-foreground">
-          {t("photoCredits")}{" "}
-          {PHOTO_CREDITS.map((c, i) => (
-            <span key={c.source}>
-              {i > 0 && " · "}
-              {c.subject}:{" "}
-              <a href={c.source} target="_blank" rel="noreferrer" dir="ltr" className="underline underline-offset-2 hover:text-foreground">
-                {c.author}
-              </a>
-              {"، "}
-              <a href={c.licenseUrl} target="_blank" rel="noreferrer" dir="ltr" className="underline underline-offset-2 hover:text-foreground">
-                {c.license}
-              </a>
-              {t("photoCreditsVia")}
-            </span>
-          ))}
-        </p>
-      )}
     </Container>
   );
 }

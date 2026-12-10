@@ -85,7 +85,7 @@ With **reduced motion**: no pop-in, no sway, sheets appear without sliding.
 
 ## Text
 
-All in `messages/ar.json` under `City` (new: `barLabel`, `changeCityOf`, `share*`, `tapHint`, `emptyTree`,
+All in `messages/ar/city.json` under `City` (new: `barLabel`, `changeCityOf`, `share*`, `tapHint`, `emptyTree`,
 `treeLabel`, `leafButton`, `leafSheetTitle`, `meTooHint`, `allLeaves`, `treeCap`).
 
 ## Unique ids

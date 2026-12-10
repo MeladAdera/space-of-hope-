@@ -71,11 +71,11 @@ frontend/src/
       └─ services-coming-soon.tsx             the whole page
 ```
 
-**Texts:** `Services.*` in `frontend/messages/ar.json`, plus `Common.services`, `Common.soon` and `Common.mainNav`.
+**Texts:** `Services.*` in `frontend/messages/ar/services.json`, plus `Common.services`, `Common.soon` and `Common.mainNav` in `shared.json`.
 
 **To add or change a service:**
 1. Add the key and icon in `data.ts`.
-2. Add `Services.items.<key>.name` and `.body` in `ar.json`.
+2. Add `Services.items.<key>.name` and `.body` in `messages/ar/services.json`.
 
 The planter has exactly 4 sides, so `CUBE_SERVICES` must stay at 4. The ring can take any number: the chips spread out evenly.
 

@@ -18,9 +18,9 @@ Colours: dark green `#124b31`, light green `#e7f5ce`, leaf green `#9dc27a`, crea
 
 ## The share image
 
-`frontend/src/app/opengraph-image.png` (1200×630), with its alt text in `opengraph-image.alt.txt`. It shows when a link is shared on WhatsApp, Facebook, X or Telegram: the cream page colour, the logo, «مساحة أمل» in the heading font, and «ورقة صغيرة منك، بتكبّر شجرة مدينتك.», with a faint sprout in the corner.
+`frontend/public/og-image.png` (1200×630). Its alt text is `Metadata.shareImageAlt`. It shows when a link is shared on WhatsApp, Facebook, X or Telegram: the cream page colour, the logo, «مساحة أمل» in the heading font, and «ورقة صغيرة منك، بتكبّر شجرة مدينتك.», with a faint sprout in the corner.
 
-All pages use it for now. The share title and description come from `Metadata.title` and `Metadata.description` in `messages/ar.json`.
+Every page uses the same image, but its own title and description, so a shared city link says «شجرة اللاذقية · مساحة أمل». All pages set them through `frontend/src/lib/page-metadata.ts`: a page that sets its own share card replaces the layout's whole card, so the helper always adds the image, the site name and the language. Unknown pages (Not found) use the home card.
 
 `NEXT_PUBLIC_SITE_URL` (optional) is the public address, used to build full image links. On Vercel, Next uses the production address when it is not set.
 

@@ -1,4 +1,4 @@
-import type messages from "../../messages/ar.json";
+import type messages from "../../messages/ar";
 import type { Locale } from "./config";
 
 // Makes translation keys type-checked: t("Home.title") works, t("Home.typo") does not compile.
