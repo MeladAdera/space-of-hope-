@@ -9,6 +9,7 @@ import { Hero } from "@/features/home/components/hero";
 import { HomeStory } from "@/features/home/components/home-story";
 import { IntroChapter } from "@/features/home/components/intro-chapter";
 import { PlantChapter } from "@/features/home/components/plant-chapter";
+import { WebsiteJsonLd } from "@/features/home/components/website-json-ld";
 import { localized } from "@/lib/localized";
 
 /**
@@ -18,14 +19,17 @@ import { localized } from "@/lib/localized";
  */
 export default function HomePage() {
   return (
-    <HomeStory>
-      <Hero />
-      <IntroChapter />
-      <Suspense fallback={<CityChaptersSkeleton />}>
-        <CityChapters />
-      </Suspense>
-      <FinaleChapter />
-    </HomeStory>
+    <>
+      <WebsiteJsonLd />
+      <HomeStory>
+        <Hero />
+        <IntroChapter />
+        <Suspense fallback={<CityChaptersSkeleton />}>
+          <CityChapters />
+        </Suspense>
+        <FinaleChapter />
+      </HomeStory>
+    </>
   );
 }
 
