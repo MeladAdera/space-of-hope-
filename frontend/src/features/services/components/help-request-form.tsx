@@ -29,7 +29,7 @@ type Field = "service" | "city" | "body" | "contact" | "consent";
 const FIELDS: Field[] = ["service", "city", "body", "contact", "consent"];
 
 /**
- * «أحتاج مساعدة»: someone asks for one service in their city. The request waits as "new"
+ * «طلب خدمة»: someone asks for one service in their city. The request waits as "new"
  * until the admin connects it to a checked volunteer.
  */
 export function HelpRequestForm({ cities, onClose }: { cities: CityOption[]; onClose: () => void }) {

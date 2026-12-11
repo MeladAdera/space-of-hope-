@@ -36,11 +36,11 @@ Person ───── form ──▶ [new] ── admin picks an approved volun
                          └──────────────── admin closes it ─────────────────────▶ [closed]
 ```
 
-1. **A volunteer signs up** (form «أريد أن أساعد»): services, name, city and/or online, contact, experience, time
+1. **A volunteer signs up** (form «تقديم خدمة»): services, name, city and/or online, contact, experience, time
    (optional), consent. They see «وصلنا عرضك». Nothing becomes public.
 2. **The admin checks them** (admin → «المتطوعين» → «بانتظار التأكّد»): calls or messages them using the contact
    links, then «اقبله» or «ارفضه». Later: «وقّفه مؤقتاً» when they are busy.
-3. **A person asks for help** (form «أحتاج مساعدة»): one service, city, what they need, contact, consent.
+3. **A person asks for help** (form «طلب خدمة»): one service, city, what they need, contact, consent.
    They see «وصلنا طلبك».
 4. **The admin connects them** (admin → «الطلبات» → «جديدة» → «وصّل بمتطوّع»): a sheet lists the approved
    volunteers who offer that service, best first. One tap connects them; the request moves to «موصولة».
@@ -147,8 +147,8 @@ safety and privacy, and «ازرع ورقتك». The page is static and refreshe
 | File | What |
 |---|---|
 | `service-actions.tsx` | The two buttons; each opens its form in the shared `Sheet`. A fresh form each time. |
-| `volunteer-form.tsx` | «أريد أن أساعد» |
-| `help-request-form.tsx` | «أحتاج مساعدة» (with the safety note for health, mind, legal) |
+| `volunteer-form.tsx` | «تقديم خدمة» |
+| `help-request-form.tsx` | «طلب خدمة» (with the safety note for health, mind, legal) |
 | `form-parts.tsx` | Shared: `CitySelect`, `ServiceTiles`, `Checkbox`, `FieldError`, `Honeypot`, `FormSuccess`, `toServerError` |
 | `contact.ts` | The contact check (same as the API) |
 | `api.ts`, `stats.ts` | Browser calls, and the cached server call for the count |

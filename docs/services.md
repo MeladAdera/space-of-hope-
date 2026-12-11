@@ -14,7 +14,7 @@ Old "coming soon" screenshots: [desktop](design/services-built-desktop.png), [mo
 |---|---|
 | The 3D object | A paper planter that turns slowly. A sprout grows out of its soil. Four services are written on its sides, and four more circle around it on a ring. Under it: «البذرة انزرعت… وعم تكبر.» |
 | Words | «انضمّ N متطوّع» (only when N > 0), the eyebrow, the title, and one paragraph about the idea |
-| Two big buttons | **«أريد أن أساعد»** (green) and **«أحتاج مساعدة»**. Each opens its form in a sheet (see [volunteers.md](volunteers.md)) |
+| Two big buttons | **«تقديم خدمة»** (green) and **«طلب خدمة»**. Each opens its form in a sheet (see [volunteers.md](volunteers.md)) |
 | «الخدمات» | The 8 services as cards (icon, name, one line) |
 | «كيف تعمل» | 3 steps: someone offers a service → we check it → it reaches who needs it |
 | «بأمان، وبخصوصية» | We check every volunteer; it is not an emergency service; contacts are never shown on the site |

@@ -36,7 +36,7 @@ type Field = "services" | "name" | "place" | "contact" | "experience" | "consent
 const FIELDS: Field[] = ["services", "name", "place", "contact", "experience", "consent"];
 
 /**
- * «أريد أن أساعد»: a volunteer offers one or more services. They wait as "pending" until the admin checks them.
+ * «تقديم خدمة»: a volunteer offers one or more services. They wait as "pending" until the admin checks them.
  * The send button is always on. Sending checks the fields first and moves focus to the first one that is wrong.
  */
 export function VolunteerForm({ cities, onClose }: { cities: CityOption[]; onClose: () => void }) {

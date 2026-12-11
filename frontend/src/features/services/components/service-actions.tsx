@@ -14,7 +14,7 @@ type Form = "offer" | "ask";
 const ACTION =
   "group flex min-h-20 flex-1 items-center gap-4 rounded-3xl border p-4 text-start transition-colors focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:min-w-64";
 
-/** The two ways in: «أريد أن أساعد» and «أحتاج مساعدة». Each opens its form in a sheet. */
+/** The two ways in: «تقديم خدمة» and «طلب خدمة». Each opens its form in a sheet. */
 export function ServiceActions({ cities, className }: { cities: CityOption[]; className?: string }) {
   const t = useTranslations("Services");
   const [open, setOpen] = useState<Form | null>(null);

@@ -138,7 +138,7 @@ Full details (layout, CSS, animations, names): **[docs/home.md](home.md)**.
   the Story image downloads and reads correctly, closing drops `?leaf=`, the copied link is right, no console errors.
 
 ### Free services: volunteers and help requests: done ✅ (11 Dec 2026, full details for review: [volunteers.md](volunteers.md))
-- `/services` is open. «أريد أن أساعد»: a volunteer offers services. «أحتاج مساعدة»: someone asks for one service in their city.
+- `/services` is open. «تقديم خدمة»: a volunteer offers services. «طلب خدمة»: someone asks for one service in their city.
 - The admin page has 3 sections now: «الأوراق | المتطوعين | الطلبات». The admin checks each volunteer, then connects
   each request to an approved volunteer who offers that service («وصّل بمتطوّع», best fit first), and sends each side
   a ready WhatsApp message with the other's contact.
