@@ -1,0 +1,28 @@
+{
+  "City": {
+    "eyebrow": "City tree",
+    "title": "What do the people of {city} wish for?",
+    "leafCount": "{count, plural, =0 {No leaves yet} one {# leaf} other {# leaves}}",
+    "filterLabel": "Kind of leaf",
+    "empty": "No leaves yet. Be the first to plant one.",
+    "emptyFiltered": "No leaves of this kind yet.",
+    "plantCta": "Plant your leaf",
+    "changeCity": "Change city",
+    "resolved": "Solved",
+    "loadError": "We couldn't load the leaves. Please try again.",
+    "barLabel": "Move between cities",
+    "changeCityOf": "Change city, now {city}",
+    "share": "Share",
+    "shareText": "What do the people of {city} wish for? See their tree on Hope Space.",
+    "shareCopied": "Link copied. Share it with anyone you like.",
+    "shareError": "We couldn't copy the link.",
+    "tapHint": "Tap any leaf to read it.",
+    "emptyTree": "The tree is still bare. Be the first to plant a leaf on it.",
+    "treeLabel": "Leaves on the tree: {count}",
+    "leafButton": "{kind}: {body}",
+    "leafSheetTitle": "A leaf from {city}",
+    "meTooHint": "“Me too” means you wish for the same thing. The more there are, the bigger the leaf grows on the tree.",
+    "allLeaves": "All leaves",
+    "treeCap": "The newest {count} are on the tree"
+  }
+}

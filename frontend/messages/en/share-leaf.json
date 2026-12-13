@@ -1,0 +1,16 @@
+{
+  "ShareLeaf": {
+    "title": "Share your leaf",
+    "hint": "Post it to your story, and let the people of your city plant with you.",
+    "story": "Story image",
+    "making": "Preparing the image…",
+    "saved": "Image saved. Post it to your story 🌿",
+    "imageError": "We couldn't prepare the image. Please try again.",
+    "link": "Share the link",
+    "linkText": "A leaf on the {city} tree on Hope Space. What do you wish for your city?",
+    "copied": "Link copied. Share it with anyone you like.",
+    "copyError": "We couldn't copy the link.",
+    "storyQuestion": "What do you wish for your city?",
+    "storyCta": "Plant your leaf on {host}"
+  }
+}

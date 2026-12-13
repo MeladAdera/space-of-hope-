@@ -2,8 +2,8 @@
 
 import { Menu } from "@base-ui/react/menu";
 import { ArrowLeft, Check, ChevronDown, MapPin, Share2 } from "lucide-react";
-import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { getPathname, Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import type { CityOption } from "@/features/cities/city-option";
 import { shareLink } from "@/lib/share";
@@ -15,10 +15,11 @@ const PILL =
 /** Back home, jump to another city, and share this one. */
 export function CityTopBar({ city, cities }: { city: CityOption; cities: CityOption[] }) {
   const t = useTranslations();
+  const locale = useLocale();
 
   async function share() {
     // The city's own link, even when a leaf is open (each leaf has its own share button).
-    const url = new URL(`/${city.slug}`, window.location.origin).href;
+    const url = new URL(getPathname({ href: `/${city.slug}`, locale }), window.location.origin).href;
     const outcome = await shareLink({ title: t("Metadata.cityTitle", { city: city.name }), text: t("City.shareText", { city: city.name }), url });
     if (outcome === "copied") toast.success(t("City.shareCopied"));
     if (outcome === "failed") toast.error(t("City.shareError"));

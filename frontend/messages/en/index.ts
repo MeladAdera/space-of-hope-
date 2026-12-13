@@ -1,13 +1,13 @@
 /** All English text: the same files and keys as ../ar (see that folder's index.ts). */
 import about from "../ar/about.json";
 import admin from "../ar/admin.json";
-import city from "../ar/city.json";
+import city from "./city.json";
 import home from "./home.json";
 import notFound from "./not-found.json";
-import plantForm from "../ar/plant-form.json";
+import plantForm from "./plant-form.json";
 import serviceForms from "../ar/service-forms.json";
 import services from "../ar/services.json";
-import shareLeaf from "../ar/share-leaf.json";
+import shareLeaf from "./share-leaf.json";
 import shared from "./shared.json";
 import type arabic from "../ar";
 

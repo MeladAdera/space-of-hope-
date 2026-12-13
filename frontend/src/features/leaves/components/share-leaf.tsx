@@ -1,11 +1,13 @@
 "use client";
 
 import { ImageDown, Loader2, Share2 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import type { CityOption } from "@/features/cities/city-option";
+import { getDirection } from "@/i18n/config";
+import { getPathname } from "@/i18n/navigation";
 import type { Leaf } from "@/lib/api/types";
 import { shareLink, shareOrDownloadFile } from "@/lib/share";
 import { cn } from "@/lib/utils";
@@ -18,6 +20,7 @@ export type SharedLeaf = Pick<Leaf, "id" | "kind" | "body" | "displayName" | "re
 /** Two buttons: a Story image of the leaf (shared or saved), and the leaf's link. */
 export function ShareLeaf({ leaf, city, className }: { leaf: SharedLeaf; city: CityOption; className?: string }) {
   const t = useTranslations();
+  const locale = useLocale();
   const [making, setMaking] = useState(false);
 
   async function shareImage() {
@@ -32,6 +35,7 @@ export function ShareLeaf({ leaf, city, className }: { leaf: SharedLeaf; city: C
           cityName: city.name,
         },
         {
+          dir: getDirection(locale),
           appName: t("Common.appName"),
           kindLabel: t(`LeafKind.${leaf.kind}`),
           question: t("ShareLeaf.storyQuestion"),
@@ -51,7 +55,8 @@ export function ShareLeaf({ leaf, city, className }: { leaf: SharedLeaf; city: C
     const outcome = await shareLink({
       title: t("Metadata.leafTitle", { city: city.name }),
       text: t("ShareLeaf.linkText", { city: city.name }),
-      url: new URL(leafPath(city.slug, leaf.id), window.location.origin).href,
+      // With the language, so the link opens in the language it was shared from.
+      url: new URL(getPathname({ href: leafPath(city.slug, leaf.id), locale }), window.location.origin).href,
     });
     if (outcome === "copied") toast.success(t("ShareLeaf.copied"));
     if (outcome === "failed") toast.error(t("ShareLeaf.copyError"));
