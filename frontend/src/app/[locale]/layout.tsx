@@ -9,6 +9,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { getDirection } from "@/i18n/config";
 import { routing } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/page-metadata";
+import { siteUrl } from "@/lib/site-url";
 import "../globals.css";
 
 const sans = IBM_Plex_Sans_Arabic({
@@ -25,14 +26,12 @@ const naskh = Noto_Naskh_Arabic({
   display: "swap",
 });
 
-/** The public address, for full links in share cards. On Vercel, Next falls back to the production address. */
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
-
 export async function generateMetadata(): Promise<Metadata> {
   const [t, common] = await Promise.all([getTranslations("Metadata"), getTranslations("Common")]);
   return {
     ...(await pageMetadata({ title: t("title"), description: t("description") })),
-    metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
+    // For full links in share cards and hreflang.
+    metadataBase: new URL(siteUrl()),
     applicationName: common("appName"),
   };
 }

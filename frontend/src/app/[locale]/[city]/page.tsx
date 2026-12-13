@@ -30,10 +30,12 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[lo
     return pageMetadata({
       title: t("leafTitle", { city: name }),
       description: leaf.body,
-      image: { url: leafPreviewImage(drawnKind(leaf)), alt: t("leafImageAlt") },
+      image: { url: leafPreviewImage(drawnKind(leaf), locale), alt: t("leafImageAlt") },
+      // With the leaf, so link previews keep showing this leaf and not the whole city.
+      path: `/${slug}?${LEAF_PARAM}=${encodeURIComponent(leaf.id)}`,
     });
   }
-  return pageMetadata({ title: t("cityTitle", { city: name }), description: t("cityDescription", { city: name }) });
+  return pageMetadata({ title: t("cityTitle", { city: name }), description: t("cityDescription", { city: name }), path: `/${slug}` });
 }
 
 export default function CityPage({ params }: PageProps<"/[locale]/[city]">) {

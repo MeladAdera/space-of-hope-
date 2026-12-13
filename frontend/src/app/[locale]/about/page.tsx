@@ -8,6 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: `${t("About.metaTitle")} · ${t("Common.appName")}`,
     description: t("About.metaDescription"),
+    path: "/about",
   });
 }
 
