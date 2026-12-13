@@ -39,7 +39,7 @@ Both Vercel projects come from the same GitHub repo. The region is set in `backe
    DATABASE_URL='<direct string>' node scripts/db.ts seed
    ```
    `migrate` prints `applied 001_init.sql`, `002_city_position.sql` and `003_services.sql`. `seed` adds the cities and the example leaves.
-   Running them again is safe: migrate skips what is applied, and the seeds are idempotent.
+   `seed` is for a **new, empty** database only. On a live one it puts back example leaves you deleted and resets the cities' order. (`migrate` is safe to repeat: it skips what is applied.)
 4. **Backups:** in Settings → Storage / Restore, check the restore window of your plan (the free plan's is short). Before risky changes, make a branch in Neon: it is an instant copy.
 
 ## 2. Vercel: the API (backend)
@@ -113,10 +113,13 @@ It applies only the new files. Example: the free services feature (11 Dec 2026) 
 
 ### Releasing English (13 Dec 2026)
 
-1. **Before** the new site deploys, add the English city names on Neon (safe to repeat), from `backend/`:
+1. **Before** the new site deploys, add the English city names on Neon. In your own terminal, from the repo root (the hidden prompt keeps the **direct** string out of the chat and the shell history):
    ```bash
-   DATABASE_URL='<direct string>' node scripts/db.ts seed
+   read -rsp 'Neon direct string: ' NEON_URL; echo
+   psql "$NEON_URL" -f db/release/add-english-city-names.sql
+   unset NEON_URL
    ```
+   It only adds `"en"` to `cities.name`. Expect `UPDATE 14` (`UPDATE 0` if run again). **Do not run the full seed.**
 2. Push. When Vercel builds the site, redeploy **without the build cache** if city names show in Arabic on `/en` (the city list is cached).
 3. Check: `/` goes to `/ar`, an old leaf link opens the same leaf, `/en/latakia` shows "Latakia".
 4. Google Search Console: submit `/sitemap.xml` again. It now lists both languages.
