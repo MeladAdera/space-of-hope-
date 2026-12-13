@@ -3,12 +3,12 @@ import about from "../ar/about.json";
 import admin from "../ar/admin.json";
 import city from "../ar/city.json";
 import home from "../ar/home.json";
-import notFound from "../ar/not-found.json";
+import notFound from "./not-found.json";
 import plantForm from "../ar/plant-form.json";
 import serviceForms from "../ar/service-forms.json";
 import services from "../ar/services.json";
 import shareLeaf from "../ar/share-leaf.json";
-import shared from "../ar/shared.json";
+import shared from "./shared.json";
 import type arabic from "../ar";
 
 // A key that is missing in English does not compile.

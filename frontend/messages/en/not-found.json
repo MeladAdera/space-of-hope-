@@ -1,0 +1,8 @@
+{
+  "NotFound": {
+    "title": "We haven't planted this page yet.",
+    "body": "The link may be wrong, or the city isn't here yet.",
+    "orCity": "Or visit a city tree:",
+    "cityTree": "{city} tree"
+  }
+}
