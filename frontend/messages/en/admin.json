@@ -1,0 +1,132 @@
+{
+  "Admin": {
+    "title": "Review board",
+    "tokenLabel": "Password",
+    "login": "Log in",
+    "logout": "Log out",
+    "wrongToken": "Wrong password.",
+    "tabs": {
+      "pending": "Waiting for review",
+      "published": "Published",
+      "rejected": "Rejected"
+    },
+    "empty": "Nothing here.",
+    "publish": "Publish",
+    "reject": "Reject",
+    "resolve": "Solved: make it a flower",
+    "unresolve": "Turn back into a bud",
+    "delete": "Delete",
+    "meTooCount": "{count} “Me too”",
+    "actionError": "That didn't work. Please try again.",
+    "loginHint": "This page is for the review team only.",
+    "showToken": "Show password",
+    "hideToken": "Hide password",
+    "listLabel": "Leaves",
+    "pickLeaf": "Pick a leaf from the list to read it.",
+    "shortcuts": "Shortcuts: ↑ ↓ to move · P to publish · R to reject",
+    "pendingEmptyTitle": "No leaves are waiting.",
+    "pendingEmptyBody": "Everything is reviewed. Nice work.",
+    "loadError": "We couldn't load the leaves.",
+    "undo": "Undo",
+    "done": {
+      "published": "The leaf is now on the {city} tree.",
+      "rejected": "Leaf rejected.",
+      "pending": "The leaf is back in review.",
+      "resolved": "It is now a flower on the tree.",
+      "unresolved": "It is a bud again.",
+      "deleted": "Leaf deleted."
+    },
+    "deleteTitle": "Delete it for good?",
+    "deleteBody": "This can't be undone: the leaf is removed from the tree and from here.",
+    "deleteYes": "Yes, delete it",
+    "deleteNo": "No, keep it",
+    "sections": {
+      "label": "Sections",
+      "leaves": "Leaves",
+      "volunteers": "Volunteers",
+      "requests": "Requests"
+    },
+    "note": "Your note (only you can see it)",
+    "notePlaceholder": "What you checked, when they're free, …",
+    "noteSave": "Save note",
+    "noteSaved": "Note saved.",
+    "contact": {
+      "whatsapp": "WhatsApp",
+      "whatsappMessage": "WhatsApp with a ready message",
+      "call": "Call",
+      "email": "Email",
+      "copy": "Copy",
+      "copyMessage": "Copy message",
+      "copied": "Copied.",
+      "messageCopied": "Message copied.",
+      "copyError": "We couldn't copy it."
+    },
+    "volunteers": {
+      "tabs": {
+        "pending": "Waiting for checks",
+        "approved": "Approved",
+        "paused": "Paused",
+        "rejected": "Rejected"
+      },
+      "to": {
+        "approved": "Approve",
+        "rejected": "Reject",
+        "paused": "Pause",
+        "pending": "Back to review"
+      },
+      "done": {
+        "approved": "{name} is approved.",
+        "rejected": "{name} is rejected.",
+        "paused": "{name} is paused.",
+        "pending": "{name} is back in review.",
+        "deleted": "Volunteer deleted."
+      },
+      "online": "Online",
+      "inCity": "In person in {city}",
+      "activeRequests": "{count, plural, =0 {No open requests} one {# open request} other {# open requests}}",
+      "availability": "Time: {value}",
+      "contactTitle": "Contact",
+      "emptyPending": "No volunteers are waiting.",
+      "empty": "Nobody here.",
+      "loadError": "We couldn't load the volunteers.",
+      "deleteTitle": "Delete this volunteer for good?",
+      "deleteBody": "All their details are deleted. If they are connected to open requests, those requests go back to “New”."
+    },
+    "requests": {
+      "tabs": {
+        "new": "New",
+        "matched": "Connected",
+        "done": "Done",
+        "closed": "Closed"
+      },
+      "match": "Connect a volunteer",
+      "rematch": "Change volunteer",
+      "unmatch": "Disconnect",
+      "markDone": "Help was given",
+      "close": "Close request",
+      "reopen": "Reopen",
+      "done": {
+        "matched": "The request is connected to {name}.",
+        "new": "The request is back in “New”.",
+        "done": "Help was given. Nice work.",
+        "closed": "Request closed.",
+        "deleted": "Request deleted."
+      },
+      "requester": "Requester",
+      "volunteer": "Volunteer: {name}",
+      "matchedAgo": "Connected {time}",
+      "candidatesTitle": "Who can help?",
+      "candidatesHint": "Approved volunteers who offer {service}. Best first: same city, then online, then the least busy.",
+      "noCandidates": "No approved volunteers offer this service yet. Approve a volunteer in the “Volunteers” tab first.",
+      "pick": "Connect",
+      "current": "Connected now",
+      "emptyNew": "No new requests.",
+      "empty": "Nothing here.",
+      "loadError": "We couldn't load the requests.",
+      "deleteTitle": "Delete this request for good?",
+      "deleteBody": "The request and the person's details are deleted. This can't be undone.",
+      "toVolunteer": "Hello {volunteer}, this is the Hope Space team 🌱\nSomeone in {city} needs help with {service}:\n“{body}”\nTheir contact: {contact}\nThank you for being with us.",
+      "toRequester": "Hello, this is the Hope Space team 🌱\nWe have connected you with a volunteer for {service}: {volunteer}.\nTheir contact: {contact}\nIf you don't get in touch within two days, let us know."
+    }
+  }
+}

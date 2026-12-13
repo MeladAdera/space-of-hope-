@@ -1,6 +1,6 @@
 /** All English text: the same files and keys as ../ar (see that folder's index.ts). */
 import about from "./about.json";
-import admin from "../ar/admin.json";
+import admin from "./admin.json";
 import city from "./city.json";
 import home from "./home.json";
 import notFound from "./not-found.json";
