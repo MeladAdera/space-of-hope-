@@ -2,8 +2,7 @@
 
 import { Menu } from "@base-ui/react/menu";
 import { Check, ChevronDown, House, Info, Menu as MenuIcon, Sparkles, Sprout, TreeDeciduous } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button";

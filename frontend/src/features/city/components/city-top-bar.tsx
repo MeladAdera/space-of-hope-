@@ -2,7 +2,7 @@
 
 import { Menu } from "@base-ui/react/menu";
 import { ArrowLeft, Check, ChevronDown, MapPin, Share2 } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import type { CityOption } from "@/features/cities/city-option";

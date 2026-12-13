@@ -7,8 +7,9 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { DirectionProvider } from "@/components/ui/direction";
 import { Toaster } from "@/components/ui/sonner";
 import { getDirection } from "@/i18n/config";
+import { routing } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/page-metadata";
-import "./globals.css";
+import "../globals.css";
 
 const sans = IBM_Plex_Sans_Arabic({
   variable: "--font-sans",
@@ -38,7 +39,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = { themeColor: "#fbf5eb" };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
   const dir = getDirection(locale);
   const t = await getTranslations("Common");

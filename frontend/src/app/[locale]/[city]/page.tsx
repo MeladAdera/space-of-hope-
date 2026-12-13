@@ -12,7 +12,7 @@ import { LEAF_PARAM, leafPreviewImage } from "@/features/leaves/leaf-link";
 import { localized } from "@/lib/localized";
 import { pageMetadata } from "@/lib/page-metadata";
 
-export async function generateMetadata({ params, searchParams }: PageProps<"/[city]">): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps<"/[locale]/[city]">): Promise<Metadata> {
   const { city: slug } = await params;
   const leafId = (await searchParams)[LEAF_PARAM];
   const [city, leaf, locale, t] = await Promise.all([
@@ -36,7 +36,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[ci
   return pageMetadata({ title: t("cityTitle", { city: name }), description: t("cityDescription", { city: name }) });
 }
 
-export default function CityPage({ params }: PageProps<"/[city]">) {
+export default function CityPage({ params }: PageProps<"/[locale]/[city]">) {
   return (
     <Suspense fallback={<CityPageSkeleton />}>
       <CityPageContent params={params} />
@@ -44,7 +44,7 @@ export default function CityPage({ params }: PageProps<"/[city]">) {
   );
 }
 
-async function CityPageContent({ params }: Pick<PageProps<"/[city]">, "params">) {
+async function CityPageContent({ params }: Pick<PageProps<"/[locale]/[city]">, "params">) {
   const { city: slug } = await params;
   const [city, cities, locale] = await Promise.all([getCity(slug), getCities(), getLocale()]);
   if (!city) notFound();

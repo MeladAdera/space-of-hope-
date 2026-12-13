@@ -1,5 +1,5 @@
 import { ArrowRight, Heart, TreeDeciduous } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { KindIcon } from "@/features/leaves/components/kind-icon";

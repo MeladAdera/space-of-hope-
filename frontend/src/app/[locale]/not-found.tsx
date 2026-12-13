@@ -1,5 +1,5 @@
 import { ArrowRight, TreeDeciduous } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Container } from "@/components/layout/container";

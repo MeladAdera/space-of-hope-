@@ -1,10 +1,13 @@
+import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
-import { defaultLocale } from "./config";
+import { notFound } from "next/navigation";
+import * as rootParams from "next/root-params";
+import { routing } from "./routing";
 
-// Version 1 is Arabic only, so the locale is fixed and URLs have no /ar prefix.
-// With a second language, read the locale from the URL here (next-intl "routing" setup).
+// The language comes from the address: the [locale] folder in app/.
 export default getRequestConfig(async () => {
-  const locale = defaultLocale;
+  const locale = await rootParams.locale();
+  if (!hasLocale(routing.locales, locale)) notFound();
   return {
     locale,
     messages: (await import(`../../messages/${locale}/index.ts`)).default,
