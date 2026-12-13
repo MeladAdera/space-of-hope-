@@ -36,7 +36,6 @@ All of it lives in **one file**: `frontend/src/features/about/author.ts`.
 export const AUTHOR = {
   name: "Melad Adera",
   photo: "/melad-laptop.jpg",       // a file in frontend/public (a 400×400 square crop); empty = the logo is shown
-  role: "مهندس برمجيات من اللاذقية",
   website: "https://melad-adera.vercel.app/",   // the name links here
   instagram: "https://www.instagram.com/melad.dev",
   linkedin: "https://www.linkedin.com/in/melad-adera",

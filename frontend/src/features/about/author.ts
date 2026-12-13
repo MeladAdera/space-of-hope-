@@ -8,7 +8,6 @@ export const AUTHOR = {
   /** The name in Arabic, for the footer. */
   nameAr: "ميلاد عديرة",
   photo: "/melad-laptop.jpg",
-  role: "مهندس برمجيات من اللاذقية",
   website: "https://melad-adera.vercel.app/",
   instagram: "https://www.instagram.com/melad.dev",
   linkedin: "https://www.linkedin.com/in/melad-adera",

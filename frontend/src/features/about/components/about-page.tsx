@@ -213,7 +213,7 @@ function MakerCard() {
               <span dir="ltr">{AUTHOR.name}</span>
             )}
           </p>
-          <p className="text-sm text-muted-foreground">{AUTHOR.role}</p>
+          <p className="text-sm text-muted-foreground">{t("role")}</p>
         </div>
       </div>
       {links.length > 0 && (
