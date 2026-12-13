@@ -46,7 +46,7 @@ export function LeafSheet({ open, leaf, city, onClose, onMeToo }: Props) {
             {leaf.isExample && <Badge variant="outline">{t("Common.example")}</Badge>}
           </header>
 
-          <p className="font-serif text-xl leading-loose text-card-foreground md:text-2xl md:leading-loose">{leaf.body}</p>
+          <p dir="auto" className="font-serif text-xl leading-loose text-card-foreground md:text-2xl md:leading-loose">{leaf.body}</p>
 
           <footer className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
             <span className="text-sm text-muted-foreground">

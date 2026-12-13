@@ -37,7 +37,7 @@ export function AdminVolunteerCard({ volunteer: v, busy, onUpdate, onDelete }: P
   return (
     <article aria-busy={busy || undefined} className="flex h-full flex-col gap-4 rounded-[24px] border bg-card p-5">
       <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h3 className="text-lg font-medium">{v.name}</h3>
+        <h3 className="text-lg font-medium"><bdi>{v.name}</bdi></h3>
         <time dateTime={v.createdAt} className="ms-auto text-xs text-muted-foreground">
           {timeAgo(v.createdAt, locale)}
         </time>
@@ -61,7 +61,7 @@ export function AdminVolunteerCard({ volunteer: v, busy, onUpdate, onDelete }: P
         {v.status === "approved" && <li>{t("volunteers.activeRequests", { count: v.activeRequests })}</li>}
       </ul>
 
-      <p className="leading-relaxed whitespace-pre-line">{v.experience}</p>
+      <p dir="auto" className="leading-relaxed whitespace-pre-line">{v.experience}</p>
       {v.availability && <p className="text-sm text-muted-foreground">{t("volunteers.availability", { value: v.availability })}</p>}
 
       <div className="rounded-2xl bg-secondary/50 p-3">

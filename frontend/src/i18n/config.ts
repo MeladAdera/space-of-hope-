@@ -1,8 +1,8 @@
 /**
  * Languages the site supports.
- * To add one: add it here, add messages/<locale>/ (copy the ar folder and translate it), and add its city names in the database.
+ * To add one: add it here, add messages/<locale>/ (same files and keys as ar; see docs/i18n.md), and add its city names in db/seeds/001_cities.sql.
  */
-export const locales = ["ar"] as const;
+export const locales = ["ar", "en"] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "ar";

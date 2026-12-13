@@ -13,14 +13,14 @@ import "../globals.css";
 
 const sans = IBM_Plex_Sans_Arabic({
   variable: "--font-sans",
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
 const naskh = Noto_Naskh_Arabic({
   variable: "--font-naskh",
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   weight: ["400", "500"],
   display: "swap",
 });

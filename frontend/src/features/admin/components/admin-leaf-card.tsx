@@ -69,7 +69,7 @@ export function AdminLeafCard({ leaf, busy, onUpdate, onDelete, size = "card", c
         </time>
       </header>
 
-      <p className={cn("mt-4 font-heading text-xl leading-loose", pane && "text-2xl leading-loose lg:text-[28px]")}>
+      <p dir="auto" className={cn("mt-4 font-heading text-xl leading-loose", pane && "text-2xl leading-loose lg:text-[28px]")}>
         {leaf.body}
       </p>
 

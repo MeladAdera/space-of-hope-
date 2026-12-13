@@ -25,7 +25,7 @@ export function LeafCard({ leaf, onMeToo }: { leaf: Leaf; onMeToo: (result: MeTo
         )}
       </header>
 
-      <p className="flex-1 font-serif text-lg leading-loose text-card-foreground">{leaf.body}</p>
+      <p dir="auto" className="flex-1 font-serif text-lg leading-loose text-card-foreground">{leaf.body}</p>
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t pt-3">
         <span className="text-sm text-muted-foreground">

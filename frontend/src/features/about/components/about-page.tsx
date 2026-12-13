@@ -111,7 +111,7 @@ export function AboutPage() {
                 >
                   {t("offerMore")}
                   <span className="sr-only"> {t(`offer.${offer.key}.title`)}</span>
-                  <ArrowLeft className="size-4" aria-hidden />
+                  <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden />
                 </Link>
               )}
             </li>

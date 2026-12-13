@@ -78,7 +78,7 @@ export function MatchSheet({ token, open, request, busy, onPick, onClose, onUnau
               return (
                 <li key={v.id} className="flex items-center gap-3 rounded-2xl border bg-card p-3">
                   <div className="min-w-0 flex-1 space-y-1">
-                    <p className="font-medium">{v.name}</p>
+                    <p className="font-medium"><bdi>{v.name}</bdi></p>
                     <p className="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
                       {v.city && (
                         <span className="inline-flex items-center gap-1">
@@ -94,7 +94,7 @@ export function MatchSheet({ token, open, request, busy, onPick, onClose, onUnau
                       )}
                       <span>{t("Admin.volunteers.activeRequests", { count: v.activeRequests })}</span>
                     </p>
-                    <p className="line-clamp-2 text-sm">{v.experience}</p>
+                    <p dir="auto" className="line-clamp-2 text-sm">{v.experience}</p>
                   </div>
                   {isCurrent ? (
                     <span className="shrink-0 text-xs text-muted-foreground">{t("Admin.requests.current")}</span>
