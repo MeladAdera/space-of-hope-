@@ -44,7 +44,7 @@ Product, design, and full-stack development, alone. Built in about 3 days (9–1
 - **Moderation before publishing.** Every leaf starts as `pending`. The admin screen has keyboard shortcuts, undo, and a confirm step before delete.
 - **Matching volunteers by hand.** A public list with phone numbers would be spammed and could list fake "doctors". Manual matching needs no accounts and is safe at this size. Automatic matching is left for later.
 - **Mobile first, then tablet and desktop.** The old design was phone only. For larger screens I made several options for each page and chose one.
-- **Arabic first, ready for more languages.** Right-to-left layout, logical CSS (`ms-*`, `ps-*`), city names stored as JSON per language, and all text in message files.
+- **Arabic first, then English.** Right-to-left and left-to-right from one layout with logical CSS (`ms-*`, `ps-*`), city names stored as JSON per language, and all text in message files.
 
 ### Interesting problems I solved
 
@@ -57,7 +57,7 @@ Product, design, and full-stack development, alone. Built in about 3 days (9–1
 Version one is live with 14 cities, a moderated leaf flow, sharing, a volunteer and help-request flow, and an admin area. Types, lint, production build and API unit tests pass, and I checked each page in a real browser at phone, tablet and desktop sizes ([checks](docs/CHECKS.md)).
 
 ### What I would do next
-Volunteer accounts, automatic matching, feedback after help, more languages, and real admin accounts instead of a single token.
+Volunteer accounts, automatic matching, feedback after help, more languages (such as Kurdish), and real admin accounts instead of a single token.
 
 ## Tech stack
 
@@ -94,7 +94,7 @@ npm run dev:backend    # http://localhost:4000/api
 npm run dev:frontend   # http://localhost:3000
 ```
 
-**Admin page:** open http://localhost:3000/admin and enter your `ADMIN_TOKEN`.
+**Admin page:** open http://localhost:3000/ar/admin (or `/en/admin`) and enter your `ADMIN_TOKEN`.
 New leaves wait there as "pending" and are not public until you publish them.
 
 ## Commands
@@ -107,6 +107,7 @@ New leaves wait there as "pending" and are not public until you publish them.
 | `npm run db:seed`    | Run every file in `db/seeds` (safe to repeat)  |
 | `npm run lint`       | Lint both apps                                 |
 | `npm test`           | API unit tests                                 |
+| `npm run check:messages -w @masahat-amal/frontend` | Check English against Arabic |
 | `npm run build`      | Production build (the API must be running: the home page is prerendered with the city list) |
 
 ## Folder structure
@@ -125,12 +126,13 @@ A Space of Hope/          (the repo root)
 │     └─ modules/         cities · leaves · admin
 │                         controller → service → repository (SQL lives only in repositories)
 ├─ frontend/              Next.js (the website)
-│  ├─ messages/ar/        every piece of UI text, one file per page (+ shared.json, plant-form.json)
+│  ├─ messages/ar, en/    every piece of UI text, one file per page (+ shared.json, plant-form.json)
 │  └─ src/
-│     ├─ app/             pages: /  ·  /[city]  ·  /about  ·  /services  ·  /admin
+│     ├─ app/[locale]/    pages: /  ·  /[city]  ·  /about  ·  /services  ·  /admin
+│     ├─ proxy.ts         sends an address without a language to /ar
 │     ├─ features/        home · cities · leaves · about · services · admin · not-found
 │     ├─ components/      ui/ (shadcn) and layout/ (header, footer)
-│     ├─ i18n/            language config
+│     ├─ i18n/            languages, routing, locale-aware links
 │     └─ lib/             API client, shared types, small hooks
 └─ docker-compose.yml
 ```
@@ -158,11 +160,7 @@ A Space of Hope/          (the repo root)
 - A hidden "honeypot" field catches simple bots.
 - The admin token is compared in constant time.
 
-## Add a language later
+## Languages
 
-1. Add the code to `locales` in `frontend/src/i18n/config.ts`.
-2. Add `frontend/messages/<code>/` (copy the `ar/` folder and translate it), and load it in `src/i18n/request.ts`.
-3. Add city names: `UPDATE cities SET name = name || '{"en": "Aleppo"}' WHERE slug = 'aleppo';` (in a new migration or seed).
-4. Switch next-intl to its "routing" setup so the locale comes from the URL (`/en/...`).
-
-Layout already uses logical CSS (`ms-*`, `ps-*`, `start-*`), so left-to-right languages work without CSS changes.
+Arabic (default) and English. Every page is under its language (`/ar/...`, `/en/...`), and an address without one goes to Arabic.
+How it works, the words we use, and how to add another language: [docs/i18n.md](docs/i18n.md).

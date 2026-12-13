@@ -111,6 +111,16 @@ DATABASE_URL='<direct string>' node scripts/db.ts migrate
 
 It applies only the new files. Example: the free services feature (11 Dec 2026) needs `003_services.sql`.
 
+### Releasing English (13 Dec 2026)
+
+1. **Before** the new site deploys, add the English city names on Neon (safe to repeat), from `backend/`:
+   ```bash
+   DATABASE_URL='<direct string>' node scripts/db.ts seed
+   ```
+2. Push. When Vercel builds the site, redeploy **without the build cache** if city names show in Arabic on `/en` (the city list is cached).
+3. Check: `/` goes to `/ar`, an old leaf link opens the same leaf, `/en/latakia` shows "Latakia".
+4. Google Search Console: submit `/sitemap.xml` again. It now lists both languages.
+
 ## What the code does for Vercel
 
 | Where | What | Why |
@@ -120,6 +130,7 @@ It applies only the new files. Example: the free services feature (11 Dec 2026) 
 | `backend/src/database/database.service.ts` | pool `max: 3` on Vercel (10 locally), short idle and connect timeouts | Each function copy has its own pool; Neon limits connections. |
 | `backend/src/common/throttle/throttle.ts` | our own small per-IP rate limit in place of `@nestjs/throttler` | That package is CommonJS and loads the ESM-only Nest 12 with `require()`, which crashes on Vercel (`ERR_REQUIRE_ESM`). Locally Node allows it, so test with `node --no-experimental-require-module dist/main.js`. |
 | `*/vercel.json` | `regions: ["fra1"]` | Close to Neon Frankfurt. |
+| `frontend/src/proxy.ts` | 308 from an address without a language to `/ar/…` | Old shared links and search results keep working. |
 | `frontend/src/app/robots.ts`, `sitemap.ts` | robots and a sitemap with every city | So the city trees can be found. `/admin` is disallowed (and `noindex`). |
 | `frontend/src/lib/site-url.ts` | the public address | `NEXT_PUBLIC_SITE_URL`, else Vercel's production domain. |
 
