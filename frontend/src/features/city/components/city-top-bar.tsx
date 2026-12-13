@@ -50,6 +50,7 @@ export function CityTopBar({ city, cities }: { city: CityOption; cities: CityOpt
                 return (
                   <Menu.LinkItem
                     key={option.slug}
+                    closeOnClick
                     render={<Link href={`/${option.slug}`} />}
                     aria-current={current ? "page" : undefined}
                     className={cn(

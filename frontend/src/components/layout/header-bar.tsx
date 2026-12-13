@@ -66,6 +66,7 @@ export function HeaderBar({ cities }: { cities: NavCity[] }) {
                       return (
                         <Menu.LinkItem
                           key={city.slug}
+                          closeOnClick
                           render={<Link href={`/${city.slug}`} />}
                           aria-current={here ? "page" : undefined}
                           className={cn(
