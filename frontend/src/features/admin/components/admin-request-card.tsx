@@ -50,7 +50,7 @@ export function AdminRequestCard({ request: r, busy, onUpdate, onMatch, onDelete
         </time>
       </header>
 
-      <p className="font-heading text-lg leading-loose whitespace-pre-line">{r.body}</p>
+      <p dir="auto" className="font-heading text-lg leading-loose whitespace-pre-line">{r.body}</p>
 
       <div className="rounded-2xl bg-secondary/50 p-3">
         <p className="mb-1 text-xs font-medium text-muted-foreground">{t("Admin.requests.requester")}</p>

@@ -1,0 +1,47 @@
+{
+  "Metadata": {
+    "title": "Hope Space | A Syrian place for ideas and initiatives",
+    "description": "Hope Space is an independent Syrian platform where people share their wishes, needs, ideas and initiatives, and see what others hope for in cities across Syria.",
+    "cityTitle": "{city} city tree · Hope Space",
+    "cityDescription": "What the people of {city} wish for, what is still missing, and what is getting better.",
+    "leafTitle": "A leaf from the {city} city tree · Hope Space",
+    "leafImageAlt": "A leaf on a Syrian city's tree, on Hope Space",
+    "shareImageAlt": "Hope Space: a small plant, and below it “One small leaf from you grows your city's tree.”"
+  },
+  "Common": {
+    "appName": "Hope Space",
+    "tagline": "Let your city bloom",
+    "loading": "Loading…",
+    "backHome": "Back to home",
+    "close": "Close",
+    "anonymous": "No name",
+    "example": "Example",
+    "tryAgain": "Try again",
+    "skipToContent": "Skip to content",
+    "services": "Services",
+    "about": "About",
+    "privacy": "Privacy",
+    "independent": "An independent Syrian platform",
+    "footerNav": "Links",
+    "mainNav": "Main menu",
+    "nav": {
+      "home": "Home",
+      "cities": "Cities",
+      "pickCity": "Pick a city tree",
+      "plant": "Plant your leaf",
+      "meetUs": "About us",
+      "menu": "Menu",
+      "openMenu": "Open the menu"
+    }
+  },
+  "LeafKind": {
+    "wish": "I wish",
+    "need": "Missing",
+    "better": "Getting better",
+    "all": "All"
+  },
+  "MeToo": {
+    "label": "Me too",
+    "error": "That didn't work. Please try again."
+  }
+}

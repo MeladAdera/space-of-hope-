@@ -1,0 +1,70 @@
+{
+  "Home": {
+    "hero": {
+      "eyebrow": "Hope Space · For every city",
+      "title": "Hope starts with <mark>an idea</mark>.",
+      "lead": "A space that gathers people's wishes, ideas and initiatives, because change starts when we share.",
+      "scrollHint": "Scroll to continue the story",
+      "photos": {
+        "road": {
+          "alt": "The road leading to the Umayyad Mosque",
+          "caption": "The Umayyad Mosque"
+        },
+        "arch": {
+          "alt": "The Roman triumphal arch in Latakia's Al-Salibah neighborhood, seen from below against a blue sky",
+          "caption": "Triumphal Arch · Latakia"
+        },
+        "lantern": {
+          "alt": "A lantern and a grapevine on a stone wall in a Damascus alley",
+          "caption": "The old quarter"
+        }
+      },
+      "notes": {
+        "wish": {
+          "text": "I wish graduates could find work in their own field, instead of leaving.",
+          "city": "From Damascus"
+        },
+        "better": {
+          "text": "They repaired the school in our neighborhood, and classes are back.",
+          "city": "From Aleppo"
+        }
+      }
+    },
+    "intro": {
+      "title": "No one knows a city like its people.",
+      "subtitle": "One small leaf from you grows your city's tree.",
+      "who": "<b>Hope Space</b> is an independent Syrian space that brings people together around their cities and what they hope for them.",
+      "believe": "We believe the people of each city know it best: what it needs, what they would like to change, and what deserves to be celebrated.",
+      "what": "Here you can write a wish for your city, share something it is missing, or tell us about a good change you see in it. You can also discover the ideas and priorities others share, and what people care about in cities across Syria.",
+      "together": "We don't want ideas to stay just words. We hope this space will be the start of getting to know each other, working together and sharing initiatives that can make our cities better places.",
+      "closing": "Every post is a leaf, and together the tree grows.",
+      "kinds": {
+        "wish": "A wish or a dream you would love to see come true in your city.",
+        "need": "Something you think your city needs.",
+        "better": "A good change or a welcome step that deserves to be noticed and shared."
+      }
+    },
+    "plant": {
+      "eyebrow": "Plant your leaf",
+      "title": "Where are you from?",
+      "citiesLabel": "Pick your city",
+      "mapHint": "Pick your city on the map or from the list, and write what you wish for it.",
+      "formCityHint": "Or click it on the map.",
+      "phoneInvite": "Tap your city on the map, or tap here and write your leaf.",
+      "phoneOpen": "Write your leaf"
+    },
+    "featured": {
+      "eyebrow": "From the trees",
+      "title": "A leaf from every city.",
+      "lead": "This is how people talk about their cities: a wish, something missing, and something getting better.",
+      "cityTree": "{city} tree",
+      "meToo": "{count} said “Me too”"
+    },
+    "ending": {
+      "title": "And that's how your city blooms.",
+      "body": "Every leaf comes from a city, and every city is a branch. In time, it becomes a tree that shades everyone.",
+      "cta": "Plant your leaf",
+      "yourLeaf": "The open leaf is yours, from {city}."
+    }
+  }
+}

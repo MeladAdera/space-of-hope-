@@ -3,6 +3,19 @@
 The list we run before calling a page done, and the last results.
 Run it again after any big change. Every line was checked in a real browser (Chrome, driven by Playwright).
 
+## Languages (2026-12-13)
+
+On the production build, in Arabic and English, at 1440, 820, 375 and 360 wide: **76 checks, 0 problems**.
+
+- `/`, `/latakia`, `/damascus`, `/about`, `/services`, `/admin`, `/a/b`, `/nowhere`: right `lang` and direction, a title, no sideways scroll, no console errors, every link keeps the language.
+- Flows: header links, city menu, "me too" on and off, open a leaf, footer privacy link, plant button.
+- Also checked by hand during the work: planting a leaf, the Story image in both languages, both service forms, the admin sections.
+- Old addresses (`/aleppo?leaf=…`) answer 308 to `/ar/…`.
+
+After changing any text: `npm run check:messages -w @masahat-amal/frontend`.
+
+The sections below are the pre-launch list (Arabic). Their addresses now start with `/ar`.
+
 ## Last full check: 2026-12-09 (before launch)
 
 **Result: 69 of 69 pass** (70 of 70 after the new leaf form, on the dev server) on the production build (`next build` + `next start`, API from `backend/dist`),

@@ -1,5 +1,5 @@
 import { ShieldCheck, Sprout, Users } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useId } from "react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/container";

@@ -2,8 +2,7 @@
 
 import { Menu } from "@base-ui/react/menu";
 import { Check, ChevronDown, House, Info, Menu as MenuIcon, Sparkles, Sprout, TreeDeciduous } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
@@ -11,6 +10,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { useScrolled } from "@/lib/use-scrolled";
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
+import { LanguageSwitcher } from "./language-switcher";
 import { LogoMark } from "./logo-mark";
 
 export type NavCity = { slug: string; name: string };
@@ -66,6 +66,7 @@ export function HeaderBar({ cities }: { cities: NavCity[] }) {
                       return (
                         <Menu.LinkItem
                           key={city.slug}
+                          closeOnClick
                           render={<Link href={`/${city.slug}`} />}
                           aria-current={here ? "page" : undefined}
                           className={cn(
@@ -92,9 +93,10 @@ export function HeaderBar({ cities }: { cities: NavCity[] }) {
           </Link>
         </nav>
 
+        <LanguageSwitcher className="ms-auto hidden min-h-11 text-sm text-foreground/75 transition-colors hover:text-foreground md:flex" />
         <Link
           href={PLANT_HREF}
-          className={cn(buttonVariants(), "ms-auto hidden h-11 gap-1.5 rounded-full px-5 text-sm md:inline-flex")}
+          className={cn(buttonVariants(), "hidden h-11 gap-1.5 rounded-full px-5 text-sm md:inline-flex")}
         >
           <Sprout aria-hidden />
           {t("nav.plant")}
@@ -141,6 +143,9 @@ export function HeaderBar({ cities }: { cities: NavCity[] }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <LanguageSwitcher className="flex min-h-12 gap-3 rounded-2xl px-3 text-base hover:bg-secondary [&>svg]:size-5 [&>svg]:text-better" />
+            </li>
           </ul>
 
           {cities.length > 0 && (

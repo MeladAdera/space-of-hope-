@@ -1,0 +1,71 @@
+{
+  "Services": {
+    "metaTitle": "Services",
+    "metaDescription": "Syrian volunteers offering free services to people here: medicine, teaching, law, work and more. Offer your skills or ask for help.",
+    "eyebrow": "A space that grows through its people",
+    "title": "Services",
+    "lead": "Doctors, teachers, lawyers and others give their time and skills to people here, for free. If you have a skill, offer it. If you need help, ask for it, and we will connect you with someone who can help.",
+    "seedCaption": "The seed is planted… and it's growing.",
+    "comingTitle": "The services",
+    "items": {
+      "health": {
+        "name": "Medical advice",
+        "body": "A doctor who listens and guides you to the next step."
+      },
+      "mind": {
+        "name": "Emotional support",
+        "body": "Someone to talk to when things feel heavy."
+      },
+      "learn": {
+        "name": "Lessons and tutoring",
+        "body": "Help with studying, for all ages."
+      },
+      "legal": {
+        "name": "Legal advice",
+        "body": "A clear answer about your papers and your rights."
+      },
+      "work": {
+        "name": "Job help",
+        "body": "A CV, some advice, and a chance to get started."
+      },
+      "home": {
+        "name": "Home repairs",
+        "body": "A skilled hand to bring the light back to your home."
+      },
+      "language": {
+        "name": "Translation",
+        "body": "An official paper or a letter: we translate it for you."
+      },
+      "tech": {
+        "name": "Tech help",
+        "body": "Your phone, your computer, or an account that won't open."
+      }
+    },
+    "stepsTitle": "How it works",
+    "steps": {
+      "offer": {
+        "title": "Someone offers a service",
+        "body": "A doctor, a teacher, an engineer… anyone with time and knowledge."
+      },
+      "check": {
+        "title": "We check it",
+        "body": "We review every service before passing it on, so it is safe and real."
+      },
+      "reach": {
+        "title": "It reaches who needs it",
+        "body": "In your city, in your language, and for free."
+      }
+    },
+    "meanwhileTitle": "The tree is waiting for you too.",
+    "meanwhileBody": "Tell us what you wish for your city.",
+    "plant": "Plant your leaf",
+    "volunteersJoined": "{count, plural, one {# volunteer has joined so far} other {# volunteers have joined so far}}",
+    "offerCta": "Offer a service",
+    "offerHint": "Share your skills for free",
+    "askCta": "Ask for a service",
+    "askHint": "We connect you with a volunteer, for free",
+    "safetyTitle": "Safe and private",
+    "safetyBody": "We contact and check every volunteer before we connect them with anyone. What volunteers offer is advice and help, not an emergency service: in an emergency, call an ambulance or go to the nearest hospital right away.",
+    "privacyBody": "Your number or email never appears on the site. Only the Hope Space team sees it, and passes it to the other side only when connecting you. You can ask us to delete your data at any time."
+  }
+}

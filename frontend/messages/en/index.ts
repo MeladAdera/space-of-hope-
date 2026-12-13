@@ -1,0 +1,17 @@
+/** All English text: the same files and keys as ../ar (see that folder's index.ts). */
+import about from "./about.json";
+import admin from "./admin.json";
+import city from "./city.json";
+import home from "./home.json";
+import notFound from "./not-found.json";
+import plantForm from "./plant-form.json";
+import serviceForms from "./service-forms.json";
+import services from "./services.json";
+import shareLeaf from "./share-leaf.json";
+import shared from "./shared.json";
+import type arabic from "../ar";
+
+// A key that is missing in English does not compile.
+const messages = { ...shared, ...plantForm, ...shareLeaf, ...home, ...city, ...about, ...services, ...serviceForms, ...admin, ...notFound } satisfies typeof arabic;
+
+export default messages;

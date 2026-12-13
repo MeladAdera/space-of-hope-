@@ -1,0 +1,67 @@
+{
+  "About": {
+    "metaTitle": "About",
+    "metaDescription": "Why we planted this tree, how it works, its rules, and your privacy.",
+    "eyebrow": "About",
+    "title": "Why did we plant this tree?",
+    "story": {
+      "p1": "It started with a simple question: if we asked every Syrian what they wish for their city, what would they say?",
+      "p2": "Not about politics, or who is right. About the street they walk down every day, the park that is still missing, and the good thing that is slowly changing.",
+      "p3": "<b>Hope Space</b> is a small attempt to hear these answers, put them side by side, and watch them grow."
+    },
+    "question": "What do you wish for your city?",
+    "photoAlt": "A street in a Syrian city",
+    "howTitle": "How it works",
+    "how": {
+      "write": {
+        "title": "You write about your city",
+        "body": "Something you wish for, something it is still missing, or something that is getting better."
+      },
+      "review": {
+        "title": "We keep an eye on it",
+        "body": "Your leaf appears right away. We read the leaves regularly and remove any that break the rules, so this stays a calm and respectful space."
+      },
+      "grow": {
+        "title": "It appears on your city's tree",
+        "body": "Others can read it and say “Me too”. And every time a problem is solved, the bud turns into a flower."
+      }
+    },
+    "offerTitle": "Services",
+    "offerLead": "We are getting them ready, one step at a time.",
+    "offer": {
+      "services": {
+        "title": "Free services",
+        "body": "Doctors, teachers, lawyers and others give their skills to people here, for free."
+      },
+      "jobs": {
+        "title": "Job openings",
+        "body": "We gather job openings from every city in one place, and help you prepare your CV."
+      },
+      "courses": {
+        "title": "Courses and scholarships",
+        "body": "Free courses and scholarships picked for you, so you don't get lost searching."
+      },
+      "initiatives": {
+        "title": "Support for initiatives",
+        "body": "If you have an initiative in your city, we help you reach people and find others to work with."
+      }
+    },
+    "offerMore": "Learn more",
+    "rulesTitle": "Rules of the tree",
+    "rules": {
+      "place": "We talk about the place, not about people.",
+      "names": "We don't name officials, parties or organizations.",
+      "better": "“Getting better” says what changed, not who changed it.",
+      "respect": "We write with respect, even when we disagree.",
+      "compare": "We don't compare cities. Each city has its own tree."
+    },
+    "privacyTitle": "Your privacy",
+    "privacy": "To plant a leaf, a name is optional, and you can use a nickname. We don't ask for an email, a phone number or any official details, and we only show the name of the city. To stop repeat posting, we keep a random number on your device and store only an encrypted fingerprint of it. For “Free services” we do ask for a phone number or an email, to connect you with a volunteer or with the person you are helping. It never appears on the site, only our team sees it, and we delete it whenever you ask.",
+    "promiseTitle": "What we don't promise",
+    "promise": "We don't promise that everything will be solved. But if an idea comes up that can be done, we will try to get it to someone who can help, and we will tell you about each step as it happens.",
+    "madeBy": "Designed and built by",
+    "role": "Software engineer from Latakia",
+    "plant": "Plant your leaf",
+    "newTab": "(opens in a new tab)"
+  }
+}

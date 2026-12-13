@@ -17,7 +17,7 @@ export function IntroChapter() {
           <h2
             id="intro-heading"
             data-vine="intro"
-            className="font-heading text-[30px] leading-normal font-medium md:text-5xl md:leading-snug lg:text-6xl"
+            className="font-heading text-[30px] leading-normal font-medium md:text-5xl md:leading-snug md:max-lg:ltr:pe-8 md:max-lg:ltr:text-[40px] lg:text-6xl"
           >
             {t("title")}
           </h2>

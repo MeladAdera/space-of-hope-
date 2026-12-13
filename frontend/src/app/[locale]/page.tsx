@@ -1,4 +1,5 @@
-import { getLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCities } from "@/features/cities/data";
@@ -11,6 +12,12 @@ import { IntroChapter } from "@/features/home/components/intro-chapter";
 import { PlantChapter } from "@/features/home/components/plant-chapter";
 import { WebsiteJsonLd } from "@/features/home/components/website-json-ld";
 import { localized } from "@/lib/localized";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Metadata");
+  return pageMetadata({ title: t("title"), description: t("description"), path: "" });
+}
 
 /**
  * The home page tells one story in five full-screen chapters:

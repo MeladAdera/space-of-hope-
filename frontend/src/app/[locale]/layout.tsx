@@ -7,38 +7,42 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { DirectionProvider } from "@/components/ui/direction";
 import { Toaster } from "@/components/ui/sonner";
 import { getDirection } from "@/i18n/config";
+import { routing } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/page-metadata";
-import "./globals.css";
+import { siteUrl } from "@/lib/site-url";
+import "../globals.css";
 
 const sans = IBM_Plex_Sans_Arabic({
   variable: "--font-sans",
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
 const naskh = Noto_Naskh_Arabic({
   variable: "--font-naskh",
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   weight: ["400", "500"],
   display: "swap",
 });
-
-/** The public address, for full links in share cards. On Vercel, Next falls back to the production address. */
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, common] = await Promise.all([getTranslations("Metadata"), getTranslations("Common")]);
   return {
     ...(await pageMetadata({ title: t("title"), description: t("description") })),
-    metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
+    // For full links in share cards and hreflang.
+    metadataBase: new URL(siteUrl()),
     applicationName: common("appName"),
   };
 }
 
 export const viewport: Viewport = { themeColor: "#fbf5eb" };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
   const dir = getDirection(locale);
   const t = await getTranslations("Common");

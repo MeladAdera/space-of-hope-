@@ -3,6 +3,7 @@ import type { LeafKind } from "@/lib/api/types";
 /**
  * Draws one leaf as an Instagram Story image (1080 × 1920 PNG), in the browser.
  * We draw on a canvas because browsers join Arabic letters and order the words correctly.
+ * The layout follows the page's language; the leaf's own words follow the language they are written in.
  * Server image tools (next/og) do not: they break the word order and the spacing.
  *
  * The colours are copies of the site's tokens in globals.css. The fonts are the site's own,
@@ -42,6 +43,8 @@ export interface StoryLeaf {
 
 /** The texts around the leaf, already translated. */
 export interface StoryTexts {
+  /** The page's direction: it decides which side the card starts on. */
+  dir: "rtl" | "ltr";
   appName: string;
   kindLabel: string;
   question: string;
@@ -60,7 +63,7 @@ export async function makeStoryImage(leaf: StoryLeaf, texts: StoryTexts): Promis
   canvas.height = H;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("No canvas");
-  ctx.direction = "rtl";
+  ctx.direction = texts.dir;
   ctx.textBaseline = "alphabetic";
 
   ctx.fillStyle = COLOR.page;
@@ -79,7 +82,11 @@ export async function makeStoryImage(leaf: StoryLeaf, texts: StoryTexts): Promis
   const footerH = 60;
   const cardH = card.pad + headerH + 50 + body.height + 50 + footerH + card.pad;
   const top = 420 + Math.max(0, (1110 - cardH) / 2);
-  const right = card.x + card.w - card.pad;
+  // The card's start side: right in Arabic, left in English. `inward` moves from it into the card.
+  const rtl = texts.dir === "rtl";
+  const start = rtl ? card.x + card.w - card.pad : card.x + card.pad;
+  const inward = rtl ? -1 : 1;
+  const startAlign: CanvasTextAlign = rtl ? "right" : "left";
   const kind = KIND[leaf.kind];
 
   const shape = new Path2D();
@@ -96,24 +103,28 @@ export async function makeStoryImage(leaf: StoryLeaf, texts: StoryTexts): Promis
   ctx.stroke(shape);
   drawVeins(ctx, shape, card.x, top, card.w, cardH, kind.ink);
 
-  // Card header: the drawing and the kind, on the start (right) side.
+  // Card header: the drawing and the kind, on the start side.
   let y = top + card.pad;
-  drawKindIcon(ctx, leaf.drawn, right - 55, y + 60, 110);
-  text(ctx, texts.kindLabel, right - 140, y + 76, `600 46px ${fonts.sans}`, kind.ink, "right");
+  drawKindIcon(ctx, leaf.drawn, start + inward * 55, y + 60, 110);
+  text(ctx, texts.kindLabel, start + inward * 140, y + 76, `600 46px ${fonts.sans}`, kind.ink, startAlign);
 
   // The leaf's text.
   y += headerH + 50;
   ctx.font = body.font;
   ctx.fillStyle = COLOR.ink;
-  ctx.textAlign = "right";
+  const bodyRtl = isRtlText(leaf.body);
+  ctx.direction = bodyRtl ? "rtl" : "ltr";
+  ctx.textAlign = bodyRtl ? "right" : "left";
+  const bodyX = bodyRtl ? card.x + card.w - card.pad : card.x + card.pad;
   for (const line of body.lines) {
     y += body.lineHeight;
-    ctx.fillText(line, right, y - body.lineHeight * 0.3);
+    ctx.fillText(line, bodyX, y - body.lineHeight * 0.3);
   }
+  ctx.direction = texts.dir;
 
   // Card footer: who wrote it, and where.
   y += 50;
-  text(ctx, `${leaf.author} · ${leaf.cityName}`, right, y + 44, `400 38px ${fonts.sans}`, COLOR.muted, "right");
+  text(ctx, `${leaf.author} · ${leaf.cityName}`, start, y + 44, `400 38px ${fonts.sans}`, COLOR.muted, startAlign);
 
   // Bottom: the question, and the site's address on a green pill.
   text(ctx, texts.question, W / 2, 1650, `500 56px ${fonts.naskh}`, COLOR.ink, "center");
@@ -128,6 +139,12 @@ export async function makeStoryImage(leaf: StoryLeaf, texts: StoryTexts): Promis
   return new Promise((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("No image"))), "image/png"),
   );
+}
+
+/** Like dir="auto": the first letter decides. Hebrew and Arabic letters read right to left. */
+function isRtlText(value: string): boolean {
+  const letter = value.match(/\p{L}/u)?.[0] ?? "";
+  return /[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(letter);
 }
 
 /** A next/font family list, such as "'Noto Naskh Arabic', 'Noto Naskh Arabic Fallback'". */

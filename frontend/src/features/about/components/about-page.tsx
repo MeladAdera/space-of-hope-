@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useId } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, BriefcaseBusiness, GraduationCap, HandHeart, PencilLine, Search, ShieldCheck, Sprout, Users } from "lucide-react";
@@ -111,7 +111,7 @@ export function AboutPage() {
                 >
                   {t("offerMore")}
                   <span className="sr-only"> {t(`offer.${offer.key}.title`)}</span>
-                  <ArrowLeft className="size-4" aria-hidden />
+                  <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden />
                 </Link>
               )}
             </li>
@@ -213,7 +213,7 @@ function MakerCard() {
               <span dir="ltr">{AUTHOR.name}</span>
             )}
           </p>
-          <p className="text-sm text-muted-foreground">{AUTHOR.role}</p>
+          <p className="text-sm text-muted-foreground">{t("role")}</p>
         </div>
       </div>
       {links.length > 0 && (

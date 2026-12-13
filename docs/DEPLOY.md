@@ -39,7 +39,7 @@ Both Vercel projects come from the same GitHub repo. The region is set in `backe
    DATABASE_URL='<direct string>' node scripts/db.ts seed
    ```
    `migrate` prints `applied 001_init.sql`, `002_city_position.sql` and `003_services.sql`. `seed` adds the cities and the example leaves.
-   Running them again is safe: migrate skips what is applied, and the seeds are idempotent.
+   `seed` is for a **new, empty** database only. On a live one it puts back example leaves you deleted and resets the cities' order. (`migrate` is safe to repeat: it skips what is applied.)
 4. **Backups:** in Settings → Storage / Restore, check the restore window of your plan (the free plan's is short). Before risky changes, make a branch in Neon: it is an instant copy.
 
 ## 2. Vercel: the API (backend)
@@ -111,6 +111,19 @@ DATABASE_URL='<direct string>' node scripts/db.ts migrate
 
 It applies only the new files. Example: the free services feature (11 Dec 2026) needs `003_services.sql`.
 
+### Releasing English (13 Dec 2026)
+
+1. **Before** the new site deploys, add the English city names on Neon. In your own terminal, from the repo root (the hidden prompt keeps the **direct** string out of the chat and the shell history):
+   ```bash
+   read -rsp 'Neon direct string: ' NEON_URL; echo
+   psql "$NEON_URL" -f db/release/add-english-city-names.sql
+   unset NEON_URL
+   ```
+   It only adds `"en"` to `cities.name`. Expect `UPDATE 14` (`UPDATE 0` if run again). **Do not run the full seed.**
+2. Push. When Vercel builds the site, redeploy **without the build cache** if city names show in Arabic on `/en` (the city list is cached).
+3. Check: `/` goes to `/ar`, an old leaf link opens the same leaf, `/en/latakia` shows "Latakia".
+4. Google Search Console: submit `/sitemap.xml` again. It now lists both languages.
+
 ## What the code does for Vercel
 
 | Where | What | Why |
@@ -120,6 +133,7 @@ It applies only the new files. Example: the free services feature (11 Dec 2026) 
 | `backend/src/database/database.service.ts` | pool `max: 3` on Vercel (10 locally), short idle and connect timeouts | Each function copy has its own pool; Neon limits connections. |
 | `backend/src/common/throttle/throttle.ts` | our own small per-IP rate limit in place of `@nestjs/throttler` | That package is CommonJS and loads the ESM-only Nest 12 with `require()`, which crashes on Vercel (`ERR_REQUIRE_ESM`). Locally Node allows it, so test with `node --no-experimental-require-module dist/main.js`. |
 | `*/vercel.json` | `regions: ["fra1"]` | Close to Neon Frankfurt. |
+| `frontend/src/proxy.ts` | 308 from an address without a language to `/ar/…` | Old shared links and search results keep working. |
 | `frontend/src/app/robots.ts`, `sitemap.ts` | robots and a sitemap with every city | So the city trees can be found. `/admin` is disallowed (and `noindex`). |
 | `frontend/src/lib/site-url.ts` | the public address | `NEXT_PUBLIC_SITE_URL`, else Vercel's production domain. |
 

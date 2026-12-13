@@ -39,7 +39,7 @@ export function AdminLeafRow({ leaf, selected, onSelect }: Props) {
             {timeAgo(leaf.createdAt, locale)}
           </time>
         </span>
-        <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-card-foreground">{leaf.body}</span>
+        <span dir="auto" className="mt-1 line-clamp-2 block text-sm leading-relaxed text-card-foreground">{leaf.body}</span>
       </span>
     </button>
   );

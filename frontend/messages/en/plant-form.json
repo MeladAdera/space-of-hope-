@@ -1,0 +1,42 @@
+{
+  "PlantForm": {
+    "title": "Plant a leaf in {city}",
+    "titleNoCity": "Plant your leaf",
+    "description": "What do you wish for your city? Your leaf is planted on its tree right away.",
+    "cityLabel": "Your city",
+    "cityPlaceholder": "Pick your city…",
+    "kindLabel": "Kind of leaf",
+    "kindHint": {
+      "wish": "Something you want to happen",
+      "need": "Something it still lacks",
+      "better": "Something good that is happening"
+    },
+    "bodyLabel": {
+      "wish": "What do you wish would happen there?",
+      "need": "What is it missing? And how would you like it to be?",
+      "better": "What is getting better there?"
+    },
+    "bodyPlaceholder": {
+      "wish": "I wish it had…",
+      "need": "It is missing… and I wish…",
+      "better": "Now there is…"
+    },
+    "bodyCounter": "{used} of {max}",
+    "nameLabel": "Your name",
+    "optional": " (optional)",
+    "namePlaceholder": "Your name or a nickname",
+    "submit": "Plant your leaf",
+    "submitting": "Planting…",
+    "successTitle": "Your leaf is planted 🌱",
+    "successBody": "It is now on your city's tree.",
+    "plantAnother": "Plant another leaf",
+    "seeTree": "See the {city} tree",
+    "errors": {
+      "noCity": "Pick your city first, so your leaf knows where to grow.",
+      "bodyTooShort": "Write a little more (at least 10 characters).",
+      "dailyLimit": "You've planted a lot today. Come back tomorrow 🌿",
+      "tooFast": "Slow down a little. Wait a minute and try again.",
+      "generic": "That didn't work. Please try again."
+    }
+  }
+}

@@ -8,7 +8,7 @@ const WEBSITE = {
   name: "مساحة أمل",
   alternateName: ["Hope Space", "hope-space"],
   url: "https://hope-space.vercel.app/",
-  inLanguage: "ar",
+  inLanguage: ["ar", "en"],
 };
 
 export function WebsiteJsonLd() {

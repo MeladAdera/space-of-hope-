@@ -1,5 +1,5 @@
 import { ArrowRight, Heart, TreeDeciduous } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { KindIcon } from "@/features/leaves/components/kind-icon";
@@ -47,12 +47,12 @@ export async function FeaturedChapter() {
                     </span>
                     <LeafKindLabel kind={leaf.kind} />
                   </div>
-                  <p className="relative mt-3 flex-1 font-serif text-[17px] leading-[1.8] text-card-foreground lg:text-lg">
+                  <p dir="auto" className="relative mt-3 flex-1 font-serif text-[17px] leading-[1.8] text-card-foreground lg:text-lg">
                     «{leaf.body}»
                   </p>
                   {(leaf.displayName || leaf.meTooCount > 0) && (
                     <p className="relative mt-2 flex items-center gap-3 text-[13px] text-muted-foreground">
-                      {leaf.displayName && <span>— {leaf.displayName}</span>}
+                      {leaf.displayName && <span>— <bdi>{leaf.displayName}</bdi></span>}
                       {leaf.meTooCount > 0 && (
                         <span className="inline-flex items-center gap-1">
                           <Heart className="size-3.5 fill-current text-better" aria-hidden />
@@ -61,10 +61,10 @@ export async function FeaturedChapter() {
                       )}
                     </p>
                   )}
-                  <footer className="relative mt-3 flex items-center justify-between gap-2 text-[13px] text-muted-foreground">
+                  <footer className="relative mt-3 flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted-foreground">
                     <Link
                       href={`/${leaf.city.slug}`}
-                      className="group inline-flex min-h-9 items-center gap-1.5 rounded-full bg-card px-3 font-medium text-secondary-foreground shadow-sm transition-colors duration-300 hover:bg-primary hover:text-primary-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                      className="group inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-card px-3 font-medium text-secondary-foreground shadow-sm transition-colors duration-300 hover:bg-primary hover:text-primary-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                     >
                       <TreeDeciduous className="size-4 text-leaf transition-colors group-hover:text-primary-foreground" aria-hidden />
                       {t("Home.featured.cityTree", { city: localized(leaf.city.name, locale) })}
